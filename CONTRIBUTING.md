@@ -20,7 +20,7 @@ pip install -r requirements.txt
 
 - Check the title, authors and venue against the paper's official page, and list that page in `verified_by`.
 - Leave out anything you could not verify. Do not guess a venue, code link or result.
-- An efficiency claim needs its baseline and source. Add the model, hardware and conditions when the source states them.
+- An efficiency claim needs its baseline and source. If the source does not name a baseline, write `Not stated`. Add the model, hardware and conditions when the source states them.
 - When a preprint is published, update its existing entry. Do not add a second one.
 - Do not remove papers. The checks fail if one disappears. If a paper is retracted, say so in its `contribution`.
 

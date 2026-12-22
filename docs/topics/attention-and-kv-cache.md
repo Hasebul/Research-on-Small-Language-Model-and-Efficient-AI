@@ -10,50 +10,172 @@ Faster attention computation, and smaller or better-reused key-value caches.
 
 | First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-19 | **Construct Before You Repair: Surrogate Contexts for Non-Prefix KV Cache Reuse**<br>Yi Zhong et al. | ICLR 2027<br>Accepted, awaiting publication | Builds the KV cache of each reusable chunk behind a fixed stand-in context, which reduces mismatch when the chunk is reused later. It adds no online latency. | Not recorded | [Paper](https://arxiv.org/abs/2612.32638)<br>[BibTeX](../bibtex.md#surrokv) |
+| 2026-12-14 | **DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving**<br>Hongyu Su et al. | AAAI 2027<br>Accepted, awaiting publication | Learns two-dimensional codebooks for each rotary position pair and gives more precision to pairs that queries depend on. | 7.33x less KV-cache storage (vs. BF16 cache; 2.13 bits per element) [[source]](https://arxiv.org/abs/2612.22714)<br>Up to 1.59x end-to-end speedup (baseline not stated in the abstract; NVIDIA A800; Large batch sizes) [[source]](https://arxiv.org/abs/2612.22714) | [Paper](https://arxiv.org/abs/2612.22714)<br>[BibTeX](../bibtex.md#defect) |
+| 2026-11-26 | **KVFocus: A Perturbation-Theoretic Token-Risk Score for Selective KV Cache Reuse in RAG**<br>Shizhuo Zhang et al. | NeurIPS 2026<br>Accepted, awaiting publication | Scores how much each reused token could disturb the answer and recomputes only the riskiest ones. | 2.22x faster time to first token on average, with 18% lower quality (vs. Full recomputation; Three 7B or 8B models; Seven datasets) [[source]](https://arxiv.org/abs/2611.36349) | [Paper](https://arxiv.org/abs/2611.36349)<br>[BibTeX](../bibtex.md#kvfocus) |
+| 2026-11-16 | **Global Importance Estimation for KV Cache Eviction**<br>Seojin Kim, Noseong Park | NeurIPS 2026<br>Accepted, awaiting publication | Ranks tokens for eviction with Personalized PageRank over attention, so importance can spread across several steps. | Not recorded | [Paper](https://arxiv.org/abs/2611.24969)<br>[BibTeX](../bibtex.md#prkv) |
+| 2026-11-05 | **ZYFA: Speed and Accuracy of FP8 FlashAttention on AMD CDNA4**<br>Quentin Anthony et al. | arXiv 2026<br>Preprint | FP8 attention kernels for AMD GPUs that compute probabilities without an exponential and interleave softmax with matrix work across thread groups. | 1.16-1.76x throughput (vs. AMD AITER kernels; AMD MI355X; Attention inputs from three models) [[source]](https://arxiv.org/abs/2611.07496) | [Paper](https://arxiv.org/abs/2611.07496)<br>[Code](https://github.com/Zyphra/zyfa)<br>[BibTeX](../bibtex.md#zyfa) |
+| 2026-10-02 | **SlimKV: Joint Token-Feature KV Cache Compression with Reconstruction-Free Beacon Attention**<br>Zihan Teng et al. | EMNLP 2026<br>Peer reviewed | Compresses the KV cache in both token count and feature size, and runs attention directly on the compressed form. | Up to 3.38x end-to-end decoding speedup (vs. Uncompressed model; 128K tokens) [[source]](https://arxiv.org/abs/2610.02953) | [Paper](https://arxiv.org/abs/2610.02953)<br>[BibTeX](../bibtex.md#slimkv) |
+| 2026-09-30 | **PatchKV: Weight-Space Compensation of KV Cache**<br>Chanryeol Lee et al. | NeurIPS 2026<br>Accepted, awaiting publication | Makes up for a compressed KV cache with a small, closed-form change to the model weights, computed once per context. | Not recorded | [Paper](https://arxiv.org/abs/2609.39329)<br>[Code](https://github.com/cusasak/PatchKV)<br>[BibTeX](../bibtex.md#patchkv) |
+| 2026-09-27 | **MpFA: Hardware-Efficient Train-Free QK4V8 FlashAttention Kernels on Blackwell GPUs**<br>Chencheng Deng, Jianbin Fang, Dezun Dong | arXiv 2026<br>Preprint | A training-free Blackwell attention kernel that uses FP4 for the query-key product and FP8 for the value product, with a correction that recovers part of the lost accuracy. | 2.81x end-to-end output throughput (vs. FlashAttention-4 in BF16; Llama-3.1-8B and Qwen3-14B; NVIDIA SM100; 16K-128K contexts) [[source]](https://arxiv.org/abs/2609.33135) | [Paper](https://arxiv.org/abs/2609.33135)<br>[BibTeX](../bibtex.md#mpfa) |
+| 2026-09-24 | **Efficient FlashAttention on Blackwell via Fixed-Shift Softmax and Persistent Scheduling**<br>Oleksandr Stashuk, Hongtao Yu, Jay Shah | arXiv 2026<br>Preprint | Implements an attention pipeline in the style of FlashAttention-4 in Triton TLX, with a fixed-shift softmax that removes repeated corrections. | 7.3% higher average throughput (vs. FlashAttention-4; NVIDIA B200; BF16, up to 32,768 tokens, head dimension 128) [[source]](https://arxiv.org/abs/2610.02229) | [Paper](https://arxiv.org/abs/2610.02229)<br>[BibTeX](../bibtex.md#triton-tlx-attention) |
+| 2026-09-04 | **BeaconKV: Key-Value Cache Compression Guided by Beacon Queries for Efficient Large Reasoning Model Inference**<br>Janghyeon Kim et al. | ICML 2026<br>Peer reviewed | Keeps representative past queries to predict which earlier tokens a reasoning model will look at again. | Up to 5.8x less memory and over 4.3x throughput (baseline not stated in the abstract; Four open-source reasoning models) [[source]](https://arxiv.org/abs/2609.04971) | [Paper](https://arxiv.org/abs/2609.04971)<br>[Code](https://github.com/aiha-lab/BeaconKV)<br>[BibTeX](../bibtex.md#beaconkv) |
+
+<details>
+<summary><b>Read more: 42 older papers</b></summary>
+
+| First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-09-03 | **Hardware-Aware FP4 FlashAttention-4**<br>Robert Hu | arXiv 2026<br>Preprint | Maps attention scores directly to FP4 probabilities for non-causal inference, and passes the forward quantization into the backward pass for training. | Up to 2.13x forward throughput (vs. BF16; NVIDIA GB200; Non-causal inference) [[source]](https://arxiv.org/abs/2609.04105) | [Paper](https://arxiv.org/abs/2609.04105)<br>[BibTeX](../bibtex.md#fp4-flashattention-4) |
+| 2026-07-05 | **HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference**<br>Hui Dong et al. | arXiv 2026<br>Preprint | Runs both matrix products of FlashAttention in 4 bits on Ascend NPUs and corrects a scaling error in the softmax normalizer. The latency gain is projected, not measured on hardware. | Not recorded | [Paper](https://arxiv.org/abs/2607.04302)<br>[BibTeX](../bibtex.md#hifa4) |
+| 2026-06-09 | **Dynamic Linear Attention**<br>Xin Wang et al. | ICML 2026<br>Peer reviewed | Merges linear attention states according to how much information tokens carry, within a fixed-size state cache, instead of using a fixed merging policy. | Not recorded | [Paper](https://arxiv.org/abs/2606.10650)<br>[BibTeX](../bibtex.md#dynamic-linear-attention) |
+| 2026-05-21 | **Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention**<br>Ali Hatamizadeh, Yejin Choi, Jan Kautz | NeurIPS 2026<br>Accepted, awaiting publication | Separates how much old content linear attention erases from how much new content it writes, using two channel-wise gates. | Not recorded | [Paper](https://arxiv.org/abs/2605.22791)<br>[Code](https://github.com/NVlabs/GatedDeltaNet-2)<br>[BibTeX](../bibtex.md#gated-deltanet-2) |
+| 2026-03-05 | **FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling**<br>Ted Zadouri et al. | arXiv 2026<br>Preprint | Redesigns attention for Blackwell GPUs, where matrix units have become faster than the rest of the chip, with new pipelines and cheaper softmax steps. | Up to 1.3x speedup (vs. cuDNN 9.13; NVIDIA B200; BF16) [[source]](https://arxiv.org/abs/2603.05451)<br>Up to 2.7x speedup (vs. Triton; NVIDIA B200; BF16) [[source]](https://arxiv.org/abs/2603.05451) | [Paper](https://arxiv.org/abs/2603.05451)<br>[BibTeX](../bibtex.md#flashattention-4) |
+| 2025-10-30 | **Kimi Linear: An Expressive, Efficient Attention Architecture**<br>Kimi Team et al. | arXiv 2025<br>Technical report | A layerwise hybrid of Kimi Delta Attention, a linear attention variant, and multi-head latent attention, released with 48B total and 3B active parameters. | Up to 75% less KV cache and up to 6x decoding throughput (vs. Full multi-head latent attention; Kimi Linear 48B; 1M-token context) [[source]](https://arxiv.org/abs/2510.26692) | [Paper](https://arxiv.org/abs/2510.26692)<br>[BibTeX](../bibtex.md#kimi-linear) |
+| 2025-09-24 | **AMLA: MUL by ADD in FlashAttention Rescaling**<br>Qichen Liao et al. | arXiv 2025<br>Preprint | A kernel for multi-head latent attention on Ascend NPUs that replaces floating-point multiplications with integer additions when rescaling. | 86.8% of peak FLOPS, against 66.7% (vs. FlashMLA on NVIDIA H800; Ascend 910) [[source]](https://arxiv.org/abs/2509.25224) | [Paper](https://arxiv.org/abs/2509.25224)<br>[BibTeX](../bibtex.md#amla) |
+| 2025-07-17 | **Apple Intelligence Foundation Language Models: Tech Report 2025**<br>Ethan Li et al. | arXiv 2025<br>Technical report | Describes a 3B on-device model with KV-cache sharing and 2-bit quantization-aware training, and a larger mixture-of-experts server model. | Not recorded | [Paper](https://arxiv.org/abs/2507.13575)<br>[BibTeX](../bibtex.md#apple-foundation-models-2025) |
+| 2025-04-28 | **TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate**<br>Amir Zandieh et al. | ICLR 2026<br>Peer reviewed | An online vector quantizer that combines a random rotation with a 1-bit correction step, with distortion close to the theoretical limit. | Not recorded | [Paper](https://arxiv.org/abs/2504.19874)<br>[BibTeX](../bibtex.md#turboquant) |
+| 2025-02-16 | **Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention**<br>Jingyang Yuan et al. | ACL 2025<br>Peer reviewed | A sparse attention mechanism that is trained from the start and designed around how modern hardware runs. | Not recorded | [Paper](https://arxiv.org/abs/2502.11089)<br>[BibTeX](../bibtex.md#native-sparse-attention) |
 | 2024-11-20 | **Hymba: A Hybrid-head Architecture for Small Language Models**<br>Xin Dong et al. | ICLR 2025<br>Peer reviewed | Runs attention heads and state space heads in parallel in the same layer, with learnable meta tokens, cross-layer KV sharing and partial sliding-window attention. | 11.67x smaller cache and 3.49x throughput (vs. Llama-3.2-3B; Hymba-1.5B-Base) [[source]](https://arxiv.org/abs/2411.13676) | [Paper](https://openreview.net/pdf?id=A1ztozypga)<br>[BibTeX](../bibtex.md#hymba) |
+| 2024-10-14 | **DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads**<br>Guangxuan Xiao et al. | ICLR 2025<br>Peer reviewed | Keeps a full KV cache only for retrieval heads and a short, constant-length cache for the other heads. | Up to 2.55x less memory and 2.18x faster decoding (vs. Full attention; Multi-head attention models) [[source]](https://arxiv.org/abs/2410.10819) | [Paper](https://arxiv.org/abs/2410.10819)<br>[Code](https://github.com/mit-han-lab/duo-attention)<br>[BibTeX](../bibtex.md#duoattention) |
+| 2024-07-30 | **Palu: Compressing KV-Cache with Low-Rank Projection**<br>Chi-Chih Chang et al. | ICLR 2025<br>Peer reviewed | Stores the KV cache in a low-rank latent form, with rank search, quantization support and custom GPU kernels. | 50% smaller KV cache and up to 1.89x speedup on RoPE attention (vs. Uncompressed attention module) [[source]](https://arxiv.org/abs/2407.21118) | [Paper](https://arxiv.org/abs/2407.21118)<br>[Code](https://github.com/shadowpa0327/Palu)<br>[BibTeX](../bibtex.md#palu) |
+| 2024-07-11 | **FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision**<br>Jay Shah et al. | NeurIPS 2024<br>Peer reviewed | Overlaps computation and data movement on Hopper GPUs, and uses FP8 low precision with block quantization. | 1.5-2.0x speedup, up to 740 TFLOPs/s with FP16 (vs. FlashAttention-2; NVIDIA H100) [[source]](https://arxiv.org/abs/2407.08608) | [Paper](https://arxiv.org/abs/2407.08608)<br>[BibTeX](../bibtex.md#flashattention-3) |
+| 2024-06-24 | **Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving**<br>Ruoyu Qin et al. | ACM TOS 2026<br>Peer reviewed | A serving platform built around a shared KV-cache pool that separates prefill from decoding. It serves the Kimi assistant. | 75% more requests (vs. Baseline named in the paper; Kimi; Real workloads) [[source]](https://arxiv.org/abs/2407.00079) | [Paper](https://arxiv.org/abs/2407.00079)<br>[BibTeX](../bibtex.md#mooncake) |
+| 2024-06-04 | **PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling**<br>Zefan Cai et al. | COLM 2025<br>Peer reviewed | Gives more KV-cache budget to lower layers and less to higher ones, following how attention narrows with depth. It matches full-cache performance on LongBench with 12% of the cache. | Not recorded | [Paper](https://arxiv.org/abs/2406.02069)<br>[BibTeX](../bibtex.md#pyramidkv) |
+| 2024-05-26 | **CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion**<br>Jiayi Yao et al. | EuroSys 2025<br>Peer reviewed | Reuses cached text chunks at any position in the prompt and recomputes only a small share of their tokens. | 2.2-3.3x lower time to first token and 2.8-5x throughput (vs. Full KV recomputation; Three open-source models) [[source]](https://arxiv.org/abs/2405.16444) | [Paper](https://arxiv.org/abs/2405.16444)<br>[Code](https://github.com/LMCache/LMCache)<br>[BibTeX](../bibtex.md#cacheblend) |
+| 2024-05-26 | **SpinQuant: LLM quantization with learned rotations**<br>Zechun Liu et al. | ICLR 2025<br>Peer reviewed | Learns rotation matrices that make weights, activations and the KV cache easier to quantize to 4 bits. | Not recorded | [Paper](https://arxiv.org/abs/2405.16406)<br>[Code](https://github.com/facebookresearch/SpinQuant)<br>[BibTeX](../bibtex.md#spinquant) |
+| 2024-05-23 | **MiniCache: KV Cache Compression in Depth Dimension for Large Language Models**<br>Akide Liu et al. | NeurIPS 2024<br>Peer reviewed | Merges KV-cache states across neighbouring layers, and keeps distinct states unmerged. | Not recorded | [Paper](https://arxiv.org/abs/2405.14366)<br>[BibTeX](../bibtex.md#minicache) |
+| 2024-05-08 | **You Only Cache Once: Decoder-Decoder Architectures for Language Models**<br>Yutao Sun et al. | NeurIPS 2024<br>Peer reviewed | A decoder-decoder design that computes one global KV cache and reuses it in all later layers. | Not recorded | [Paper](https://arxiv.org/abs/2405.05254)<br>[BibTeX](../bibtex.md#yoco) |
+| 2024-05-07 | **DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model**<br>DeepSeek-AI et al. | arXiv 2024<br>Technical report | Introduces multi-head latent attention, which compresses keys and values, in a mixture-of-experts model with 236B total and 21B active parameters. | 93.3% smaller KV cache and up to 5.76x generation throughput (vs. DeepSeek 67B) [[source]](https://arxiv.org/abs/2405.04434) | [Paper](https://arxiv.org/abs/2405.04434)<br>[BibTeX](../bibtex.md#deepseek-v2) |
+| 2024-04-22 | **SnapKV: LLM Knows What You are Looking for Before Generation**<br>Yuhong Li et al. | NeurIPS 2024<br>Peer reviewed | Selects which prompt tokens to keep in the KV cache from the attention pattern seen just before generation. | 3.6x faster generation and 8.2x better memory efficiency (vs. Baseline model; 16K-token inputs) [[source]](https://arxiv.org/abs/2404.14469) | [Paper](https://arxiv.org/abs/2404.14469)<br>[BibTeX](../bibtex.md#snapkv) |
+| 2024-04-18 | **RAGCache: Efficient Knowledge Caching for Retrieval-Augmented Generation**<br>Chao Jin et al. | ACM TOCS 2025<br>Peer reviewed | Caches the intermediate states of retrieved documents across GPU and host memory for reuse between requests. | Up to 4x lower time to first token and 2.1x throughput (vs. vLLM with Faiss) [[source]](https://arxiv.org/abs/2404.12457) | [Paper](https://arxiv.org/abs/2404.12457)<br>[BibTeX](../bibtex.md#ragcache) |
+| 2024-04-09 | **RULER: What's the Real Context Size of Your Long-Context Language Models?**<br>Cheng-Ping Hsieh et al. | COLM 2024<br>Peer reviewed | Tests long-context models with 13 synthetic tasks, and finds that only half of the 17 models tested hold up at 32K tokens. | Not recorded | [Paper](https://arxiv.org/abs/2404.06654)<br>[Code](https://github.com/hsiehjackson/RULER)<br>[BibTeX](../bibtex.md#ruler) |
+| 2024-03-28 | **Jamba: Hybrid Transformer-Mamba Language Models**<br>Opher Lieber et al. | ICLR 2025<br>Peer reviewed | Interleaves Transformer and Mamba layers with mixture of experts. The released model fits on one 80GB GPU and supports up to 256K tokens of context. | Not recorded | [Paper](https://arxiv.org/abs/2403.19887)<br>[BibTeX](../bibtex.md#jamba) |
+| 2024-03-08 | **GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM**<br>Hao Kang et al. | arXiv 2024<br>Preprint | Combines quantization with a low-rank and a sparse correction of the remaining error in the KV cache. | Up to 2.38x throughput and 2.29x lower peak memory (vs. Alternatives named in the paper; 4-bit compression) [[source]](https://arxiv.org/abs/2403.05527) | [Paper](https://arxiv.org/abs/2403.05527)<br>[Code](https://github.com/HaoKang-Timmy/GEAR)<br>[BibTeX](../bibtex.md#gear) |
+| 2024-02-22 | **MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases**<br>Zechun Liu et al. | ICML 2024<br>Peer reviewed | Finds that deep and thin designs with shared embeddings, grouped-query attention and block-wise weight sharing work best below one billion parameters. | Not recorded | [Paper](https://arxiv.org/abs/2402.14905)<br>[Code](https://github.com/facebookresearch/MobileLLM)<br>[BibTeX](../bibtex.md#mobilellm) |
+| 2024-02-05 | **KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache**<br>Zirui Liu et al. | ICML 2024<br>Peer reviewed | Quantizes the KV cache to 2 bits without tuning, per channel for keys and per token for values. | 2.6x less peak memory and 2.35-3.47x throughput (baseline not stated in the abstract; Llama, Falcon and Mistral) [[source]](https://arxiv.org/abs/2402.02750) | [Paper](https://arxiv.org/abs/2402.02750)<br>[Code](https://github.com/jy-yuan/KIVI)<br>[BibTeX](../bibtex.md#kivi) |
+| 2024-01-31 | **KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization**<br>Coleman Hooper et al. | NeurIPS 2024<br>Peer reviewed | Quantizes KV-cache activations below 4 bits with methods suited to the patterns of keys and values. | Up to about 1.7x speedup (vs. FP16 matrix-vector multiplication; LLaMA-7B) [[source]](https://arxiv.org/abs/2401.18079) | [Paper](https://arxiv.org/abs/2401.18079)<br>[BibTeX](../bibtex.md#kvquant) |
+| 2023-12-12 | **SGLang: Efficient Execution of Structured Language Model Programs**<br>Lianmin Zheng et al. | NeurIPS 2024<br>Peer reviewed | A language and runtime for multi-call model programs. RadixAttention reuses the KV cache across calls. | Up to 6.4x higher throughput (vs. State-of-the-art inference systems named in the paper) [[source]](https://arxiv.org/abs/2312.07104) | [Paper](https://arxiv.org/abs/2312.07104)<br>[Code](https://github.com/sgl-project/sglang)<br>[BibTeX](../bibtex.md#sglang) |
+| 2023-10-11 | **CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving**<br>Yuhan Liu et al. | SIGCOMM 2024<br>Peer reviewed | Encodes the KV cache into compact bitstreams, so stored contexts load faster over a network. | 3.5-4.3x smaller KV cache and 3.2-3.7x lower total delay (vs. Recent systems that reuse the KV cache) [[source]](https://arxiv.org/abs/2310.07240) | [Paper](https://arxiv.org/abs/2310.07240)<br>[Code](https://github.com/UChi-JCL/CacheGen)<br>[BibTeX](../bibtex.md#cachegen) |
+| 2023-09-29 | **Efficient Streaming Language Models with Attention Sinks**<br>Guangxuan Xiao et al. | ICLR 2024<br>Peer reviewed | Keeps a few initial "attention sink" tokens with a sliding window, so models can stream millions of tokens without fine-tuning. | Up to 22.2x speedup (vs. Sliding window with recomputation) [[source]](https://arxiv.org/abs/2309.17453) | [Paper](https://arxiv.org/abs/2309.17453)<br>[Code](https://github.com/mit-han-lab/streaming-llm)<br>[BibTeX](../bibtex.md#streamingllm) |
+| 2023-09-21 | **LongLoRA: Efficient Fine-tuning of Long-Context Large Language Models**<br>Yukang Chen et al. | ICLR 2024<br>Peer reviewed | Extends context length cheaply by combining shifted sparse attention during training with LoRA. It takes Llama2 7B from 4K to 100K tokens on one 8x A100 machine. | Not recorded | [Paper](https://arxiv.org/abs/2309.12307)<br>[Code](https://github.com/dvlab-research/LongLoRA)<br>[BibTeX](../bibtex.md#longlora) |
+| 2023-09-12 | **Efficient Memory Management for Large Language Model Serving with PagedAttention**<br>Woosuk Kwon et al. | SOSP 2023<br>Peer reviewed | Manages the KV cache in pages, as an operating system does with memory, which nearly removes wasted cache space. | 2-4x throughput at the same latency (vs. FasterTransformer and Orca) [[source]](https://arxiv.org/abs/2309.06180) | [Paper](https://arxiv.org/abs/2309.06180)<br>[Code](https://github.com/vllm-project/vllm)<br>[BibTeX](../bibtex.md#vllm) |
+| 2023-08-28 | **LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding**<br>Yushi Bai et al. | ACL 2024<br>Peer reviewed | A bilingual long-context benchmark with 21 datasets in 6 task categories. | Not recorded | [Paper](https://arxiv.org/abs/2308.14508)<br>[Code](https://github.com/THUDM/LongBench)<br>[BibTeX](../bibtex.md#longbench) |
 | 2023-07-17 | **FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning**<br>Tri Dao | ICLR 2024<br>Peer reviewed | Reduces non-matrix-multiply operations and improves how attention work is divided across and within GPU thread blocks. | Around 2x speedup, reaching 50-73% of theoretical maximum FLOPs/s (vs. FlashAttention; NVIDIA A100) [[source]](https://arxiv.org/abs/2307.08691) | [Paper](https://arxiv.org/abs/2307.08691)<br>[Code](https://github.com/Dao-AILab/flash-attention)<br>[BibTeX](../bibtex.md#flashattention-2) |
+| 2023-06-24 | **H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models**<br>Zhenyu Zhang et al. | NeurIPS 2023<br>Peer reviewed | Evicts KV-cache entries while keeping recent tokens and the few "heavy hitter" tokens that receive most attention. | Up to 29x throughput (vs. DeepSpeed Zero-Inference and Hugging Face Accelerate; OPT-6.7B and OPT-30B; 20% heavy hitters) [[source]](https://arxiv.org/abs/2306.14048) | [Paper](https://arxiv.org/abs/2306.14048)<br>[Code](https://github.com/FMInference/H2O)<br>[BibTeX](../bibtex.md#h2o) |
+| 2023-05-22 | **GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints**<br>Joshua Ainslie et al. | EMNLP 2023<br>Peer reviewed | Shares keys and values within groups of heads, and converts existing multi-head checkpoints using 5% of the original pre-training compute. | Not recorded | [Paper](https://arxiv.org/abs/2305.13245)<br>[BibTeX](../bibtex.md#gqa) |
+| 2023-03-13 | **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU**<br>Ying Sheng et al. | ICML 2023<br>Peer reviewed | Runs large models on one GPU by scheduling weights, activations and cache across GPU, CPU and disk, with 4-bit compression. | Not recorded | [Paper](https://arxiv.org/abs/2303.06865)<br>[Code](https://github.com/FMInference/FlexGen)<br>[BibTeX](../bibtex.md#flexgen) |
 | 2022-05-27 | **FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness**<br>Tri Dao et al. | NeurIPS 2022<br>Peer reviewed | An exact attention algorithm that uses tiling to cut reads and writes between GPU high-bandwidth memory and on-chip SRAM. | 15% faster end-to-end training (vs. MLPerf 1.1 training speed record; BERT-large; Sequence length 512) [[source]](https://arxiv.org/abs/2205.14135)<br>3x training speedup (vs. Existing baselines named in the paper; GPT-2; Sequence length 1K) [[source]](https://arxiv.org/abs/2205.14135) | [Paper](https://arxiv.org/abs/2205.14135)<br>[Code](https://github.com/Dao-AILab/flash-attention)<br>[BibTeX](../bibtex.md#flashattention) |
+| 2020-12-17 | **SpAtten: Efficient Sparse Attention Architecture with Cascade Token and Head Pruning**<br>Hanrui Wang, Zhekai Zhang, Song Han | HPCA 2021<br>Peer reviewed | Designs an algorithm and accelerator together to prune tokens and heads, and to fetch low-precision data first. | 10x less DRAM access with no accuracy loss (baseline not stated in the abstract; Average over 30 benchmarks) [[source]](https://arxiv.org/abs/2012.09852) | [Paper](https://arxiv.org/abs/2012.09852)<br>[BibTeX](../bibtex.md#spatten) |
+| 2019-11-06 | **Fast Transformer Decoding: One Write-Head is All You Need**<br>Noam Shazeer | arXiv 2019<br>Preprint | Shares one set of keys and values across all attention heads, which shrinks the KV cache and the memory bandwidth needed for decoding. | Not recorded | [Paper](https://arxiv.org/abs/1911.02150)<br>[BibTeX](../bibtex.md#multi-query-attention) |
+
+</details>
 
 ## By subtopic
 
 ### FlashAttention
 
+- 2026-11-05: [ZYFA: Speed and Accuracy of FP8 FlashAttention on AMD CDNA4](https://arxiv.org/abs/2611.07496)
+- 2026-09-27: [MpFA: Hardware-Efficient Train-Free QK4V8 FlashAttention Kernels on Blackwell GPUs](https://arxiv.org/abs/2609.33135)
+- 2026-09-24: [Efficient FlashAttention on Blackwell via Fixed-Shift Softmax and Persistent Scheduling](https://arxiv.org/abs/2610.02229)
+- 2026-09-03: [Hardware-Aware FP4 FlashAttention-4](https://arxiv.org/abs/2609.04105)
+- 2026-07-05: [HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference](https://arxiv.org/abs/2607.04302)
+- 2026-03-05: [FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling](https://arxiv.org/abs/2603.05451)
+- 2025-09-24: [AMLA: MUL by ADD in FlashAttention Rescaling](https://arxiv.org/abs/2509.25224)
+- 2024-07-11: [FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608)
 - 2023-07-17: [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691)
 - 2022-05-27: [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)
 
 ### Multi-query and grouped-query attention
 
-_No verified papers here yet._
+- 2024-02-22: [MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases](https://arxiv.org/abs/2402.14905)
+- 2023-05-22: [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245)
+- 2019-11-06: [Fast Transformer Decoding: One Write-Head is All You Need](https://arxiv.org/abs/1911.02150)
 
 ### Multi-head latent attention
 
-_No verified papers here yet._
+- 2025-10-30: [Kimi Linear: An Expressive, Efficient Attention Architecture](https://arxiv.org/abs/2510.26692)
+- 2025-09-24: [AMLA: MUL by ADD in FlashAttention Rescaling](https://arxiv.org/abs/2509.25224)
+- 2024-05-07: [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434)
 
 ### KV-cache quantization
 
-_No verified papers here yet._
+- 2026-12-14: [DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving](https://arxiv.org/abs/2612.22714)
+- 2025-04-28: [TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate](https://arxiv.org/abs/2504.19874)
+- 2024-05-26: [SpinQuant: LLM quantization with learned rotations](https://arxiv.org/abs/2405.16406)
+- 2024-03-08: [GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM](https://arxiv.org/abs/2403.05527)
+- 2024-02-05: [KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache](https://arxiv.org/abs/2402.02750)
+- 2024-01-31: [KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization](https://arxiv.org/abs/2401.18079)
+- 2023-10-11: [CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving](https://arxiv.org/abs/2310.07240)
+- 2023-03-13: [FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU](https://arxiv.org/abs/2303.06865)
 
 ### KV-cache eviction
 
-_No verified papers here yet._
+- 2026-11-16: [Global Importance Estimation for KV Cache Eviction](https://arxiv.org/abs/2611.24969)
+- 2026-09-04: [BeaconKV: Key-Value Cache Compression Guided by Beacon Queries for Efficient Large Reasoning Model Inference](https://arxiv.org/abs/2609.04971)
+- 2024-10-14: [DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads](https://arxiv.org/abs/2410.10819)
+- 2024-06-04: [PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling](https://arxiv.org/abs/2406.02069)
+- 2024-04-22: [SnapKV: LLM Knows What You are Looking for Before Generation](https://arxiv.org/abs/2404.14469)
+- 2023-09-29: [Efficient Streaming Language Models with Attention Sinks](https://arxiv.org/abs/2309.17453)
+- 2023-06-24: [H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models](https://arxiv.org/abs/2306.14048)
 
 ### Low-rank KV-cache compression
 
-_No verified papers here yet._
+- 2026-10-02: [SlimKV: Joint Token-Feature KV Cache Compression with Reconstruction-Free Beacon Attention](https://arxiv.org/abs/2610.02953)
+- 2024-07-30: [Palu: Compressing KV-Cache with Low-Rank Projection](https://arxiv.org/abs/2407.21118)
+- 2024-03-08: [GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM](https://arxiv.org/abs/2403.05527)
 
 ### Adaptive and hybrid KV-cache compression
 
-_No verified papers here yet._
+- 2026-10-02: [SlimKV: Joint Token-Feature KV Cache Compression with Reconstruction-Free Beacon Attention](https://arxiv.org/abs/2610.02953)
+- 2026-09-30: [PatchKV: Weight-Space Compensation of KV Cache](https://arxiv.org/abs/2609.39329)
+- 2024-10-14: [DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads](https://arxiv.org/abs/2410.10819)
+- 2024-07-30: [Palu: Compressing KV-Cache with Low-Rank Projection](https://arxiv.org/abs/2407.21118)
+- 2024-05-23: [MiniCache: KV Cache Compression in Depth Dimension for Large Language Models](https://arxiv.org/abs/2405.14366)
+- 2024-03-08: [GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM](https://arxiv.org/abs/2403.05527)
 
 ### Sparse attention
 
-_No verified papers here yet._
+- 2025-02-16: [Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention](https://arxiv.org/abs/2502.11089)
+- 2023-09-21: [LongLoRA: Efficient Fine-tuning of Long-Context Large Language Models](https://arxiv.org/abs/2309.12307)
+- 2020-12-17: [SpAtten: Efficient Sparse Attention Architecture with Cascade Token and Head Pruning](https://arxiv.org/abs/2012.09852)
 
 ### Long-context optimization
 
+- 2026-12-19: [Construct Before You Repair: Surrogate Contexts for Non-Prefix KV Cache Reuse](https://arxiv.org/abs/2612.32638)
+- 2026-12-14: [DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving](https://arxiv.org/abs/2612.22714)
+- 2026-11-16: [Global Importance Estimation for KV Cache Eviction](https://arxiv.org/abs/2611.24969)
+- 2026-10-02: [SlimKV: Joint Token-Feature KV Cache Compression with Reconstruction-Free Beacon Attention](https://arxiv.org/abs/2610.02953)
+- 2026-09-30: [PatchKV: Weight-Space Compensation of KV Cache](https://arxiv.org/abs/2609.39329)
+- 2026-06-09: [Dynamic Linear Attention](https://arxiv.org/abs/2606.10650)
+- 2026-05-21: [Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention](https://arxiv.org/abs/2605.22791)
+- 2026-03-05: [FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling](https://arxiv.org/abs/2603.05451)
+- 2025-10-30: [Kimi Linear: An Expressive, Efficient Attention Architecture](https://arxiv.org/abs/2510.26692)
+- 2025-02-16: [Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention](https://arxiv.org/abs/2502.11089)
+- 2024-10-14: [DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads](https://arxiv.org/abs/2410.10819)
+- 2024-07-11: [FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608)
+- 2024-05-08: [You Only Cache Once: Decoder-Decoder Architectures for Language Models](https://arxiv.org/abs/2405.05254)
+- 2024-04-22: [SnapKV: LLM Knows What You are Looking for Before Generation](https://arxiv.org/abs/2404.14469)
+- 2024-04-09: [RULER: What's the Real Context Size of Your Long-Context Language Models?](https://arxiv.org/abs/2404.06654)
+- 2024-03-28: [Jamba: Hybrid Transformer-Mamba Language Models](https://arxiv.org/abs/2403.19887)
+- 2024-01-31: [KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization](https://arxiv.org/abs/2401.18079)
+- 2023-09-29: [Efficient Streaming Language Models with Attention Sinks](https://arxiv.org/abs/2309.17453)
+- 2023-09-21: [LongLoRA: Efficient Fine-tuning of Long-Context Large Language Models](https://arxiv.org/abs/2309.12307)
+- 2023-08-28: [LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding](https://arxiv.org/abs/2308.14508)
 - 2023-07-17: [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691)
 - 2022-05-27: [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)
 
 ### KV-cache sharing and reuse
 
+- 2026-12-19: [Construct Before You Repair: Surrogate Contexts for Non-Prefix KV Cache Reuse](https://arxiv.org/abs/2612.32638)
+- 2026-11-26: [KVFocus: A Perturbation-Theoretic Token-Risk Score for Selective KV Cache Reuse in RAG](https://arxiv.org/abs/2611.36349)
+- 2025-07-17: [Apple Intelligence Foundation Language Models: Tech Report 2025](https://arxiv.org/abs/2507.13575)
 - 2024-11-20: [Hymba: A Hybrid-head Architecture for Small Language Models](https://openreview.net/pdf?id=A1ztozypga)
+- 2024-06-24: [Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving](https://arxiv.org/abs/2407.00079)
+- 2024-05-26: [CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion](https://arxiv.org/abs/2405.16444)
+- 2024-05-23: [MiniCache: KV Cache Compression in Depth Dimension for Large Language Models](https://arxiv.org/abs/2405.14366)
+- 2024-05-08: [You Only Cache Once: Decoder-Decoder Architectures for Language Models](https://arxiv.org/abs/2405.05254)
+- 2024-04-18: [RAGCache: Efficient Knowledge Caching for Retrieval-Augmented Generation](https://arxiv.org/abs/2404.12457)
+- 2023-12-12: [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+- 2023-10-11: [CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving](https://arxiv.org/abs/2310.07240)
+- 2023-09-12: [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)

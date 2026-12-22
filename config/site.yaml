@@ -12,4 +12,4 @@ focus_topics:
     subcategories: [mqa-gqa, mla, kv-quantization, kv-eviction, kv-low-rank, kv-hybrid, kv-sharing]
   - title: FlashAttention and efficient attention
     page: D
-    subcategories: [flashattention, sparse-attention, long-context]
+    subcategories: [flashattention, sparse-attention]

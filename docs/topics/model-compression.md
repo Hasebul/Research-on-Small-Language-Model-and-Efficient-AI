@@ -10,30 +10,89 @@ Techniques that make an existing model smaller or cheaper to run.
 
 | First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-05 | **ZYFA: Speed and Accuracy of FP8 FlashAttention on AMD CDNA4**<br>Quentin Anthony et al. | arXiv 2026<br>Preprint | FP8 attention kernels for AMD GPUs that compute probabilities without an exponential and interleave softmax with matrix work across thread groups. | 1.16-1.76x throughput (vs. AMD AITER kernels; AMD MI355X; Attention inputs from three models) [[source]](https://arxiv.org/abs/2611.07496) | [Paper](https://arxiv.org/abs/2611.07496)<br>[Code](https://github.com/Zyphra/zyfa)<br>[BibTeX](../bibtex.md#zyfa) |
+| 2026-09-27 | **MpFA: Hardware-Efficient Train-Free QK4V8 FlashAttention Kernels on Blackwell GPUs**<br>Chencheng Deng, Jianbin Fang, Dezun Dong | arXiv 2026<br>Preprint | A training-free Blackwell attention kernel that uses FP4 for the query-key product and FP8 for the value product, with a correction that recovers part of the lost accuracy. | 2.81x end-to-end output throughput (vs. FlashAttention-4 in BF16; Llama-3.1-8B and Qwen3-14B; NVIDIA SM100; 16K-128K contexts) [[source]](https://arxiv.org/abs/2609.33135) | [Paper](https://arxiv.org/abs/2609.33135)<br>[BibTeX](../bibtex.md#mpfa) |
+| 2026-09-03 | **Hardware-Aware FP4 FlashAttention-4**<br>Robert Hu | arXiv 2026<br>Preprint | Maps attention scores directly to FP4 probabilities for non-causal inference, and passes the forward quantization into the backward pass for training. | Up to 2.13x forward throughput (vs. BF16; NVIDIA GB200; Non-causal inference) [[source]](https://arxiv.org/abs/2609.04105) | [Paper](https://arxiv.org/abs/2609.04105)<br>[BibTeX](../bibtex.md#fp4-flashattention-4) |
+| 2026-07-05 | **HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference**<br>Hui Dong et al. | arXiv 2026<br>Preprint | Runs both matrix products of FlashAttention in 4 bits on Ascend NPUs and corrects a scaling error in the softmax normalizer. The latency gain is projected, not measured on hardware. | Not recorded | [Paper](https://arxiv.org/abs/2607.04302)<br>[BibTeX](../bibtex.md#hifa4) |
+| 2025-10-13 | **QeRL: Beyond Efficiency - Quantization-enhanced Reinforcement Learning for LLMs**<br>Wei Huang et al. | ICLR 2026<br>Peer reviewed | Combines NVFP4 quantization with LoRA to speed up the rollout phase of reinforcement learning. It trains a 32B model on one H100 80GB GPU. | Over 1.5x faster rollout (baseline not stated in the abstract) [[source]](https://arxiv.org/abs/2510.11696) | [Paper](https://arxiv.org/abs/2510.11696)<br>[Code](https://github.com/NVlabs/QeRL)<br>[BibTeX](../bibtex.md#qerl) |
+| 2025-07-17 | **Apple Intelligence Foundation Language Models: Tech Report 2025**<br>Ethan Li et al. | arXiv 2025<br>Technical report | Describes a 3B on-device model with KV-cache sharing and 2-bit quantization-aware training, and a larger mixture-of-experts server model. | Not recorded | [Paper](https://arxiv.org/abs/2507.13575)<br>[BibTeX](../bibtex.md#apple-foundation-models-2025) |
+| 2025-04-28 | **TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate**<br>Amir Zandieh et al. | ICLR 2026<br>Peer reviewed | An online vector quantizer that combines a random rotation with a 1-bit correction step, with distortion close to the theoretical limit. | Not recorded | [Paper](https://arxiv.org/abs/2504.19874)<br>[BibTeX](../bibtex.md#turboquant) |
 | 2025-01-22 | **DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning**<br>Daya Guo et al. | Nature 2025<br>Peer reviewed | Shows that reasoning can be trained with reinforcement learning without human-labelled reasoning traces, and that the resulting models can be used to improve smaller ones. | Not recorded | [Paper](https://doi.org/10.1038/s41586-025-09422-z)<br>[BibTeX](../bibtex.md#deepseek-r1) |
+| 2024-10-21 | **1-bit AI Infra: Part 1.1, Fast and Lossless BitNet b1.58 Inference on CPUs**<br>Jinheng Wang et al. | arXiv 2024<br>Preprint | CPU kernels for lossless inference of ternary-weight BitNet models. | 2.37-6.17x speedup (baseline not stated in the abstract; BitNet b1.58; x86 CPUs) [[source]](https://arxiv.org/abs/2410.16144) | [Paper](https://arxiv.org/abs/2410.16144)<br>[Code](https://github.com/microsoft/BitNet)<br>[BibTeX](../bibtex.md#bitnet-cpp) |
+| 2024-07-19 | **Compact Language Models via Pruning and Knowledge Distillation**<br>Saurav Muralidharan et al. | NeurIPS 2024<br>Peer reviewed | Gives a guide to combining structured pruning with distillation, and uses it to derive 8B and 4B models from a 15B model. | Up to 40x fewer training tokens per model (vs. Training from scratch; Minitron 8B and 4B) [[source]](https://arxiv.org/abs/2407.14679) | [Paper](https://arxiv.org/abs/2407.14679)<br>[BibTeX](../bibtex.md#minitron) |
+
+<details>
+<summary><b>Read more: 16 older papers</b></summary>
+
+| First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2024-05-26 | **SpinQuant: LLM quantization with learned rotations**<br>Zechun Liu et al. | ICLR 2025<br>Peer reviewed | Learns rotation matrices that make weights, activations and the KV cache easier to quantize to 4 bits. | Not recorded | [Paper](https://arxiv.org/abs/2405.16406)<br>[Code](https://github.com/facebookresearch/SpinQuant)<br>[BibTeX](../bibtex.md#spinquant) |
+| 2024-03-12 | **SVD-LLM: Truncation-aware Singular Value Decomposition for Large Language Model Compression**<br>Xin Wang et al. | ICLR 2025<br>Peer reviewed | Compresses models with singular value decomposition that accounts for the error caused by truncation. | Not recorded | [Paper](https://arxiv.org/abs/2403.07378)<br>[Code](https://github.com/AIoT-MLSys-Lab/SVD-LLM)<br>[BibTeX](../bibtex.md#svd-llm) |
+| 2024-02-27 | **The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits**<br>Shuming Ma et al. | arXiv 2024<br>Preprint | Trains models whose weights are only -1, 0 or 1. It matches full-precision models of the same size in perplexity and task performance. | Not recorded | [Paper](https://arxiv.org/abs/2402.17764)<br>[BibTeX](../bibtex.md#bitnet-b158) |
+| 2024-02-06 | **QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks**<br>Albert Tseng et al. | ICML 2024<br>Peer reviewed | Improves weight quantization at 4 bits and below with randomized Hadamard transforms and lattice-based vector codebooks. | Not recorded | [Paper](https://arxiv.org/abs/2402.04396)<br>[Code](https://github.com/Cornell-RelaxML/quip-sharp)<br>[BibTeX](../bibtex.md#quip-sharp) |
+| 2023-11-01 | **Distil-Whisper: Robust Knowledge Distillation via Large-Scale Pseudo Labelling**<br>Sanchit Gandhi, Patrick von Platen, Alexander M. Rush | arXiv 2023<br>Preprint | Distills the Whisper speech model using large-scale pseudo-labels. It can also act as a draft model for Whisper. | 5.8x faster with 51% fewer parameters (vs. Whisper; Within 1% word error rate on out-of-distribution data) [[source]](https://arxiv.org/abs/2311.00430) | [Paper](https://arxiv.org/abs/2311.00430)<br>[BibTeX](../bibtex.md#distil-whisper) |
+| 2023-06-20 | **A Simple and Effective Pruning Approach for Large Language Models**<br>Mingjie Sun et al. | ICLR 2024<br>Peer reviewed | Prunes weights with the smallest magnitude multiplied by their input activations. It needs no retraining or weight updates. | Not recorded | [Paper](https://arxiv.org/abs/2306.11695)<br>[Code](https://github.com/locuslab/wanda)<br>[BibTeX](../bibtex.md#wanda) |
+| 2023-06-14 | **MiniLLM: On-Policy Distillation of Large Language Models**<br>Yuxian Gu et al. | ICLR 2024<br>Peer reviewed | Distills large language models into smaller ones using reverse KL divergence, tested on students from 120M to 13B parameters. | Not recorded | [Paper](https://arxiv.org/abs/2306.08543)<br>[Code](https://github.com/microsoft/LMOps)<br>[BibTeX](../bibtex.md#minillm) |
+| 2023-06-01 | **AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration**<br>Ji Lin et al. | MLSys 2024<br>Peer reviewed | Protects the 1% of weights that matter most, found from activation statistics, when quantizing to low bit widths. Includes the TinyChat inference framework. | More than 3x speedup with TinyChat (vs. Hugging Face FP16 implementation; Desktop and mobile GPUs) [[source]](https://arxiv.org/abs/2306.00978) | [Paper](https://arxiv.org/abs/2306.00978)<br>[Code](https://github.com/mit-han-lab/llm-awq)<br>[BibTeX](../bibtex.md#awq) |
+| 2023-05-23 | **QLoRA: Efficient Finetuning of Quantized LLMs**<br>Tim Dettmers et al. | NeurIPS 2023<br>Peer reviewed | Backpropagates through a frozen 4-bit model into LoRA adapters, and introduces the NF4 data type. It fine-tunes a 65B model on one 48GB GPU. | Not recorded | [Paper](https://arxiv.org/abs/2305.14314)<br>[BibTeX](../bibtex.md#qlora) |
+| 2023-05-19 | **LLM-Pruner: On the Structural Pruning of Large Language Models**<br>Xinyin Ma, Gongfan Fang, Xinchao Wang | NeurIPS 2023<br>Peer reviewed | Structurally prunes coupled parts of a model while keeping its general ability, then recovers performance with 3 hours of tuning on 50K data samples. | Not recorded | [Paper](https://arxiv.org/abs/2305.11627)<br>[Code](https://github.com/horseee/LLM-Pruner)<br>[BibTeX](../bibtex.md#llm-pruner) |
+| 2023-01-02 | **SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot**<br>Elias Frantar, Dan Alistarh | ICML 2023<br>Peer reviewed | Prunes GPT-family models to at least 50% sparsity in one shot, without retraining and with little accuracy loss. | Not recorded | [Paper](https://arxiv.org/abs/2301.00774)<br>[Code](https://github.com/IST-DASLab/sparsegpt)<br>[BibTeX](../bibtex.md#sparsegpt) |
+| 2022-11-18 | **SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models**<br>Guangxuan Xiao et al. | ICML 2023<br>Peer reviewed | Moves quantization difficulty from activations to weights, which enables 8-bit weights and activations without training. | Up to 1.56x speedup and 2x less memory (baseline not stated in the abstract) [[source]](https://arxiv.org/abs/2211.10438) | [Paper](https://arxiv.org/abs/2211.10438)<br>[Code](https://github.com/mit-han-lab/smoothquant)<br>[BibTeX](../bibtex.md#smoothquant) |
+| 2022-10-31 | **GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers**<br>Elias Frantar et al. | ICLR 2023<br>Peer reviewed | One-shot weight quantization to 3 or 4 bits based on approximate second-order information. | More than double the compression gains (vs. Earlier one-shot quantization methods) [[source]](https://arxiv.org/abs/2210.17323) | [Paper](https://arxiv.org/abs/2210.17323)<br>[Code](https://github.com/IST-DASLab/gptq)<br>[BibTeX](../bibtex.md#gptq) |
+| 2018-11-21 | **HAQ: Hardware-Aware Automated Quantization with Mixed Precision**<br>Kuan Wang et al. | CVPR 2019<br>Peer reviewed | Uses reinforcement learning with feedback from the hardware to choose a bit width for each layer. | 1.4-1.95x lower latency and 1.9x lower energy (vs. Fixed-bitwidth quantization) [[source]](https://arxiv.org/abs/1811.08886) | [Paper](https://arxiv.org/abs/1811.08886)<br>[BibTeX](../bibtex.md#haq) |
+| 2016-02-04 | **EIE: Efficient Inference Engine on Compressed Deep Neural Network**<br>Song Han et al. | ISCA 2016<br>Peer reviewed | A hardware accelerator that runs pruned and weight-shared networks directly in compressed form. | 189x faster than CPU and 13x faster than GPU (vs. CPU and GPU running the uncompressed network; Nine neural network benchmarks) [[source]](https://arxiv.org/abs/1602.01528) | [Paper](https://arxiv.org/abs/1602.01528)<br>[BibTeX](../bibtex.md#eie) |
+| 2015-10-01 | **Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding**<br>Song Han, Huizi Mao, William J. Dally | ICLR 2016<br>Peer reviewed | Chains pruning, trained quantization and Huffman coding to shrink networks without losing accuracy. | 35x less storage (vs. Uncompressed model; AlexNet; ImageNet) [[source]](https://arxiv.org/abs/1510.00149)<br>49x less storage (vs. Uncompressed model; VGG-16; ImageNet) [[source]](https://arxiv.org/abs/1510.00149) | [Paper](https://arxiv.org/abs/1510.00149)<br>[BibTeX](../bibtex.md#deep-compression) |
+
+</details>
 
 ## By subtopic
 
 ### Weight and activation quantization
 
-_No verified papers here yet._
+- 2026-11-05: [ZYFA: Speed and Accuracy of FP8 FlashAttention on AMD CDNA4](https://arxiv.org/abs/2611.07496)
+- 2026-09-27: [MpFA: Hardware-Efficient Train-Free QK4V8 FlashAttention Kernels on Blackwell GPUs](https://arxiv.org/abs/2609.33135)
+- 2026-09-03: [Hardware-Aware FP4 FlashAttention-4](https://arxiv.org/abs/2609.04105)
+- 2026-07-05: [HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference](https://arxiv.org/abs/2607.04302)
+- 2025-10-13: [QeRL: Beyond Efficiency - Quantization-enhanced Reinforcement Learning for LLMs](https://arxiv.org/abs/2510.11696)
+- 2025-07-17: [Apple Intelligence Foundation Language Models: Tech Report 2025](https://arxiv.org/abs/2507.13575)
+- 2025-04-28: [TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate](https://arxiv.org/abs/2504.19874)
+- 2024-10-21: [1-bit AI Infra: Part 1.1, Fast and Lossless BitNet b1.58 Inference on CPUs](https://arxiv.org/abs/2410.16144)
+- 2024-05-26: [SpinQuant: LLM quantization with learned rotations](https://arxiv.org/abs/2405.16406)
+- 2024-02-27: [The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits](https://arxiv.org/abs/2402.17764)
+- 2024-02-06: [QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks](https://arxiv.org/abs/2402.04396)
+- 2023-06-01: [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978)
+- 2023-05-23: [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)
+- 2022-11-18: [SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models](https://arxiv.org/abs/2211.10438)
+- 2022-10-31: [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323)
+- 2018-11-21: [HAQ: Hardware-Aware Automated Quantization with Mixed Precision](https://arxiv.org/abs/1811.08886)
+- 2015-10-01: [Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding](https://arxiv.org/abs/1510.00149)
 
 ### Structured and unstructured pruning
 
-_No verified papers here yet._
+- 2024-07-19: [Compact Language Models via Pruning and Knowledge Distillation](https://arxiv.org/abs/2407.14679)
+- 2023-06-20: [A Simple and Effective Pruning Approach for Large Language Models](https://arxiv.org/abs/2306.11695)
+- 2023-05-19: [LLM-Pruner: On the Structural Pruning of Large Language Models](https://arxiv.org/abs/2305.11627)
+- 2023-01-02: [SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot](https://arxiv.org/abs/2301.00774)
+- 2015-10-01: [Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding](https://arxiv.org/abs/1510.00149)
 
 ### Knowledge distillation
 
 - 2025-01-22: [DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning](https://doi.org/10.1038/s41586-025-09422-z)
+- 2024-07-19: [Compact Language Models via Pruning and Knowledge Distillation](https://arxiv.org/abs/2407.14679)
+- 2023-11-01: [Distil-Whisper: Robust Knowledge Distillation via Large-Scale Pseudo Labelling](https://arxiv.org/abs/2311.00430)
+- 2023-06-14: [MiniLLM: On-Policy Distillation of Large Language Models](https://arxiv.org/abs/2306.08543)
 
 ### Low-rank decomposition
 
-_No verified papers here yet._
+- 2024-03-12: [SVD-LLM: Truncation-aware Singular Value Decomposition for Large Language Model Compression](https://arxiv.org/abs/2403.07378)
 
 ### Sparsity
 
-_No verified papers here yet._
+- 2023-06-20: [A Simple and Effective Pruning Approach for Large Language Models](https://arxiv.org/abs/2306.11695)
+- 2023-01-02: [SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot](https://arxiv.org/abs/2301.00774)
+- 2016-02-04: [EIE: Efficient Inference Engine on Compressed Deep Neural Network](https://arxiv.org/abs/1602.01528)
 
 ### Hybrid compression
 
-_No verified papers here yet._
+- 2024-07-19: [Compact Language Models via Pruning and Knowledge Distillation](https://arxiv.org/abs/2407.14679)
+- 2015-10-01: [Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding](https://arxiv.org/abs/1510.00149)

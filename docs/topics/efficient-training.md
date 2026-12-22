@@ -10,35 +10,78 @@ Methods that reduce the data, memory or compute needed to train and adapt models
 
 | First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-09-03 | **Hardware-Aware FP4 FlashAttention-4**<br>Robert Hu | arXiv 2026<br>Preprint | Maps attention scores directly to FP4 probabilities for non-causal inference, and passes the forward quantization into the backward pass for training. | Up to 2.13x forward throughput (vs. BF16; NVIDIA GB200; Non-causal inference) [[source]](https://arxiv.org/abs/2609.04105) | [Paper](https://arxiv.org/abs/2609.04105)<br>[BibTeX](../bibtex.md#fp4-flashattention-4) |
+| 2025-10-13 | **QeRL: Beyond Efficiency - Quantization-enhanced Reinforcement Learning for LLMs**<br>Wei Huang et al. | ICLR 2026<br>Peer reviewed | Combines NVFP4 quantization with LoRA to speed up the rollout phase of reinforcement learning. It trains a 32B model on one H100 80GB GPU. | Over 1.5x faster rollout (baseline not stated in the abstract) [[source]](https://arxiv.org/abs/2510.11696) | [Paper](https://arxiv.org/abs/2510.11696)<br>[Code](https://github.com/NVlabs/QeRL)<br>[BibTeX](../bibtex.md#qerl) |
+| 2025-02-24 | **Muon is Scalable for LLM Training**<br>Jingyuan Liu et al. | arXiv 2025<br>Preprint | Scales the Muon optimizer to large models by adding weight decay and adjusting per-parameter update sizes, and releases the Moonlight models. | About 2x computational efficiency (vs. AdamW; Compute-optimal training) [[source]](https://arxiv.org/abs/2502.16982) | [Paper](https://arxiv.org/abs/2502.16982)<br>[BibTeX](../bibtex.md#muon-scalable) |
 | 2025-01-22 | **DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning**<br>Daya Guo et al. | Nature 2025<br>Peer reviewed | Shows that reasoning can be trained with reinforcement learning without human-labelled reasoning traces, and that the resulting models can be used to improve smaller ones. | Not recorded | [Paper](https://doi.org/10.1038/s41586-025-09422-z)<br>[BibTeX](../bibtex.md#deepseek-r1) |
+| 2024-07-11 | **FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision**<br>Jay Shah et al. | NeurIPS 2024<br>Peer reviewed | Overlaps computation and data movement on Hopper GPUs, and uses FP8 low precision with block quantization. | 1.5-2.0x speedup, up to 740 TFLOPs/s with FP16 (vs. FlashAttention-2; NVIDIA H100) [[source]](https://arxiv.org/abs/2407.08608) | [Paper](https://arxiv.org/abs/2407.08608)<br>[BibTeX](../bibtex.md#flashattention-3) |
 | 2024-04-04 | **ReFT: Representation Finetuning for Language Models**<br>Zhengxuan Wu et al. | NeurIPS 2024<br>Peer reviewed | Freezes the base model and learns task-specific edits to its hidden representations. The main variant, LoReFT, restricts the edits to a low-rank linear subspace. | 15-65x more parameter-efficient (vs. LoRA) [[source]](https://arxiv.org/abs/2404.03592) | [Paper](https://arxiv.org/abs/2404.03592)<br>[Code](https://github.com/stanfordnlp/pyreft)<br>[BibTeX](../bibtex.md#reft) |
+| 2024-03-06 | **GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection**<br>Jiawei Zhao et al. | ICML 2024<br>Peer reviewed | Projects gradients to a low-rank space, which allows full-parameter training with a much smaller optimizer state. | 63.3% less total training memory with 8-bit GaLore (vs. BF16 baseline) [[source]](https://arxiv.org/abs/2403.03507) | [Paper](https://arxiv.org/abs/2403.03507)<br>[BibTeX](../bibtex.md#galore) |
+| 2024-02-14 | **DoRA: Weight-Decomposed Low-Rank Adaptation**<br>Shih-Yang Liu et al. | ICML 2024<br>Peer reviewed | Splits pre-trained weights into magnitude and direction, and applies LoRA to the direction only, with no added inference cost. | Not recorded | [Paper](https://arxiv.org/abs/2402.09353)<br>[Code](https://github.com/NVlabs/DoRA)<br>[BibTeX](../bibtex.md#dora) |
+| 2024-02-06 | **LESS: Selecting Influential Data for Targeted Instruction Tuning**<br>Mengzhou Xia et al. | ICML 2024<br>Peer reviewed | Selects the instruction data most useful for a target task by comparing low-rank gradient features. Training on the selected 5% often beats training on the full dataset. | Not recorded | [Paper](https://arxiv.org/abs/2402.04333)<br>[Code](https://github.com/princeton-nlp/LESS)<br>[BibTeX](../bibtex.md#less) |
+| 2023-09-21 | **LongLoRA: Efficient Fine-tuning of Long-Context Large Language Models**<br>Yukang Chen et al. | ICLR 2024<br>Peer reviewed | Extends context length cheaply by combining shifted sparse attention during training with LoRA. It takes Llama2 7B from 4K to 100K tokens on one 8x A100 machine. | Not recorded | [Paper](https://arxiv.org/abs/2309.12307)<br>[Code](https://github.com/dvlab-research/LongLoRA)<br>[BibTeX](../bibtex.md#longlora) |
+
+<details>
+<summary><b>Read more: 7 older papers</b></summary>
+
+| First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2023-05-23 | **QLoRA: Efficient Finetuning of Quantized LLMs**<br>Tim Dettmers et al. | NeurIPS 2023<br>Peer reviewed | Backpropagates through a frozen 4-bit model into LoRA adapters, and introduces the NF4 data type. It fine-tunes a 65B model on one 48GB GPU. | Not recorded | [Paper](https://arxiv.org/abs/2305.14314)<br>[BibTeX](../bibtex.md#qlora) |
+| 2023-05-17 | **DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining**<br>Sang Michael Xie et al. | NeurIPS 2023<br>Peer reviewed | Uses a small proxy model to learn how much of each data domain to include in pretraining. | 2.6x fewer training steps to reach baseline accuracy (vs. The Pile's default domain weights; 8B-parameter model) [[source]](https://arxiv.org/abs/2305.10429) | [Paper](https://arxiv.org/abs/2305.10429)<br>[BibTeX](../bibtex.md#doremi) |
+| 2022-06-29 | **Beyond neural scaling laws: beating power law scaling via data pruning**<br>Ben Sorscher et al. | NeurIPS 2022<br>Peer reviewed | Shows in theory and on image classification that pruning data with a good ranking metric can beat power-law scaling of error with dataset size. | Not recorded | [Paper](https://arxiv.org/abs/2206.14486)<br>[BibTeX](../bibtex.md#data-pruning-scaling) |
+| 2021-06-17 | **LoRA: Low-Rank Adaptation of Large Language Models**<br>Edward J. Hu et al. | ICLR 2022<br>Peer reviewed | Freezes the pre-trained weights and trains low-rank matrices added to each layer. | 10,000x fewer trainable parameters and 3x less GPU memory (vs. Full fine-tuning with Adam; GPT-3 175B) [[source]](https://arxiv.org/abs/2106.09685) | [Paper](https://arxiv.org/abs/2106.09685)<br>[Code](https://github.com/microsoft/LoRA)<br>[BibTeX](../bibtex.md#lora) |
+| 2019-10-04 | **ZeRO: Memory Optimizations Toward Training Trillion Parameter Models**<br>Samyam Rajbhandari et al. | SC 2020<br>Peer reviewed | Partitions optimizer states, gradients and parameters across devices so that large models train without replicating memory. | 8x larger models and 10x higher performance (vs. State of the art at the time; 400 GPUs) [[source]](https://arxiv.org/abs/1910.02054) | [Paper](https://arxiv.org/abs/1910.02054)<br>[BibTeX](../bibtex.md#zero) |
+| 2019-02-02 | **Parameter-Efficient Transfer Learning for NLP**<br>Neil Houlsby et al. | ICML 2019<br>Peer reviewed | Inserts small trainable adapter modules into a frozen model, so each new task adds few parameters. | 3.6% added parameters per task, within 0.4% of full fine-tuning (vs. Full fine-tuning; BERT; GLUE) [[source]](https://arxiv.org/abs/1902.00751) | [Paper](https://arxiv.org/abs/1902.00751)<br>[BibTeX](../bibtex.md#adapters) |
+| 2017-10-10 | **Mixed Precision Training**<br>Paulius Micikevicius et al. | ICLR 2018<br>Peer reviewed | Trains networks in half precision, using loss scaling and a single-precision copy of the weights to avoid losing information. | Nearly 2x less memory (vs. Single-precision training) [[source]](https://arxiv.org/abs/1710.03740) | [Paper](https://arxiv.org/abs/1710.03740)<br>[BibTeX](../bibtex.md#mixed-precision-training) |
+
+</details>
 
 ## By subtopic
 
 ### Data-efficient pretraining
 
-_No verified papers here yet._
+- 2025-02-24: [Muon is Scalable for LLM Training](https://arxiv.org/abs/2502.16982)
+- 2023-05-17: [DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining](https://arxiv.org/abs/2305.10429)
+- 2022-06-29: [Beyond neural scaling laws: beating power law scaling via data pruning](https://arxiv.org/abs/2206.14486)
 
 ### Data selection and pruning
 
-_No verified papers here yet._
+- 2024-02-06: [LESS: Selecting Influential Data for Targeted Instruction Tuning](https://arxiv.org/abs/2402.04333)
+- 2023-05-17: [DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining](https://arxiv.org/abs/2305.10429)
+- 2022-06-29: [Beyond neural scaling laws: beating power law scaling via data pruning](https://arxiv.org/abs/2206.14486)
 
 ### Mixed-precision training
 
-_No verified papers here yet._
+- 2026-09-03: [Hardware-Aware FP4 FlashAttention-4](https://arxiv.org/abs/2609.04105)
+- 2024-07-11: [FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608)
+- 2024-03-06: [GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection](https://arxiv.org/abs/2403.03507)
+- 2017-10-10: [Mixed Precision Training](https://arxiv.org/abs/1710.03740)
 
 ### Distributed training
 
-_No verified papers here yet._
+- 2025-02-24: [Muon is Scalable for LLM Training](https://arxiv.org/abs/2502.16982)
+- 2019-10-04: [ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](https://arxiv.org/abs/1910.02054)
 
 ### Parameter-efficient fine-tuning
 
 - 2024-04-04: [ReFT: Representation Finetuning for Language Models](https://arxiv.org/abs/2404.03592)
+- 2024-03-06: [GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection](https://arxiv.org/abs/2403.03507)
+- 2024-02-14: [DoRA: Weight-Decomposed Low-Rank Adaptation](https://arxiv.org/abs/2402.09353)
+- 2023-05-23: [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)
+- 2021-06-17: [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
+- 2019-02-02: [Parameter-Efficient Transfer Learning for NLP](https://arxiv.org/abs/1902.00751)
 
 ### LoRA, QLoRA, adapters and ReFT
 
+- 2025-10-13: [QeRL: Beyond Efficiency - Quantization-enhanced Reinforcement Learning for LLMs](https://arxiv.org/abs/2510.11696)
 - 2024-04-04: [ReFT: Representation Finetuning for Language Models](https://arxiv.org/abs/2404.03592)
+- 2024-02-14: [DoRA: Weight-Decomposed Low-Rank Adaptation](https://arxiv.org/abs/2402.09353)
+- 2023-09-21: [LongLoRA: Efficient Fine-tuning of Long-Context Large Language Models](https://arxiv.org/abs/2309.12307)
+- 2023-05-23: [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)
+- 2021-06-17: [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685)
+- 2019-02-02: [Parameter-Efficient Transfer Learning for NLP](https://arxiv.org/abs/1902.00751)
 
 ### Efficient reinforcement learning and post-training
 
+- 2025-10-13: [QeRL: Beyond Efficiency - Quantization-enhanced Reinforcement Learning for LLMs](https://arxiv.org/abs/2510.11696)
 - 2025-01-22: [DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning](https://doi.org/10.1038/s41586-025-09422-z)
