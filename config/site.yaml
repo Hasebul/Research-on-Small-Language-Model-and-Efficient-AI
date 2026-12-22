@@ -1,0 +1,15 @@
+title: Awesome Efficient AI
+repo: Hasebul/Research-on-Small-Language-Model-and-Efficient-AI
+# Papers visible in each list before the "Read more" section.
+visible_papers: 10
+# Shown on the README, in this order. A topic is a list of subcategory ids.
+focus_topics:
+  - title: LLM architecture optimization
+    page: A
+    subcategories: [slm, efficient-transformers, ssm, hybrid-architectures, moe, linear-attention, conditional-computation]
+  - title: KV-cache optimization
+    page: D
+    subcategories: [mqa-gqa, mla, kv-quantization, kv-eviction, kv-low-rank, kv-hybrid, kv-sharing]
+  - title: FlashAttention and efficient attention
+    page: D
+    subcategories: [flashattention, sparse-attention, long-context]
