@@ -1,8 +1,9 @@
-"""Command line: python -m efficient_ai {build,check}"""
+"""Command line: python -m efficient_ai {build,check,discover}"""
 import argparse
 import subprocess
 import sys
 
+from . import discover
 from .data import ROOT, load_all
 from .render import build_files
 from .validate import check_all, check_nothing_removed
@@ -14,7 +15,13 @@ def main(argv=None):
     commands.add_parser("build", help="validate the data and regenerate all pages")
     check = commands.add_parser("check", help="validate the data and confirm the pages are up to date")
     check.add_argument("--base", help="git revision to compare with; fails if a paper was removed since")
+    find = commands.add_parser("discover", help="search for new papers and update data/papers.yaml")
+    find.add_argument("--days", type=int, help="days to search; by default, since the newest paper in the database")
+    find.add_argument("--report", help="write a summary for the pull request to this file")
     args = parser.parse_args(argv)
+
+    if args.command == "discover":
+        return discover.run(args.days, args.report)
 
     db = load_all()
     errors = check_all(db)

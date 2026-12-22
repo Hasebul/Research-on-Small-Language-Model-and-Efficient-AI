@@ -1,0 +1,93 @@
+# Settings for the weekly paper search (python -m efficient_ai discover).
+
+# The search starts this many days before the newest paper already in the database.
+# So a week that was skipped, or a pull request merged late, is caught up next time.
+overlap_days: 3
+max_window_days: 60
+
+# Papers added per topic for each week searched. The rest are listed in the pull request.
+max_new_per_topic: 4
+
+arxiv_categories: [cs.CL, cs.LG, cs.CV, cs.AR, cs.DC, cs.AI, cs.SD, eess.AS]
+
+# arXiv ids that must not be added again, for example after you reject one in review.
+ignore: []
+
+# A paper is considered when a phrase is in its title, or when it was accepted at a venue
+# below and its abstract has two phrases of one subtopic. Hyphens and case do not matter.
+phrases:
+  slm: [small language model, small language models, compact language model]
+  efficient-transformers: [efficient transformer, efficient transformers]
+  ssm: [state space model, state space models, mamba]
+  hybrid-architectures: [hybrid architecture, hybrid attention, hybrid mamba]
+  moe: [mixture of experts, moe, expert pruning, expert skipping]
+  linear-attention: [linear attention, deltanet, rwkv]
+  conditional-computation: [conditional computation, mixture of depths]
+  data-efficient-pretraining: [data efficient pretraining, efficient pretraining, efficient pre training]
+  data-selection: [data selection, data pruning, coreset selection]
+  mixed-precision: [mixed precision training, low precision training, fp8 training]
+  distributed-training: [distributed training, pipeline parallelism, tensor parallelism]
+  peft: [parameter efficient fine tuning, parameter efficient finetuning, peft]
+  lora-reft: [lora, qlora, low rank adaptation, representation finetuning]
+  efficient-rl: [efficient reinforcement learning for llm, rollout efficiency, efficient grpo]
+  quantization: [post training quantization, llm quantization, weight quantization, quantization aware training]
+  pruning: [structured pruning, llm pruning, model pruning, layer pruning]
+  distillation: [knowledge distillation, on policy distillation]
+  low-rank: [low rank decomposition, singular value decomposition for llm, svd compression]
+  sparsity: [weight sparsity, activation sparsity, sparse llm]
+  flashattention: [flashattention, flash attention, attention kernel, attention kernels]
+  mqa-gqa: [multi query attention, grouped query attention]
+  mla: [multi head latent attention]
+  kv-quantization: [kv cache quantization, quantized kv cache]
+  kv-eviction: [kv cache eviction, kv eviction, kv cache pruning]
+  kv-low-rank: [low rank kv cache]
+  kv-hybrid: [kv cache compression, kv compression, kv cache]
+  sparse-attention: [sparse attention]
+  long-context: [long context inference, efficient long context]
+  kv-sharing: [kv cache reuse, kv cache sharing, kv reuse, prefix caching]
+  speculative-decoding: [speculative decoding, speculative sampling]
+  early-exit: [early exit, early exiting, layer skipping]
+  continuous-batching: [continuous batching, llm serving]
+  offloading: [offloading for llm, llm offloading, flash offloading]
+  distributed-inference: [distributed inference, disaggregated serving, disaggregated inference]
+  efficient-vlm: [efficient vision language model, efficient vision language models, efficient multimodal large language models]
+  visual-token-compression: [visual token compression, visual token reduction, vision token compression]
+  token-pruning-merging: [visual token pruning, vision token pruning, token pruning, token merging]
+  video: [video token compression, frame selection, keyframe selection]
+  audio: [efficient speech recognition, speech token compression, audio token compression]
+  diffusion: [efficient diffusion, diffusion acceleration, few step diffusion, diffusion caching]
+  on-device: [on device llm, on device language model, on device inference, edge llm]
+  mobile: [smartphone, mobile devices]
+  energy: [energy efficient inference, energy efficient llm]
+  accelerators: [llm accelerator, transformer accelerator, processing in memory]
+  co-design: [hardware software co design, algorithm hardware co design]
+  reasoning-tokens: [efficient reasoning, chain of thought compression, overthinking, reasoning compression]
+  test-time-compute: [test time compute, test time scaling]
+  routing: [llm routing, model routing, model cascade, llm cascade]
+  slm-agents: [small language model agents, slm agents]
+  tool-calling: [efficient tool calling, parallel tool calling, parallel function calling]
+  context-management: [prompt compression, context compression]
+  rag: [efficient retrieval augmented generation, efficient rag]
+  energy-measurement: [energy consumption of llm, inference energy, energy benchmark]
+
+# `match` recognises the venue in a proceedings name. The key is matched in arXiv comments.
+venues:
+  NeurIPS: {name: Conference on Neural Information Processing Systems, match: Neural Information Processing Systems}
+  ICML: {name: International Conference on Machine Learning, match: International Conference on Machine Learning$}
+  ICLR: {name: International Conference on Learning Representations, match: International Conference on Learning Representations}
+  AAAI: {name: AAAI Conference on Artificial Intelligence, match: AAAI Conference on Artificial Intelligence}
+  IJCAI: {name: International Joint Conference on Artificial Intelligence, match: International Joint Conference on Artificial Intelligence}
+  NAACL: {name: Conference of the Nations of the Americas Chapter of the ACL, match: Americas Chapter of the Association for Computational Linguistics}
+  EACL: {name: Conference of the European Chapter of the ACL, match: European Chapter of the Association for Computational Linguistics}
+  EMNLP: {name: Conference on Empirical Methods in Natural Language Processing, match: "Empirical Methods in Natural Language Processing|Computational Linguistics: EMNLP"}
+  ACL: {name: Annual Meeting of the Association for Computational Linguistics, match: "Annual Meeting of the Association for Computational Linguistics|Computational Linguistics: ACL"}
+  COLING: {name: International Conference on Computational Linguistics, match: International Conference on Computational Linguistics}
+  COLM: {name: Conference on Language Modeling, match: Conference on Language Modeling}
+  CVPR: {name: Conference on Computer Vision and Pattern Recognition, match: Conference on Computer Vision and Pattern Recognition}
+  ICCV: {name: International Conference on Computer Vision, match: International Conference on Computer Vision}
+  ECCV: {name: European Conference on Computer Vision, match: European Conference on Computer Vision}
+  MLSys: {name: Conference on Machine Learning and Systems, match: Proceedings of Machine Learning and Systems}
+  OSDI: {name: USENIX Symposium on Operating Systems Design and Implementation, match: Operating Systems Design and Implementation}
+  SOSP: {name: ACM Symposium on Operating Systems Principles, match: Symposium on Operating Systems Principles}
+  ASPLOS: {name: Conference on Architectural Support for Programming Languages and Operating Systems, match: Architectural Support for Programming Languages and Operating Systems}
+  ISCA: {name: International Symposium on Computer Architecture, match: International Symposium on Computer Architecture}
