@@ -5,6 +5,8 @@
 # added_on     when the paper entered this repository
 # year         year of the venue below
 # status       peer_reviewed | accepted | workshop | technical_report | preprint
+# quoted       true when the contribution is a sentence copied from the abstract
+# history      status changes made by the weekly update
 # verified_by  pages that confirm the title, authors and venue
 - id: mamba
   title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
