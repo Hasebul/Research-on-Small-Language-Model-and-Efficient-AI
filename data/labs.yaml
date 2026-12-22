@@ -1,0 +1,99 @@
+# type: industry | university. `verified_by` is the official page that states the affiliation.
+- name: NVIDIA Deep Learning Efficiency Research (DLER)
+  type: industry
+  organization: NVIDIA Research
+  people: [Pavlo Molchanov]
+  focus: Efficient architectures and models, multimodal representations, and efficient agentic systems.
+  url: https://nv-dler.github.io
+  verified_by: https://nv-dler.github.io
+- name: NVIDIA Efficient AI team
+  type: industry
+  organization: NVIDIA Research
+  people: [Song Han]
+  focus: Efficient AI research, led by Song Han, who also runs the MIT HAN Lab.
+  url: https://research.nvidia.com/person/song-han
+  verified_by: https://research.nvidia.com/person/song-han
+- name: Google Research
+  type: industry
+  organization: Google
+  people: [Vahab Mirrokni, Amir Zandieh]
+  focus: KV-cache and vector compression, including TurboQuant, QJL and PolarQuant.
+  url: https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/
+  verified_by: https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/
+- name: Together AI Research
+  type: industry
+  organization: Together AI
+  people: [Tri Dao, Dan Fu, Simran Arora]
+  focus: Inference, GPU kernels, model shaping and agents.
+  url: https://together.ai/research
+  verified_by: https://together.ai/research
+- name: Microsoft Research Efficient AI
+  type: industry
+  organization: Microsoft Research
+  people: []
+  focus: Efficiency across the full AI stack, from models and system design to cloud infrastructure and hardware.
+  url: https://www.microsoft.com/en-us/research/group/efficient-ai/
+  verified_by: https://www.microsoft.com/en-us/research/group/efficient-ai/
+- name: Apple Machine Learning Research
+  type: industry
+  organization: Apple
+  people: []
+  focus: On-device foundation models, with KV-cache sharing between layers and 2-bit quantization-aware training.
+  url: https://machinelearning.apple.com/research/apple-foundation-models-2025-updates
+  verified_by: https://machinelearning.apple.com/research/apple-foundation-models-2025-updates
+- name: Dao AI Lab
+  type: university
+  organization: Princeton University
+  people: [Tri Dao]
+  focus: Efficient training and inference, hardware-aware algorithms, and sequence models with long-range memory. Home of FlashAttention.
+  url: https://tridao.me
+  verified_by: https://tridao.me
+- name: MIT HAN Lab
+  type: university
+  organization: Massachusetts Institute of Technology
+  people: [Song Han]
+  focus: Quantization, KV-cache optimization, long-context learning, TinyML and sparsity.
+  url: https://hanlab.mit.edu/
+  verified_by: https://hanlab.mit.edu/team/song-han
+- name: Albert Gu's group
+  type: university
+  organization: Carnegie Mellon University, Machine Learning Department
+  people: [Albert Gu]
+  focus: Deep sequence models. Co-author of Mamba and Mamba-2.
+  url: https://ml.cmu.edu/people/core-faculty-people/agu
+  verified_by: https://ml.cmu.edu/people/core-faculty-people/agu
+- name: Catalyst
+  type: university
+  organization: Carnegie Mellon University
+  people: [Beidi Chen, Tianqi Chen, Tim Dettmers, Zhihao Jia]
+  focus: Machine learning algorithms and systems that automate optimization across the stack.
+  url: https://catalyst.cs.cmu.edu/
+  verified_by: https://catalyst.cs.cmu.edu/
+- name: EIC Lab (Efficient and Intelligent Computing)
+  type: university
+  organization: Georgia Institute of Technology
+  people: [Yingyan (Celine) Lin]
+  focus: Efficient AI algorithms, hardware accelerators and acceleration chips.
+  url: https://eiclab.scs.gatech.edu/pages/team.html
+  verified_by: https://eiclab.scs.gatech.edu/pages/team.html
+- name: Intelligent Computing Lab
+  type: university
+  organization: University of Southern California (moved from Yale in August 2025)
+  people: [Priyadarshini Panda]
+  focus: Algorithm-hardware co-design, neuromorphic computing and spiking neural networks.
+  url: https://intelligentcomputinglab.yale.edu
+  verified_by: https://wise.usc.edu/faculty-members/priya-panda
+- name: Trusted and Efficient AI (TEA) Lab
+  type: university
+  organization: University of British Columbia
+  people: [Xiaoxiao Li]
+  focus: Trustworthy and efficient AI systems, reinforcement learning for LLMs, agents and federated learning.
+  url: https://xxlya.github.io
+  verified_by: https://xxlya.github.io
+- name: Sky Computing Lab
+  type: university
+  organization: University of California, Berkeley
+  people: [Matei Zaharia]
+  focus: Distributed systems and machine learning, including open-source LLM serving.
+  url: https://sky.cs.berkeley.edu/
+  verified_by: https://sky.cs.berkeley.edu/

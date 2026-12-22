@@ -1,0 +1,113 @@
+- id: A
+  title: Efficient Model Architectures
+  slug: efficient-architectures
+  intro: Model designs that lower compute, memory or parameter count while keeping quality.
+  subcategories:
+    slm: Small language models
+    efficient-transformers: Efficient Transformers
+    ssm: State space models
+    hybrid-architectures: Hybrid architectures
+    moe: Mixture of experts
+    linear-attention: Linear attention
+    conditional-computation: Conditional computation
+- id: B
+  title: Efficient Training
+  slug: efficient-training
+  intro: Methods that reduce the data, memory or compute needed to train and adapt models.
+  subcategories:
+    data-efficient-pretraining: Data-efficient pretraining
+    data-selection: Data selection and pruning
+    mixed-precision: Mixed-precision training
+    distributed-training: Distributed training
+    peft: Parameter-efficient fine-tuning
+    lora-reft: LoRA, QLoRA, adapters and ReFT
+    efficient-rl: Efficient reinforcement learning and post-training
+- id: C
+  title: Model Compression
+  slug: model-compression
+  intro: Techniques that make an existing model smaller or cheaper to run.
+  subcategories:
+    quantization: Weight and activation quantization
+    pruning: Structured and unstructured pruning
+    distillation: Knowledge distillation
+    low-rank: Low-rank decomposition
+    sparsity: Sparsity
+    hybrid-compression: Hybrid compression
+- id: D
+  title: Efficient Attention and KV Cache
+  slug: attention-and-kv-cache
+  intro: Faster attention computation, and smaller or better-reused key-value caches.
+  subcategories:
+    flashattention: FlashAttention
+    mqa-gqa: Multi-query and grouped-query attention
+    mla: Multi-head latent attention
+    kv-quantization: KV-cache quantization
+    kv-eviction: KV-cache eviction
+    kv-low-rank: Low-rank KV-cache compression
+    kv-hybrid: Adaptive and hybrid KV-cache compression
+    sparse-attention: Sparse attention
+    long-context: Long-context optimization
+    kv-sharing: KV-cache sharing and reuse
+- id: E
+  title: Efficient Inference and Serving
+  slug: inference-and-serving
+  intro: Algorithms and systems that raise throughput or lower latency at inference time.
+  subcategories:
+    speculative-decoding: Speculative decoding
+    early-exit: Early exiting
+    dynamic-computation: Dynamic computation
+    continuous-batching: Continuous batching
+    paged-attention: PagedAttention
+    offloading: Memory offloading
+    gpu-kernels: GPU kernel optimization
+    distributed-inference: Distributed inference
+- id: F
+  title: Efficient Multimodal AI
+  slug: multimodal
+  intro: Efficiency methods for vision, video, audio and generative models.
+  subcategories:
+    efficient-vlm: Efficient vision-language models
+    visual-token-compression: Visual token compression
+    token-pruning-merging: Token pruning and merging
+    projectors: Efficient multimodal projectors
+    video: Video frame selection and compression
+    audio: Audio and speech efficiency
+    diffusion: Efficient diffusion and generative models
+    multimodal-kv: Multimodal KV-cache optimization
+- id: G
+  title: Hardware and Edge AI
+  slug: hardware-and-edge
+  intro: Running models on constrained devices, and designing hardware and software together.
+  subcategories:
+    on-device: On-device AI
+    mobile: Mobile deployment
+    energy: Energy-efficient computing
+    hardware-aware: Hardware-aware optimization
+    accelerators: AI accelerators
+    co-design: Hardware-software co-design
+- id: H
+  title: Efficient Reasoning and Agentic AI
+  slug: reasoning-and-agents
+  intro: Reducing the cost of reasoning, tool use, retrieval and multi-step agents.
+  subcategories:
+    reasoning-tokens: Reasoning token reduction
+    test-time-compute: Test-time compute optimization
+    routing: Model routing and cascades
+    slm-agents: Small language model agents
+    tool-calling: Efficient tool calling
+    context-management: Context management
+    rag: Efficient RAG
+- id: I
+  title: Benchmarks and Evaluation
+  slug: benchmarks-and-evaluation
+  intro: How efficiency and its trade-offs with quality are measured and reported.
+  subcategories:
+    memory: Memory consumption
+    flops: Training and inference FLOPs
+    throughput-latency: Throughput and latency
+    ttft: Time to first token
+    tpot: Time per output token
+    energy-measurement: Energy consumption
+    quality-tradeoffs: Quality-efficiency trade-offs
+    reproducibility: Reproducibility and robustness
+    surveys: Surveys and measurement studies

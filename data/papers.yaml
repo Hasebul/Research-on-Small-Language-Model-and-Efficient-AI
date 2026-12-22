@@ -1,0 +1,234 @@
+# One entry per paper. Order does not matter: pages are always sorted newest first.
+# Never delete an entry; CI rejects removals. See CONTRIBUTING.md.
+#
+# date         first public release (arXiv v1, or the journal date if there is no preprint)
+# added_on     when the paper entered this repository
+# year         year of the venue below
+# status       peer_reviewed | accepted | workshop | technical_report | preprint
+# verified_by  pages that confirm the title, authors and venue
+- id: mamba
+  title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
+  authors: [Albert Gu, Tri Dao]
+  date: 2023-12-01
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: Conference on Language Modeling (COLM)
+  venue_short: COLM
+  year: 2024
+  subcategories: [ssm]
+  contribution: Makes state space model parameters depend on the input, so the model can keep or forget information per token, and pairs this with a hardware-aware parallel algorithm.
+  efficiency:
+    - claim: 5x higher inference throughput
+      baseline: Transformers
+      source: https://arxiv.org/abs/2312.00752
+  paper_url: https://arxiv.org/abs/2312.00752
+  arxiv: "2312.00752"
+  code_url: https://github.com/state-spaces/mamba
+  related: [mamba-2, hymba]
+  verified_by: [https://arxiv.org/abs/2312.00752, https://tridao.me]
+- id: mamba-2
+  title: "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality"
+  authors: [Tri Dao, Albert Gu]
+  date: 2024-05-31
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: International Conference on Machine Learning (ICML)
+  venue_short: ICML
+  year: 2024
+  subcategories: [ssm, efficient-transformers]
+  contribution: Connects state space models and variants of attention through a state space duality framework, which yields the Mamba-2 architecture.
+  efficiency:
+    - claim: Core layer 2-8x faster
+      baseline: Mamba's selective SSM
+      source: https://arxiv.org/abs/2405.21060
+  paper_url: https://arxiv.org/abs/2405.21060
+  arxiv: "2405.21060"
+  code_url: https://github.com/state-spaces/mamba
+  related: [mamba, hymba]
+  verified_by: [https://arxiv.org/abs/2405.21060]
+- id: hymba
+  title: "Hymba: A Hybrid-head Architecture for Small Language Models"
+  authors: [Xin Dong, Yonggan Fu, Shizhe Diao, Wonmin Byeon, Zijia Chen, Ameya Sunil Mahabaleshwarkar, Shih-Yang Liu, Matthijs Van Keirsbilck, Min-Hung Chen, Yoshi Suhara, Yingyan Lin, Jan Kautz, Pavlo Molchanov]
+  date: 2024-11-20
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: International Conference on Learning Representations (ICLR)
+  venue_short: ICLR
+  year: 2025
+  subcategories: [slm, hybrid-architectures, ssm, kv-sharing]
+  contribution: Runs attention heads and state space heads in parallel in the same layer, with learnable meta tokens, cross-layer KV sharing and partial sliding-window attention.
+  efficiency:
+    - claim: 11.67x smaller cache and 3.49x throughput
+      baseline: Llama-3.2-3B
+      model: Hymba-1.5B-Base
+      source: https://arxiv.org/abs/2411.13676
+  paper_url: https://openreview.net/pdf?id=A1ztozypga
+  arxiv: "2411.13676"
+  related: [mamba, mamba-2]
+  verified_by: [https://arxiv.org/abs/2411.13676, https://api.openalex.org/works/doi:10.48550/arxiv.2411.13676]
+- id: flashattention
+  title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+  authors: [Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Ré]
+  date: 2022-05-27
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: Advances in Neural Information Processing Systems (NeurIPS)
+  venue_short: NeurIPS
+  year: 2022
+  doi: 10.52202/068431-1189
+  subcategories: [flashattention, gpu-kernels, long-context]
+  contribution: An exact attention algorithm that uses tiling to cut reads and writes between GPU high-bandwidth memory and on-chip SRAM.
+  efficiency:
+    - claim: 15% faster end-to-end training
+      baseline: MLPerf 1.1 training speed record
+      model: BERT-large
+      conditions: Sequence length 512
+      source: https://arxiv.org/abs/2205.14135
+    - claim: 3x training speedup
+      baseline: Existing baselines named in the paper
+      model: GPT-2
+      conditions: Sequence length 1K
+      source: https://arxiv.org/abs/2205.14135
+  paper_url: https://arxiv.org/abs/2205.14135
+  arxiv: "2205.14135"
+  code_url: https://github.com/Dao-AILab/flash-attention
+  related: [flashattention-2]
+  verified_by: [https://arxiv.org/abs/2205.14135, https://doi.org/10.52202/068431-1189]
+- id: flashattention-2
+  title: "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning"
+  authors: [Tri Dao]
+  date: 2023-07-17
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: International Conference on Learning Representations (ICLR)
+  venue_short: ICLR
+  year: 2024
+  subcategories: [flashattention, gpu-kernels, long-context]
+  contribution: Reduces non-matrix-multiply operations and improves how attention work is divided across and within GPU thread blocks.
+  efficiency:
+    - claim: Around 2x speedup, reaching 50-73% of theoretical maximum FLOPs/s
+      baseline: FlashAttention
+      hardware: NVIDIA A100
+      source: https://arxiv.org/abs/2307.08691
+  paper_url: https://arxiv.org/abs/2307.08691
+  arxiv: "2307.08691"
+  code_url: https://github.com/Dao-AILab/flash-attention
+  related: [flashattention]
+  verified_by: [https://arxiv.org/abs/2307.08691, https://api.openalex.org/works/doi:10.48550/arxiv.2307.08691]
+- id: deepseek-r1
+  title: DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning
+  aliases: ["DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"]
+  authors: [Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Peiyi Wang]
+  et_al: true
+  date: 2025-01-22
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: Nature
+  venue_short: Nature
+  venue_type: journal
+  year: 2025
+  volume: "645"
+  pages: 633-638
+  doi: 10.1038/s41586-025-09422-z
+  subcategories: [distillation, efficient-rl]
+  contribution: Shows that reasoning can be trained with reinforcement learning without human-labelled reasoning traces, and that the resulting models can be used to improve smaller ones.
+  paper_url: https://doi.org/10.1038/s41586-025-09422-z
+  arxiv: "2501.12948"
+  verified_by: [https://arxiv.org/abs/2501.12948, https://doi.org/10.1038/s41586-025-09422-z]
+- id: qwen2.5-vl
+  title: Qwen2.5-VL Technical Report
+  authors: [Shuai Bai, Keqin Chen, Xuejing Liu, Jialin Wang, Wenbin Ge, Sibo Song, Kai Dang, Peng Wang, Shijie Wang, Jun Tang, Humen Zhong, Yuanzhi Zhu, Mingkun Yang, Zhaohai Li, Jianqiang Wan, Pengfei Wang, Wei Ding, Zheren Fu, Yiheng Xu, Jiabo Ye, Xi Zhang, Tianbao Xie, Zesen Cheng, Hang Zhang, Zhibo Yang, Haiyang Xu, Junyang Lin]
+  date: 2025-02-19
+  added_on: 2026-12-22
+  status: technical_report
+  venue: arXiv
+  venue_short: arXiv
+  year: 2025
+  subcategories: [efficient-vlm]
+  contribution: Trains a dynamic-resolution vision Transformer from scratch and uses window attention to reduce compute while keeping native image resolution. Released in three sizes.
+  paper_url: https://arxiv.org/abs/2502.13923
+  arxiv: "2502.13923"
+  verified_by: [https://arxiv.org/abs/2502.13923]
+- id: reft
+  title: "ReFT: Representation Finetuning for Language Models"
+  authors: [Zhengxuan Wu, Aryaman Arora, Zheng Wang, Atticus Geiger, Dan Jurafsky, Christopher D. Manning, Christopher Potts]
+  date: 2024-04-04
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: Advances in Neural Information Processing Systems (NeurIPS)
+  venue_short: NeurIPS
+  year: 2024
+  volume: "37"
+  pages: 63908-63962
+  doi: 10.52202/079017-2041
+  subcategories: [peft, lora-reft]
+  contribution: Freezes the base model and learns task-specific edits to its hidden representations. The main variant, LoReFT, restricts the edits to a low-rank linear subspace.
+  efficiency:
+    - claim: 15-65x more parameter-efficient
+      baseline: LoRA
+      source: https://arxiv.org/abs/2404.03592
+  paper_url: https://arxiv.org/abs/2404.03592
+  arxiv: "2404.03592"
+  code_url: https://github.com/stanfordnlp/pyreft
+  verified_by: [https://arxiv.org/abs/2404.03592, https://doi.org/10.52202/079017-2041]
+- id: slm-systematic-review
+  title: "State of the Art and Future Directions of Small Language Models: A Systematic Review"
+  authors: [Flavio Corradini, Matteo Leonesi, Marco Piangerelli]
+  date: 2025-07-21
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: Big Data and Cognitive Computing
+  venue_short: BDCC
+  venue_type: journal
+  year: 2025
+  doi: 10.3390/bdcc9070189
+  subcategories: [slm, surveys]
+  contribution: A systematic review of small language models and their future directions.
+  paper_url: https://doi.org/10.3390/bdcc9070189
+  related: [slm-survey-measurements]
+  verified_by: [https://doi.org/10.3390/bdcc9070189]
+- id: slm-survey-measurements
+  title: "Small Language Models: Survey, Measurements, and Insights"
+  authors: [Zhenyan Lu, Xiang Li, Dongqi Cai, Rongjie Yi, Fangming Liu, Xiwen Zhang, Nicholas D. Lane, Mengwei Xu]
+  date: 2024-09-24
+  added_on: 2026-12-22
+  status: preprint
+  venue: arXiv
+  venue_short: arXiv
+  year: 2024
+  subcategories: [slm, on-device, throughput-latency, memory, surveys]
+  contribution: Surveys 70 open-source small language models (100M-5B parameters) and measures their on-device latency and memory use.
+  paper_url: https://arxiv.org/abs/2409.15790
+  arxiv: "2409.15790"
+  related: [slm-systematic-review]
+  verified_by: [https://arxiv.org/abs/2409.15790]
+- id: slm-tool-calling
+  title: "Small Language Models for Efficient Agentic Tool Calling: Outperforming Large Models with Targeted Fine-tuning"
+  authors: [Polaris Jhandi, Owais Kazi, Shreyas Subramanian, Neel Sendas]
+  date: 2025-12-17
+  added_on: 2026-12-22
+  status: workshop
+  venue: AAAI 2026 Workshop on Agentic AI Benchmarks and Applications for Enterprise Tasks
+  venue_short: AAAI Workshop
+  year: 2026
+  subcategories: [slm-agents, tool-calling, slm]
+  contribution: Fine-tunes OPT-350M for tool calling and reports a 77.55% pass rate on ToolBench, against 26.00% for ChatGPT-CoT.
+  paper_url: https://arxiv.org/abs/2512.15943
+  arxiv: "2512.15943"
+  verified_by: [https://arxiv.org/abs/2512.15943]
+- id: slm-news-summarization
+  title: "Evaluating Small Language Models for News Summarization: Implications and Factors Influencing Performance"
+  authors: [Borui Xu, Yao Chen, Zeyi Wen, Weiguo Liu, Bingsheng He]
+  date: 2025-02-02
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)"
+  venue_short: NAACL
+  year: 2025
+  pages: 4909-4922
+  doi: 10.18653/v1/2025.naacl-long.253
+  subcategories: [slm, quality-tradeoffs]
+  contribution: Evaluates 19 small language models on 2,000 news samples. The best ones are comparable to 70B models while writing shorter summaries, and instruction tuning does not consistently help.
+  paper_url: https://aclanthology.org/2025.naacl-long.253/
+  arxiv: "2502.00641"
+  verified_by: [https://aclanthology.org/2025.naacl-long.253/, https://arxiv.org/abs/2502.00641]
