@@ -15,7 +15,7 @@ TODAY = datetime.date(2027, 1, 4)
 def atom(*papers):
     entries = "".join(f"""<entry><id>http://arxiv.org/abs/{p['id']}v2</id><title>{p['title']}</title>
         <published>{p.get('date', '2027-01-02')}T00:00:00Z</published>
-        <summary>{p.get('abstract', 'Caches are large. We propose a fix. It works.')}</summary>
+        <summary>{p.get('abstract', 'LLM caches cost memory. We propose a fix. It works.')}</summary>
         <arxiv:comment>{p.get('comment', '')}</arxiv:comment>
         <author><name>Ada Example</name></author></entry>""" for p in papers)
     return (f'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">{entries}</feed>').encode()
@@ -75,13 +75,21 @@ def test_venue_from_openalex_needs_same_title_and_known_venue(venues):
 
 
 def test_classify(db):
-    phrases = db["discovery"]["phrases"]
-    paper = {"title": "Fast KV-Cache Eviction", "abstract": "Nothing."}
-    assert d.classify(paper, phrases, False)[0] == "kv-eviction"
-    aside = {"title": "Something else", "abstract": "Speculative decoding helps. Speculative decoding is fast."}
-    assert d.classify(aside, phrases, False) == []
-    assert d.classify(aside, phrases, True) == ["speculative-decoding"]
-    assert d.classify({"title": "Exploration of moerdijk", "abstract": ""}, phrases, True) == []
+    settings = db["discovery"]
+    context = " This makes LLM inference faster and saves memory."
+    paper = {"title": "Fast KV-Cache Eviction", "abstract": context}
+    assert d.classify(paper, settings, False)[0] == "kv-eviction"
+    aside = {"title": "Something else", "abstract": "Speculative decoding helps. Speculative decoding is fast." + context}
+    assert d.classify(aside, settings, False) == []
+    assert d.classify(aside, settings, True) == ["speculative-decoding"]
+    assert d.classify({"title": "Exploration of moerdijk", "abstract": context}, settings, True) == []
+
+
+def test_other_fields_that_only_use_a_method_are_left_out(db):
+    climate = {"title": "State Space Models for Climate", "abstract": "We forecast rain with a state space model at low cost and memory."}
+    unrelated = {"title": "LoRA Reveals Training Recipes", "abstract": "Images from diffusion models reveal their training."}
+    assert d.classify(climate, db["discovery"], True) == []
+    assert d.classify(unrelated, db["discovery"], True) == []
 
 
 def test_summary_is_copied_from_the_abstract():
@@ -120,7 +128,7 @@ def test_limit_per_topic_prefers_accepted_papers(db, offline):
     papers = [{"id": f"2701.0000{n}", "title": f"KV Cache Compression {n}"} for n in range(6)]
     papers.append({"id": "2701.00009", "title": "KV Cache Compression 9", "date": "2027-01-01", "comment": "Accepted at ICLR 2027"})
     offline(papers)
-    db["discovery"]["max_new_per_topic"] = 2
+    db["discovery"]["max_new_per_main_topic"] = 2
     result = d.discover(db, db["discovery"], TODAY, days=7)
     assert [p["arxiv"] for p in result["new"]] == ["2701.00009", "2701.00005"]
     assert len(result["skipped"]) == 5

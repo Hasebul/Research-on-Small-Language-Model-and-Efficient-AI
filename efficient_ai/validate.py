@@ -104,6 +104,7 @@ def check_labs(labs):
 def check_discovery(settings, taxonomy):
     known = {sub for category in taxonomy for sub in category["subcategories"]}
     errors = [f"discovery: unknown subcategory {s!r}" for s in settings["phrases"] if s not in known]
+    errors += [f"discovery: unknown main topic {t!r}" for t in settings["main_topics"] if t not in {c["id"] for c in taxonomy}]
     for short, venue in settings["venues"].items():
         try:
             re.compile(venue["match"])

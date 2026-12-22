@@ -94,14 +94,20 @@ def plain(text):
     return " " + re.sub(r"[^a-z0-9]+", " ", text.lower()).strip() + " "
 
 
-def classify(paper, phrases, accepted):
+def count_words(text, words):
+    return sum(text.count(f" {plain(w).strip()} ") for w in words)
+
+
+def classify(paper, settings, accepted):
     """Return the subtopics a paper belongs to, strongest first, or an empty list."""
     title, abstract = plain(paper["title"]), plain(paper["abstract"])
+    if not count_words(title + abstract, settings["model_words"]) or count_words(title + abstract, settings["efficiency_words"]) < 2:
+        return []
     in_title, in_abstract = [], []
-    for sub, words in phrases.items():
-        if any(f" {plain(w).strip()} " in title for w in words):
+    for sub, words in settings["phrases"].items():
+        if count_words(title, words):
             in_title.append(sub)
-        elif sum(abstract.count(f" {plain(w).strip()} ") for w in words) >= 2:
+        elif count_words(abstract, words) >= 2:
             in_abstract.append(sub)
     if in_title or (accepted and in_abstract):
         return in_title + in_abstract
@@ -286,15 +292,18 @@ def is_known(paper, papers, ignore):
     return any(title in map(normalize_title, [p["title"], *p.get("aliases", [])]) for p in papers)
 
 
-def choose(candidates, topic_of, limit):
-    """Up to `limit` papers per topic: accepted papers first, then the newest."""
+def choose(candidates, topic_of, settings, weeks):
+    """Papers up to the limit of each topic: accepted papers first, then the newest."""
+    def limit(topic):
+        main = topic in settings["main_topics"]
+        return weeks * settings["max_new_per_main_topic" if main else "max_new_per_topic"]
     ranked = sorted(candidates, key=lambda c: (c["venue"] is not None and c["venue"]["status"] != "workshop",
                                                c["paper"]["date"], c["paper"]["arxiv"]), reverse=True)
     counts, chosen, rest = {}, [], []
     for item in ranked:
         topic = topic_of[item["subcategories"][0]]
         counts[topic] = counts.get(topic, 0) + 1
-        (chosen if counts[topic] <= limit else rest).append(item)
+        (chosen if counts[topic] <= limit(topic) else rest).append(item)
     return chosen, rest
 
 
@@ -310,18 +319,19 @@ def discover(db, settings, today, days=None):
     for category in db["taxonomy"]:
         phrases = [w for sub in category["subcategories"] for w in settings["phrases"].get(sub, [])]
         if phrases:
-            for paper in search_arxiv(phrases, settings["arxiv_categories"], start, today):
-                found[paper["arxiv"]] = paper
+            results = search_arxiv(phrases, settings["arxiv_categories"], start, today)
+            print(f"{category['title']}: {len(results)} matches on arXiv", flush=True)
+            found.update((paper["arxiv"], paper) for paper in results)
 
     candidates, titles = [], set()
     for paper in found.values():
         venue = venue_from_comment(paper["comment"], settings["venues"])
-        subs = classify(paper, settings["phrases"], bool(venue))
+        subs = classify(paper, settings, bool(venue))
         title = normalize_title(paper["title"])
         if subs and title not in titles and not is_known(paper, papers, settings["ignore"]):
             titles.add(title)
             candidates.append({"paper": paper, "venue": venue, "subcategories": subs})
-    chosen, rest = choose(candidates, topic_of, settings["max_new_per_topic"] * max(1, math.ceil(days / 7)))
+    chosen, rest = choose(candidates, topic_of, settings, weeks=max(1, math.ceil(days / 7)))
 
     new = []
     for item in chosen:
