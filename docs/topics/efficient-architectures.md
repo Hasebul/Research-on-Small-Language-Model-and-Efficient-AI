@@ -10,46 +10,113 @@ Model designs that lower compute, memory or parameter count while keeping qualit
 
 | First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-11 | **Beyond the Gate: Contribution-Aware Expert Skipping for MoE LLMs**<br>Zeliang Zong et al. | AAAI 2027<br>Accepted, awaiting publication | Estimates how much each selected expert changes the output and skips those that matter little, without training or calibration. | Skips 50% of expert evaluations, up to 1.5x end-to-end throughput (vs. Full Top-K routing; 10 math, code and reasoning benchmarks) [[source]](https://arxiv.org/abs/2612.18209) | [Paper](https://arxiv.org/abs/2612.18209)<br>[BibTeX](../bibtex.md#case-moe) |
+| 2026-09-30 | **Switching Linear Attention**<br>Hyun Dong Lee et al. | COLM 2026<br>Peer reviewed | Lets each output dimension choose among several linear attention components at test time, while keeping a fixed-size recurrent state. | Not recorded | [Paper](https://arxiv.org/abs/2609.39034)<br>[BibTeX](../bibtex.md#switching-linear-attention) |
+| 2026-06-09 | **Dynamic Linear Attention**<br>Xin Wang et al. | ICML 2026<br>Peer reviewed | Merges linear attention states according to how much information tokens carry, within a fixed-size state cache, instead of using a fixed merging policy. | Not recorded | [Paper](https://arxiv.org/abs/2606.10650)<br>[BibTeX](../bibtex.md#dynamic-linear-attention) |
+| 2026-05-21 | **Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention**<br>Ali Hatamizadeh, Yejin Choi, Jan Kautz | NeurIPS 2026<br>Accepted, awaiting publication | Separates how much old content linear attention erases from how much new content it writes, using two channel-wise gates. | Not recorded | [Paper](https://arxiv.org/abs/2605.22791)<br>[Code](https://github.com/NVlabs/GatedDeltaNet-2)<br>[BibTeX](../bibtex.md#gated-deltanet-2) |
+| 2026-04-22 | **Meta-Tool: Efficient Few-Shot Tool Adaptation for Small Language Models**<br>Sachin Kumar | ACL Findings 2026<br>Peer reviewed | Finds that well-chosen few-shot prompts match a more complex adaptation network for tool use on a 3B model. | 10x lower latency at 79.7% of the average performance (vs. GPT-5; Llama-3.2-3B-Instruct) [[source]](https://arxiv.org/abs/2604.20148) | [Paper](https://arxiv.org/abs/2604.20148)<br>[BibTeX](../bibtex.md#meta-tool) |
+| 2026-03-16 | **Mamba-3: Improved Sequence Modeling using State Space Principles**<br>Aakash Lahoti et al. | ICLR 2026<br>Peer reviewed | Improves state space models with a more expressive recurrence, complex-valued state updates and a multi-input, multi-output form that keeps decode latency unchanged. | Comparable perplexity with half the state size (vs. Mamba-2) [[source]](https://arxiv.org/abs/2603.15569) | [Paper](https://arxiv.org/abs/2603.15569)<br>[BibTeX](../bibtex.md#mamba-3) |
 | 2025-12-17 | **Small Language Models for Efficient Agentic Tool Calling: Outperforming Large Models with Targeted Fine-tuning**<br>Polaris Jhandi et al. | AAAI Workshop 2026<br>Workshop | Fine-tunes OPT-350M for tool calling and reports a 77.55% pass rate on ToolBench, against 26.00% for ChatGPT-CoT. | Not recorded | [Paper](https://arxiv.org/abs/2512.15943)<br>[BibTeX](../bibtex.md#slm-tool-calling) |
+| 2025-10-30 | **Kimi Linear: An Expressive, Efficient Attention Architecture**<br>Kimi Team et al. | arXiv 2025<br>Technical report | A layerwise hybrid of Kimi Delta Attention, a linear attention variant, and multi-head latent attention, released with 48B total and 3B active parameters. | Up to 75% less KV cache and up to 6x decoding throughput (vs. Full multi-head latent attention; Kimi Linear 48B; 1M-token context) [[source]](https://arxiv.org/abs/2510.26692) | [Paper](https://arxiv.org/abs/2510.26692)<br>[BibTeX](../bibtex.md#kimi-linear) |
 | 2025-07-21 | **State of the Art and Future Directions of Small Language Models: A Systematic Review**<br>Flavio Corradini, Matteo Leonesi, Marco Piangerelli | BDCC 2025<br>Peer reviewed | A systematic review of small language models and their future directions. | Not recorded | [Paper](https://doi.org/10.3390/bdcc9070189)<br>[BibTeX](../bibtex.md#slm-systematic-review) |
+| 2025-07-17 | **Apple Intelligence Foundation Language Models: Tech Report 2025**<br>Ethan Li et al. | arXiv 2025<br>Technical report | Describes a 3B on-device model with KV-cache sharing and 2-bit quantization-aware training, and a larger mixture-of-experts server model. | Not recorded | [Paper](https://arxiv.org/abs/2507.13575)<br>[BibTeX](../bibtex.md#apple-foundation-models-2025) |
+
+<details>
+<summary><b>Read more: 22 older papers</b></summary>
+
+| First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2025-06-02 | **Small Language Models are the Future of Agentic AI**<br>Peter Belcak et al. | arXiv 2025<br>Preprint | Argues that small language models are capable enough, better suited and cheaper for many tasks inside agents. | Not recorded | [Paper](https://arxiv.org/abs/2506.02153)<br>[BibTeX](../bibtex.md#slm-agentic-future) |
 | 2025-02-02 | **Evaluating Small Language Models for News Summarization: Implications and Factors Influencing Performance**<br>Borui Xu et al. | NAACL 2025<br>Peer reviewed | Evaluates 19 small language models on 2,000 news samples. The best ones are comparable to 70B models while writing shorter summaries, and instruction tuning does not consistently help. | Not recorded | [Paper](https://aclanthology.org/2025.naacl-long.253/)<br>[BibTeX](../bibtex.md#slm-news-summarization) |
+| 2024-12-09 | **Gated Delta Networks: Improving Mamba2 with Delta Rule**<br>Songlin Yang, Jan Kautz, Ali Hatamizadeh | ICLR 2025<br>Peer reviewed | Combines gating, for fast forgetting, with the delta rule, for targeted memory updates, and trains the result in parallel. | Not recorded | [Paper](https://arxiv.org/abs/2412.06464)<br>[BibTeX](../bibtex.md#gated-deltanet) |
 | 2024-11-20 | **Hymba: A Hybrid-head Architecture for Small Language Models**<br>Xin Dong et al. | ICLR 2025<br>Peer reviewed | Runs attention heads and state space heads in parallel in the same layer, with learnable meta tokens, cross-layer KV sharing and partial sliding-window attention. | 11.67x smaller cache and 3.49x throughput (vs. Llama-3.2-3B; Hymba-1.5B-Base) [[source]](https://arxiv.org/abs/2411.13676) | [Paper](https://openreview.net/pdf?id=A1ztozypga)<br>[BibTeX](../bibtex.md#hymba) |
 | 2024-09-24 | **Small Language Models: Survey, Measurements, and Insights**<br>Zhenyan Lu et al. | arXiv 2024<br>Preprint | Surveys 70 open-source small language models (100M-5B parameters) and measures their on-device latency and memory use. | Not recorded | [Paper](https://arxiv.org/abs/2409.15790)<br>[BibTeX](../bibtex.md#slm-survey-measurements) |
+| 2024-07-19 | **Compact Language Models via Pruning and Knowledge Distillation**<br>Saurav Muralidharan et al. | NeurIPS 2024<br>Peer reviewed | Gives a guide to combining structured pruning with distillation, and uses it to derive 8B and 4B models from a 15B model. | Up to 40x fewer training tokens per model (vs. Training from scratch; Minitron 8B and 4B) [[source]](https://arxiv.org/abs/2407.14679) | [Paper](https://arxiv.org/abs/2407.14679)<br>[BibTeX](../bibtex.md#minitron) |
 | 2024-05-31 | **Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality**<br>Tri Dao, Albert Gu | ICML 2024<br>Peer reviewed | Connects state space models and variants of attention through a state space duality framework, which yields the Mamba-2 architecture. | Core layer 2-8x faster (vs. Mamba's selective SSM) [[source]](https://arxiv.org/abs/2405.21060) | [Paper](https://arxiv.org/abs/2405.21060)<br>[Code](https://github.com/state-spaces/mamba)<br>[BibTeX](../bibtex.md#mamba-2) |
+| 2024-05-08 | **You Only Cache Once: Decoder-Decoder Architectures for Language Models**<br>Yutao Sun et al. | NeurIPS 2024<br>Peer reviewed | A decoder-decoder design that computes one global KV cache and reuses it in all later layers. | Not recorded | [Paper](https://arxiv.org/abs/2405.05254)<br>[BibTeX](../bibtex.md#yoco) |
+| 2024-05-07 | **DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model**<br>DeepSeek-AI et al. | arXiv 2024<br>Technical report | Introduces multi-head latent attention, which compresses keys and values, in a mixture-of-experts model with 236B total and 21B active parameters. | 93.3% smaller KV cache and up to 5.76x generation throughput (vs. DeepSeek 67B) [[source]](https://arxiv.org/abs/2405.04434) | [Paper](https://arxiv.org/abs/2405.04434)<br>[BibTeX](../bibtex.md#deepseek-v2) |
+| 2024-04-22 | **Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone**<br>Marah Abdin et al. | arXiv 2024<br>Technical report | Reports a 3.8B model, trained on heavily filtered web data and synthetic data, that is small enough to run on a phone. | Not recorded | [Paper](https://arxiv.org/abs/2404.14219)<br>[BibTeX](../bibtex.md#phi-3) |
+| 2024-04-02 | **Mixture-of-Depths: Dynamically allocating compute in transformer-based language models**<br>David Raposo et al. | arXiv 2024<br>Preprint | Lets a Transformer route compute to selected tokens at each layer, so the other tokens skip that layer. | Upwards of 50% faster per step in sampling (vs. Baseline Transformer with equivalent training FLOPs) [[source]](https://arxiv.org/abs/2404.02258) | [Paper](https://arxiv.org/abs/2404.02258)<br>[BibTeX](../bibtex.md#mixture-of-depths) |
+| 2024-03-28 | **Jamba: Hybrid Transformer-Mamba Language Models**<br>Opher Lieber et al. | ICLR 2025<br>Peer reviewed | Interleaves Transformer and Mamba layers with mixture of experts. The released model fits on one 80GB GPU and supports up to 256K tokens of context. | Not recorded | [Paper](https://arxiv.org/abs/2403.19887)<br>[BibTeX](../bibtex.md#jamba) |
+| 2024-02-22 | **MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases**<br>Zechun Liu et al. | ICML 2024<br>Peer reviewed | Finds that deep and thin designs with shared embeddings, grouped-query attention and block-wise weight sharing work best below one billion parameters. | Not recorded | [Paper](https://arxiv.org/abs/2402.14905)<br>[Code](https://github.com/facebookresearch/MobileLLM)<br>[BibTeX](../bibtex.md#mobilellm) |
+| 2024-01-11 | **DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models**<br>Damai Dai et al. | ACL 2024<br>Peer reviewed | Splits experts into finer-grained ones and keeps some shared experts for common knowledge, which reduces redundancy between routed experts. | Comparable performance with about 40% of the computation (vs. LLaMA2 7B; DeepSeekMoE 16B) [[source]](https://arxiv.org/abs/2401.06066) | [Paper](https://arxiv.org/abs/2401.06066)<br>[BibTeX](../bibtex.md#deepseekmoe) |
+| 2024-01-08 | **Mixtral of Experts**<br>Albert Q. Jiang et al. | arXiv 2024<br>Preprint | Sparse mixture-of-experts model with 8 experts per layer, of which each token uses 2, so 13B of 47B parameters are active. | Not recorded | [Paper](https://arxiv.org/abs/2401.04088)<br>[BibTeX](../bibtex.md#mixtral) |
+| 2023-12-11 | **Gated Linear Attention Transformers with Hardware-Efficient Training**<br>Songlin Yang et al. | ICML 2024<br>Peer reviewed | Adds data-dependent gates to linear attention and gives a hardware-efficient training algorithm, FlashLinearAttention. | Faster as a standalone layer, even at short lengths (vs. FlashAttention-2; Sequence length such as 1K) [[source]](https://arxiv.org/abs/2312.06635) | [Paper](https://arxiv.org/abs/2312.06635)<br>[BibTeX](../bibtex.md#gated-linear-attention) |
 | 2023-12-01 | **Mamba: Linear-Time Sequence Modeling with Selective State Spaces**<br>Albert Gu, Tri Dao | COLM 2024<br>Peer reviewed | Makes state space model parameters depend on the input, so the model can keep or forget information per token, and pairs this with a hardware-aware parallel algorithm. | 5x higher inference throughput (vs. Transformers) [[source]](https://arxiv.org/abs/2312.00752) | [Paper](https://arxiv.org/abs/2312.00752)<br>[Code](https://github.com/state-spaces/mamba)<br>[BibTeX](../bibtex.md#mamba) |
+| 2023-07-17 | **Retentive Network: A Successor to Transformer for Large Language Models**<br>Yutao Sun et al. | arXiv 2023<br>Preprint | Replaces attention with a retention mechanism that has parallel, recurrent and chunkwise recurrent forms, giving O(1) recurrent inference. | Not recorded | [Paper](https://arxiv.org/abs/2307.08621)<br>[BibTeX](../bibtex.md#retnet) |
+| 2023-05-22 | **RWKV: Reinventing RNNs for the Transformer Era**<br>Bo Peng et al. | EMNLP Findings 2023<br>Peer reviewed | Combines Transformer-style parallel training with RNN-style inference, scaled up to 14B parameters. | Not recorded | [Paper](https://arxiv.org/abs/2305.13048)<br>[BibTeX](../bibtex.md#rwkv) |
+| 2021-01-11 | **Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity**<br>William Fedus, Barret Zoph, Noam Shazeer | JMLR 2022<br>Peer reviewed | Simplifies mixture of experts by routing each token to a single expert, with training techniques that keep large sparse models stable. | Up to 7x faster pre-training (vs. T5-Base and T5-Large; Same computational resources) [[source]](https://arxiv.org/abs/2101.03961)<br>4x speedup (vs. T5-XXL) [[source]](https://arxiv.org/abs/2101.03961) | [Paper](https://arxiv.org/abs/2101.03961)<br>[BibTeX](../bibtex.md#switch-transformers) |
+| 2020-11-08 | **Long Range Arena: A Benchmark for Efficient Transformers**<br>Yi Tay et al. | ICLR 2021<br>Peer reviewed | Compares efficient Transformers on tasks with sequences from 1K to 16K tokens across text, images and mathematical expressions. | Not recorded | [Paper](https://arxiv.org/abs/2011.04006)<br>[Code](https://github.com/google-research/long-range-arena)<br>[BibTeX](../bibtex.md#long-range-arena) |
+| 2020-09-30 | **Rethinking Attention with Performers**<br>Krzysztof Choromanski et al. | ICLR 2021<br>Peer reviewed | Approximates softmax attention with random features, giving linear time and space without assuming sparsity or low rank. | Not recorded | [Paper](https://arxiv.org/abs/2009.14794)<br>[Code](https://github.com/google-research/google-research)<br>[BibTeX](../bibtex.md#performers) |
+
+</details>
 
 ## By subtopic
 
 ### Small language models
 
+- 2026-04-22: [Meta-Tool: Efficient Few-Shot Tool Adaptation for Small Language Models](https://arxiv.org/abs/2604.20148)
 - 2025-12-17: [Small Language Models for Efficient Agentic Tool Calling: Outperforming Large Models with Targeted Fine-tuning](https://arxiv.org/abs/2512.15943)
 - 2025-07-21: [State of the Art and Future Directions of Small Language Models: A Systematic Review](https://doi.org/10.3390/bdcc9070189)
+- 2025-07-17: [Apple Intelligence Foundation Language Models: Tech Report 2025](https://arxiv.org/abs/2507.13575)
+- 2025-06-02: [Small Language Models are the Future of Agentic AI](https://arxiv.org/abs/2506.02153)
 - 2025-02-02: [Evaluating Small Language Models for News Summarization: Implications and Factors Influencing Performance](https://aclanthology.org/2025.naacl-long.253/)
 - 2024-11-20: [Hymba: A Hybrid-head Architecture for Small Language Models](https://openreview.net/pdf?id=A1ztozypga)
 - 2024-09-24: [Small Language Models: Survey, Measurements, and Insights](https://arxiv.org/abs/2409.15790)
+- 2024-07-19: [Compact Language Models via Pruning and Knowledge Distillation](https://arxiv.org/abs/2407.14679)
+- 2024-04-22: [Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone](https://arxiv.org/abs/2404.14219)
+- 2024-02-22: [MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases](https://arxiv.org/abs/2402.14905)
 
 ### Efficient Transformers
 
 - 2024-05-31: [Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality](https://arxiv.org/abs/2405.21060)
+- 2023-07-17: [Retentive Network: A Successor to Transformer for Large Language Models](https://arxiv.org/abs/2307.08621)
+- 2023-05-22: [RWKV: Reinventing RNNs for the Transformer Era](https://arxiv.org/abs/2305.13048)
+- 2020-11-08: [Long Range Arena: A Benchmark for Efficient Transformers](https://arxiv.org/abs/2011.04006)
+- 2020-09-30: [Rethinking Attention with Performers](https://arxiv.org/abs/2009.14794)
 
 ### State space models
 
+- 2026-03-16: [Mamba-3: Improved Sequence Modeling using State Space Principles](https://arxiv.org/abs/2603.15569)
+- 2024-12-09: [Gated Delta Networks: Improving Mamba2 with Delta Rule](https://arxiv.org/abs/2412.06464)
 - 2024-11-20: [Hymba: A Hybrid-head Architecture for Small Language Models](https://openreview.net/pdf?id=A1ztozypga)
 - 2024-05-31: [Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality](https://arxiv.org/abs/2405.21060)
+- 2024-03-28: [Jamba: Hybrid Transformer-Mamba Language Models](https://arxiv.org/abs/2403.19887)
 - 2023-12-01: [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://arxiv.org/abs/2312.00752)
 
 ### Hybrid architectures
 
+- 2026-05-21: [Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention](https://arxiv.org/abs/2605.22791)
+- 2025-10-30: [Kimi Linear: An Expressive, Efficient Attention Architecture](https://arxiv.org/abs/2510.26692)
+- 2024-12-09: [Gated Delta Networks: Improving Mamba2 with Delta Rule](https://arxiv.org/abs/2412.06464)
 - 2024-11-20: [Hymba: A Hybrid-head Architecture for Small Language Models](https://openreview.net/pdf?id=A1ztozypga)
+- 2024-05-08: [You Only Cache Once: Decoder-Decoder Architectures for Language Models](https://arxiv.org/abs/2405.05254)
+- 2024-03-28: [Jamba: Hybrid Transformer-Mamba Language Models](https://arxiv.org/abs/2403.19887)
 
 ### Mixture of experts
 
-_No verified papers here yet._
+- 2026-12-11: [Beyond the Gate: Contribution-Aware Expert Skipping for MoE LLMs](https://arxiv.org/abs/2612.18209)
+- 2024-05-07: [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434)
+- 2024-03-28: [Jamba: Hybrid Transformer-Mamba Language Models](https://arxiv.org/abs/2403.19887)
+- 2024-01-11: [DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models](https://arxiv.org/abs/2401.06066)
+- 2024-01-08: [Mixtral of Experts](https://arxiv.org/abs/2401.04088)
+- 2021-01-11: [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](https://arxiv.org/abs/2101.03961)
 
 ### Linear attention
 
-_No verified papers here yet._
+- 2026-09-30: [Switching Linear Attention](https://arxiv.org/abs/2609.39034)
+- 2026-06-09: [Dynamic Linear Attention](https://arxiv.org/abs/2606.10650)
+- 2026-05-21: [Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention](https://arxiv.org/abs/2605.22791)
+- 2026-03-16: [Mamba-3: Improved Sequence Modeling using State Space Principles](https://arxiv.org/abs/2603.15569)
+- 2025-10-30: [Kimi Linear: An Expressive, Efficient Attention Architecture](https://arxiv.org/abs/2510.26692)
+- 2024-12-09: [Gated Delta Networks: Improving Mamba2 with Delta Rule](https://arxiv.org/abs/2412.06464)
+- 2023-12-11: [Gated Linear Attention Transformers with Hardware-Efficient Training](https://arxiv.org/abs/2312.06635)
+- 2023-07-17: [Retentive Network: A Successor to Transformer for Large Language Models](https://arxiv.org/abs/2307.08621)
+- 2023-05-22: [RWKV: Reinventing RNNs for the Transformer Era](https://arxiv.org/abs/2305.13048)
+- 2020-09-30: [Rethinking Attention with Performers](https://arxiv.org/abs/2009.14794)
 
 ### Conditional computation
 
-_No verified papers here yet._
+- 2026-12-11: [Beyond the Gate: Contribution-Aware Expert Skipping for MoE LLMs](https://arxiv.org/abs/2612.18209)
+- 2024-04-02: [Mixture-of-Depths: Dynamically allocating compute in transformer-based language models](https://arxiv.org/abs/2404.02258)
+- 2021-01-11: [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](https://arxiv.org/abs/2101.03961)

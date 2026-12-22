@@ -232,3 +232,2708 @@
   paper_url: https://aclanthology.org/2025.naacl-long.253/
   arxiv: "2502.00641"
   verified_by: [https://aclanthology.org/2025.naacl-long.253/, https://arxiv.org/abs/2502.00641]
+- id: mixtral
+  title: "Mixtral of Experts"
+  authors: [Albert Q. Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary]
+  et_al: true
+  date: 2024-01-08
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2024
+  subcategories: [moe]
+  contribution: "Sparse mixture-of-experts model with 8 experts per layer, of which each token uses 2, so 13B of 47B parameters are active."
+  paper_url: https://arxiv.org/abs/2401.04088
+  arxiv: "2401.04088"
+  related: [switch-transformers]
+  verified_by: [https://arxiv.org/abs/2401.04088]
+- id: switch-transformers
+  title: "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity"
+  authors: [William Fedus, Barret Zoph, Noam Shazeer]
+  date: 2021-01-11
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Journal of Machine Learning Research"
+  venue_short: "JMLR"
+  venue_type: journal
+  year: 2022
+  subcategories: [moe, conditional-computation]
+  contribution: "Simplifies mixture of experts by routing each token to a single expert, with training techniques that keep large sparse models stable."
+  efficiency:
+    - claim: "Up to 7x faster pre-training"
+      baseline: "T5-Base and T5-Large"
+      conditions: "Same computational resources"
+      source: https://arxiv.org/abs/2101.03961
+    - claim: "4x speedup"
+      baseline: "T5-XXL"
+      source: https://arxiv.org/abs/2101.03961
+  paper_url: https://arxiv.org/abs/2101.03961
+  arxiv: "2101.03961"
+  verified_by: [https://arxiv.org/abs/2101.03961, https://jmlr.org/papers/v23/21-0998.html]
+- id: deepseekmoe
+  title: "DeepSeekMoE: Towards Ultimate Expert Specialization in Mixture-of-Experts Language Models"
+  authors: [Damai Dai, Chengqi Deng, Chenggang Zhao, R. X. Xu, Huazuo Gao, Deli Chen, Jiashi Li, Wangding Zeng, Xingkai Yu, Y. Wu, Zhenda Xie, Y. K. Li, Panpan Huang, Fuli Luo, Chong Ruan, Zhifang Sui, Wenfeng Liang]
+  date: 2024-01-11
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+  venue_short: "ACL"
+  year: 2024
+  pages: "1280-1297"
+  doi: "10.18653/v1/2024.acl-long.70"
+  subcategories: [moe]
+  contribution: "Splits experts into finer-grained ones and keeps some shared experts for common knowledge, which reduces redundancy between routed experts."
+  efficiency:
+    - claim: "Comparable performance with about 40% of the computation"
+      baseline: "LLaMA2 7B"
+      model: "DeepSeekMoE 16B"
+      source: https://arxiv.org/abs/2401.06066
+  paper_url: https://arxiv.org/abs/2401.06066
+  arxiv: "2401.06066"
+  related: [switch-transformers]
+  verified_by: [https://arxiv.org/abs/2401.06066, https://doi.org/10.18653/v1/2024.acl-long.70]
+- id: jamba
+  title: "Jamba: Hybrid Transformer-Mamba Language Models"
+  aliases: ["Jamba: A Hybrid Transformer-Mamba Language Model"]
+  authors: [Opher Lieber, Barak Lenz, Hofit Bata, Gal Cohen, Jhonathan Osin, Itay Dalmedigos, Erez Safahi, Shaked Meirom, Yonatan Belinkov, Shai Shalev-Shwartz, Omri Abend, Raz Alon, Tomer Asida, Amir Bergman, Roman Glozman, Michael Gokhman, Avashalom Manevich, Nir Ratner, Noam Rozen, Erez Shwartz, Mor Zusman, Yoav Shoham]
+  date: 2024-03-28
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2025"
+  venue_short: "ICLR"
+  year: 2025
+  pages: "67959-67984"
+  subcategories: [hybrid-architectures, ssm, moe, long-context]
+  contribution: "Interleaves Transformer and Mamba layers with mixture of experts. The released model fits on one 80GB GPU and supports up to 256K tokens of context."
+  paper_url: https://arxiv.org/abs/2403.19887
+  arxiv: "2403.19887"
+  related: [mamba]
+  verified_by: [https://arxiv.org/abs/2403.19887, https://openalex.org/W7236521013]
+- id: rwkv
+  title: "RWKV: Reinventing RNNs for the Transformer Era"
+  authors: [Bo Peng, Eric Alcaide, Quentin Anthony, Alon Albalak, Samuel Arcadinho]
+  et_al: true
+  date: 2023-05-22
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Findings of the Association for Computational Linguistics: EMNLP 2023"
+  venue_short: "EMNLP Findings"
+  year: 2023
+  pages: "14048-14077"
+  doi: "10.18653/v1/2023.findings-emnlp.936"
+  subcategories: [linear-attention, efficient-transformers]
+  contribution: "Combines Transformer-style parallel training with RNN-style inference, scaled up to 14B parameters."
+  paper_url: https://arxiv.org/abs/2305.13048
+  arxiv: "2305.13048"
+  verified_by: [https://arxiv.org/abs/2305.13048, https://doi.org/10.18653/v1/2023.findings-emnlp.936]
+- id: retnet
+  title: "Retentive Network: A Successor to Transformer for Large Language Models"
+  authors: [Yutao Sun, Li Dong, Shaohan Huang, Shuming Ma, Yuqing Xia, Jilong Xue, Jianyong Wang, Furu Wei]
+  date: 2023-07-17
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2023
+  subcategories: [linear-attention, efficient-transformers]
+  contribution: "Replaces attention with a retention mechanism that has parallel, recurrent and chunkwise recurrent forms, giving O(1) recurrent inference."
+  paper_url: https://arxiv.org/abs/2307.08621
+  arxiv: "2307.08621"
+  verified_by: [https://arxiv.org/abs/2307.08621]
+- id: gated-linear-attention
+  title: "Gated Linear Attention Transformers with Hardware-Efficient Training"
+  authors: [Songlin Yang, Bailin Wang, Yikang Shen, Rameswar Panda, Yoon Kim]
+  date: 2023-12-11
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 41st International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2024
+  pages: "56501-56523"
+  subcategories: [linear-attention, gpu-kernels]
+  contribution: "Adds data-dependent gates to linear attention and gives a hardware-efficient training algorithm, FlashLinearAttention."
+  efficiency:
+    - claim: "Faster as a standalone layer, even at short lengths"
+      baseline: "FlashAttention-2"
+      conditions: "Sequence length such as 1K"
+      source: https://arxiv.org/abs/2312.06635
+  paper_url: https://arxiv.org/abs/2312.06635
+  arxiv: "2312.06635"
+  related: [flashattention-2, retnet]
+  verified_by: [https://arxiv.org/abs/2312.06635, https://api.openalex.org/works/doi:10.48550/arxiv.2312.06635]
+- id: gated-deltanet
+  title: "Gated Delta Networks: Improving Mamba2 with Delta Rule"
+  authors: [Songlin Yang, Jan Kautz, Ali Hatamizadeh]
+  date: 2024-12-09
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2025"
+  venue_short: "ICLR"
+  year: 2025
+  pages: "29687-29707"
+  subcategories: [linear-attention, ssm, hybrid-architectures]
+  contribution: "Combines gating, for fast forgetting, with the delta rule, for targeted memory updates, and trains the result in parallel."
+  paper_url: https://arxiv.org/abs/2412.06464
+  arxiv: "2412.06464"
+  related: [mamba-2, gated-linear-attention]
+  verified_by: [https://arxiv.org/abs/2412.06464, https://api.openalex.org/works/doi:10.48550/arxiv.2412.06464]
+- id: phi-3
+  title: "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone"
+  authors: [Marah Abdin, Jyoti Aneja, Hany Awadalla, Ahmed Awadallah, Ammar Ahmad Awan]
+  et_al: true
+  date: 2024-04-22
+  added_on: 2026-12-22
+  status: technical_report
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2024
+  subcategories: [slm, on-device]
+  contribution: "Reports a 3.8B model, trained on heavily filtered web data and synthetic data, that is small enough to run on a phone."
+  paper_url: https://arxiv.org/abs/2404.14219
+  arxiv: "2404.14219"
+  verified_by: [https://arxiv.org/abs/2404.14219]
+- id: mobilellm
+  title: "MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases"
+  authors: [Zechun Liu, Changsheng Zhao, Forrest Iandola, Chen Lai, Yuandong Tian, Igor Fedorov, Yunyang Xiong, Ernie Chang, Yangyang Shi, Raghuraman Krishnamoorthi, Liangzhen Lai, Vikas Chandra]
+  date: 2024-02-22
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 41st International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2024
+  pages: "32431-32454"
+  subcategories: [slm, on-device, mqa-gqa]
+  contribution: "Finds that deep and thin designs with shared embeddings, grouped-query attention and block-wise weight sharing work best below one billion parameters."
+  paper_url: https://arxiv.org/abs/2402.14905
+  arxiv: "2402.14905"
+  code_url: https://github.com/facebookresearch/MobileLLM
+  related: [gqa]
+  verified_by: [https://arxiv.org/abs/2402.14905, https://api.openalex.org/works/doi:10.48550/arxiv.2402.14905]
+- id: mamba-3
+  title: "Mamba-3: Improved Sequence Modeling using State Space Principles"
+  authors: [Aakash Lahoti, Kevin Y. Li, Berlin Chen, Caitlin Wang, Aviv Bick, J. Zico Kolter, Tri Dao, Albert Gu]
+  date: 2026-03-16
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2026"
+  venue_short: "ICLR"
+  year: 2026
+  pages: "86173-86202"
+  subcategories: [ssm, linear-attention]
+  contribution: "Improves state space models with a more expressive recurrence, complex-valued state updates and a multi-input, multi-output form that keeps decode latency unchanged."
+  efficiency:
+    - claim: "Comparable perplexity with half the state size"
+      baseline: "Mamba-2"
+      source: https://arxiv.org/abs/2603.15569
+  paper_url: https://arxiv.org/abs/2603.15569
+  arxiv: "2603.15569"
+  related: [mamba-2, mamba, gated-deltanet]
+  verified_by: [https://arxiv.org/abs/2603.15569, https://api.openalex.org/works/doi:10.48550/arxiv.2603.15569]
+- id: mixture-of-depths
+  title: "Mixture-of-Depths: Dynamically allocating compute in transformer-based language models"
+  authors: [David Raposo, Sam Ritter, Blake Richards, Timothy Lillicrap, Peter Conway Humphreys, Adam Santoro]
+  date: 2024-04-02
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2024
+  subcategories: [conditional-computation, dynamic-computation]
+  contribution: "Lets a Transformer route compute to selected tokens at each layer, so the other tokens skip that layer."
+  efficiency:
+    - claim: "Upwards of 50% faster per step in sampling"
+      baseline: "Baseline Transformer with equivalent training FLOPs"
+      source: https://arxiv.org/abs/2404.02258
+  paper_url: https://arxiv.org/abs/2404.02258
+  arxiv: "2404.02258"
+  verified_by: [https://arxiv.org/abs/2404.02258]
+- id: performers
+  title: "Rethinking Attention with Performers"
+  authors: [Krzysztof Choromanski, Valerii Likhosherstov, David Dohan, Xingyou Song, Andreea Gane, Tamas Sarlos, Peter Hawkins, Jared Davis, Afroz Mohiuddin, Lukasz Kaiser, David Belanger, Lucy Colwell, Adrian Weller]
+  date: 2020-09-30
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2021"
+  venue_short: "ICLR"
+  year: 2021
+  subcategories: [linear-attention, efficient-transformers]
+  contribution: "Approximates softmax attention with random features, giving linear time and space without assuming sparsity or low rank."
+  paper_url: https://arxiv.org/abs/2009.14794
+  arxiv: "2009.14794"
+  code_url: https://github.com/google-research/google-research
+  verified_by: [https://arxiv.org/abs/2009.14794, https://api.openalex.org/works/doi:10.48550/arxiv.2009.14794]
+- id: kimi-linear
+  title: "Kimi Linear: An Expressive, Efficient Attention Architecture"
+  authors: [Kimi Team, Yu Zhang, Zongyu Lin, Xingcheng Yao, Jiaxi Hu]
+  et_al: true
+  date: 2025-10-30
+  added_on: 2026-12-22
+  status: technical_report
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2025
+  subcategories: [linear-attention, hybrid-architectures, long-context, mla]
+  contribution: "A layerwise hybrid of Kimi Delta Attention, a linear attention variant, and multi-head latent attention, released with 48B total and 3B active parameters."
+  efficiency:
+    - claim: "Up to 75% less KV cache and up to 6x decoding throughput"
+      baseline: "Full multi-head latent attention"
+      model: "Kimi Linear 48B"
+      conditions: "1M-token context"
+      source: https://arxiv.org/abs/2510.26692
+  paper_url: https://arxiv.org/abs/2510.26692
+  arxiv: "2510.26692"
+  related: [gated-deltanet, deepseek-v2]
+  verified_by: [https://arxiv.org/abs/2510.26692]
+- id: gated-deltanet-2
+  title: "Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention"
+  authors: [Ali Hatamizadeh, Yejin Choi, Jan Kautz]
+  date: 2026-05-21
+  added_on: 2026-12-22
+  status: accepted
+  venue: "Advances in Neural Information Processing Systems (NeurIPS 2026)"
+  venue_short: "NeurIPS"
+  year: 2026
+  subcategories: [linear-attention, hybrid-architectures, long-context]
+  contribution: "Separates how much old content linear attention erases from how much new content it writes, using two channel-wise gates."
+  paper_url: https://arxiv.org/abs/2605.22791
+  arxiv: "2605.22791"
+  code_url: https://github.com/NVlabs/GatedDeltaNet-2
+  related: [gated-deltanet, kimi-linear, mamba-3]
+  verified_by: [https://arxiv.org/abs/2605.22791]
+- id: dynamic-linear-attention
+  title: "Dynamic Linear Attention"
+  authors: [Xin Wang, Hui Shen, Boyuan Zheng, Xueshen Liu, Minkyoung Cho, Zhongwei Wan, Zesen Zhao, Zhuoqing Mao, Shen Yan, Mi Zhang]
+  date: 2026-06-09
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 43rd International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2026
+  pages: "129740-129752"
+  subcategories: [linear-attention, long-context]
+  contribution: "Merges linear attention states according to how much information tokens carry, within a fixed-size state cache, instead of using a fixed merging policy."
+  paper_url: https://arxiv.org/abs/2606.10650
+  arxiv: "2606.10650"
+  verified_by: [https://arxiv.org/abs/2606.10650, https://api.openalex.org/works/doi:10.48550/arxiv.2606.10650]
+- id: switching-linear-attention
+  title: "Switching Linear Attention"
+  authors: [Hyun Dong Lee, Xavier Gonzalez, Nicolas Zucchet, E. Kelly Buchanan, Emily B. Fox, Scott W. Linderman]
+  date: 2026-09-30
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Third Annual Conference on Language Modeling (COLM 2026)"
+  venue_short: "COLM"
+  year: 2026
+  pages: "17779-17812"
+  doi: "10.52202/087202-0590"
+  subcategories: [linear-attention]
+  contribution: "Lets each output dimension choose among several linear attention components at test time, while keeping a fixed-size recurrent state."
+  paper_url: https://arxiv.org/abs/2609.39034
+  arxiv: "2609.39034"
+  verified_by: [https://arxiv.org/abs/2609.39034, https://doi.org/10.52202/087202-0590]
+- id: case-moe
+  title: "Beyond the Gate: Contribution-Aware Expert Skipping for MoE LLMs"
+  authors: [Zeliang Zong, Kai Zhang, Xin Fang, Qi Zhao, Yuchao Xu, Lixing Shen, Bo Huang, Wenming Tan, Ye Ren, Wenqi Ren, Jilin Hu]
+  date: 2026-12-11
+  added_on: 2026-12-22
+  status: accepted
+  venue: "AAAI Conference on Artificial Intelligence (AAAI 2027)"
+  venue_short: "AAAI"
+  year: 2027
+  subcategories: [moe, conditional-computation, dynamic-computation]
+  contribution: "Estimates how much each selected expert changes the output and skips those that matter little, without training or calibration."
+  efficiency:
+    - claim: "Skips 50% of expert evaluations, up to 1.5x end-to-end throughput"
+      baseline: "Full Top-K routing"
+      conditions: "10 math, code and reasoning benchmarks"
+      source: https://arxiv.org/abs/2612.18209
+  paper_url: https://arxiv.org/abs/2612.18209
+  arxiv: "2612.18209"
+  verified_by: [https://arxiv.org/abs/2612.18209]
+- id: lora
+  title: "LoRA: Low-Rank Adaptation of Large Language Models"
+  authors: [Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, Weizhu Chen]
+  date: 2021-06-17
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2022"
+  venue_short: "ICLR"
+  year: 2022
+  subcategories: [peft, lora-reft]
+  contribution: "Freezes the pre-trained weights and trains low-rank matrices added to each layer."
+  efficiency:
+    - claim: "10,000x fewer trainable parameters and 3x less GPU memory"
+      baseline: "Full fine-tuning with Adam"
+      model: "GPT-3 175B"
+      source: https://arxiv.org/abs/2106.09685
+  paper_url: https://arxiv.org/abs/2106.09685
+  arxiv: "2106.09685"
+  code_url: https://github.com/microsoft/LoRA
+  verified_by: [https://arxiv.org/abs/2106.09685, https://api.openalex.org/works/doi:10.48550/arxiv.2106.09685]
+- id: qlora
+  title: "QLoRA: Efficient Finetuning of Quantized LLMs"
+  authors: [Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, Luke Zettlemoyer]
+  date: 2023-05-23
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 36"
+  venue_short: "NeurIPS"
+  year: 2023
+  volume: "36"
+  pages: "10088-10115"
+  doi: "10.52202/075280-0441"
+  subcategories: [peft, lora-reft, quantization]
+  contribution: "Backpropagates through a frozen 4-bit model into LoRA adapters, and introduces the NF4 data type. It fine-tunes a 65B model on one 48GB GPU."
+  paper_url: https://arxiv.org/abs/2305.14314
+  arxiv: "2305.14314"
+  related: [lora]
+  verified_by: [https://arxiv.org/abs/2305.14314, https://doi.org/10.52202/075280-0441]
+- id: dora
+  title: "DoRA: Weight-Decomposed Low-Rank Adaptation"
+  authors: [Shih-Yang Liu, Chien-Yi Wang, Hongxu Yin, Pavlo Molchanov, Yu-Chiang Frank Wang, Kwang-Ting Cheng, Min-Hung Chen]
+  date: 2024-02-14
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Machine Learning 2024"
+  venue_short: "ICML"
+  year: 2024
+  subcategories: [peft, lora-reft]
+  contribution: "Splits pre-trained weights into magnitude and direction, and applies LoRA to the direction only, with no added inference cost."
+  paper_url: https://arxiv.org/abs/2402.09353
+  arxiv: "2402.09353"
+  code_url: https://github.com/NVlabs/DoRA
+  related: [lora]
+  verified_by: [https://arxiv.org/abs/2402.09353]
+- id: galore
+  title: "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection"
+  authors: [Jiawei Zhao, Zhenyu Zhang, Beidi Chen, Zhangyang Wang, Anima Anandkumar, Yuandong Tian]
+  date: 2024-03-06
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 41st International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2024
+  pages: "61121-61143"
+  subcategories: [peft, mixed-precision]
+  contribution: "Projects gradients to a low-rank space, which allows full-parameter training with a much smaller optimizer state."
+  efficiency:
+    - claim: "63.3% less total training memory with 8-bit GaLore"
+      baseline: "BF16 baseline"
+      source: https://arxiv.org/abs/2403.03507
+  paper_url: https://arxiv.org/abs/2403.03507
+  arxiv: "2403.03507"
+  related: [lora]
+  verified_by: [https://arxiv.org/abs/2403.03507, https://api.openalex.org/works/doi:10.48550/arxiv.2403.03507]
+- id: zero
+  title: "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models"
+  authors: [Samyam Rajbhandari, Jeff Rasley, Olatunji Ruwase, Yuxiong He]
+  date: 2019-10-04
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "SC20: International Conference for High Performance Computing, Networking, Storage and Analysis"
+  venue_short: "SC"
+  year: 2020
+  pages: "1-16"
+  doi: "10.1109/sc41405.2020.00024"
+  subcategories: [distributed-training]
+  contribution: "Partitions optimizer states, gradients and parameters across devices so that large models train without replicating memory."
+  efficiency:
+    - claim: "8x larger models and 10x higher performance"
+      baseline: "State of the art at the time"
+      hardware: "400 GPUs"
+      source: https://arxiv.org/abs/1910.02054
+  paper_url: https://arxiv.org/abs/1910.02054
+  arxiv: "1910.02054"
+  verified_by: [https://arxiv.org/abs/1910.02054, https://doi.org/10.1109/sc41405.2020.00024]
+- id: mixed-precision-training
+  title: "Mixed Precision Training"
+  authors: [Paulius Micikevicius, Sharan Narang, Jonah Alben, Gregory Diamos, Erich Elsen, David Garcia, Boris Ginsburg, Michael Houston, Oleksii Kuchaiev, Ganesh Venkatesh, Hao Wu]
+  date: 2017-10-10
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2018"
+  venue_short: "ICLR"
+  year: 2018
+  subcategories: [mixed-precision]
+  contribution: "Trains networks in half precision, using loss scaling and a single-precision copy of the weights to avoid losing information."
+  efficiency:
+    - claim: "Nearly 2x less memory"
+      baseline: "Single-precision training"
+      source: https://arxiv.org/abs/1710.03740
+  paper_url: https://arxiv.org/abs/1710.03740
+  arxiv: "1710.03740"
+  verified_by: [https://arxiv.org/abs/1710.03740]
+- id: less
+  title: "LESS: Selecting Influential Data for Targeted Instruction Tuning"
+  authors: [Mengzhou Xia, Sadhika Malladi, Suchin Gururangan, Sanjeev Arora, Danqi Chen]
+  date: 2024-02-06
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 41st International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2024
+  pages: "54104-54132"
+  subcategories: [data-selection]
+  contribution: "Selects the instruction data most useful for a target task by comparing low-rank gradient features. Training on the selected 5% often beats training on the full dataset."
+  paper_url: https://arxiv.org/abs/2402.04333
+  arxiv: "2402.04333"
+  code_url: https://github.com/princeton-nlp/LESS
+  verified_by: [https://arxiv.org/abs/2402.04333, https://api.openalex.org/works/doi:10.48550/arxiv.2402.04333]
+- id: doremi
+  title: "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining"
+  authors: [Sang Michael Xie, Hieu Pham, Xuanyi Dong, Nan Du, Hanxiao Liu, Yifeng Lu, Percy Liang, Quoc V. Le, Tengyu Ma, Adams Wei Yu]
+  date: 2023-05-17
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 36"
+  venue_short: "NeurIPS"
+  year: 2023
+  volume: "36"
+  pages: "69798-69818"
+  doi: "10.52202/075280-3059"
+  subcategories: [data-efficient-pretraining, data-selection]
+  contribution: "Uses a small proxy model to learn how much of each data domain to include in pretraining."
+  efficiency:
+    - claim: "2.6x fewer training steps to reach baseline accuracy"
+      baseline: "The Pile's default domain weights"
+      model: "8B-parameter model"
+      source: https://arxiv.org/abs/2305.10429
+  paper_url: https://arxiv.org/abs/2305.10429
+  arxiv: "2305.10429"
+  verified_by: [https://arxiv.org/abs/2305.10429, https://doi.org/10.52202/075280-3059]
+- id: data-pruning-scaling
+  title: "Beyond neural scaling laws: beating power law scaling via data pruning"
+  authors: [Ben Sorscher, Robert Geirhos, Shashank Shekhar, Surya Ganguli, Ari S. Morcos]
+  date: 2022-06-29
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 35"
+  venue_short: "NeurIPS"
+  year: 2022
+  volume: "35"
+  pages: "19523-19536"
+  doi: "10.52202/068431-1419"
+  subcategories: [data-selection, data-efficient-pretraining]
+  contribution: "Shows in theory and on image classification that pruning data with a good ranking metric can beat power-law scaling of error with dataset size."
+  paper_url: https://arxiv.org/abs/2206.14486
+  arxiv: "2206.14486"
+  verified_by: [https://arxiv.org/abs/2206.14486, https://doi.org/10.52202/068431-1419]
+- id: muon-scalable
+  title: "Muon is Scalable for LLM Training"
+  authors: [Jingyuan Liu, Jianlin Su, Xingcheng Yao, Zhejun Jiang, Guokun Lai]
+  et_al: true
+  date: 2025-02-24
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2025
+  subcategories: [data-efficient-pretraining, distributed-training]
+  contribution: "Scales the Muon optimizer to large models by adding weight decay and adjusting per-parameter update sizes, and releases the Moonlight models."
+  efficiency:
+    - claim: "About 2x computational efficiency"
+      baseline: "AdamW"
+      conditions: "Compute-optimal training"
+      source: https://arxiv.org/abs/2502.16982
+  paper_url: https://arxiv.org/abs/2502.16982
+  arxiv: "2502.16982"
+  verified_by: [https://arxiv.org/abs/2502.16982]
+- id: qerl
+  title: "QeRL: Beyond Efficiency - Quantization-enhanced Reinforcement Learning for LLMs"
+  authors: [Wei Huang, Yi Ge, Shuai Yang, Yicheng Xiao, Huizi Mao, Yujun Lin, Hanrong Ye, Sifei Liu, Ka Chun Cheung, Hongxu Yin, Yao Lu, Xiaojuan Qi, Song Han, Yukang Chen]
+  date: 2025-10-13
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2026"
+  venue_short: "ICLR"
+  year: 2026
+  pages: "99338-99361"
+  subcategories: [efficient-rl, quantization, lora-reft]
+  contribution: "Combines NVFP4 quantization with LoRA to speed up the rollout phase of reinforcement learning. It trains a 32B model on one H100 80GB GPU."
+  efficiency:
+    - claim: "Over 1.5x faster rollout"
+      baseline: "Not stated"
+      source: https://arxiv.org/abs/2510.11696
+  paper_url: https://arxiv.org/abs/2510.11696
+  arxiv: "2510.11696"
+  code_url: https://github.com/NVlabs/QeRL
+  related: [qlora]
+  verified_by: [https://arxiv.org/abs/2510.11696, https://api.openalex.org/works/doi:10.48550/arxiv.2510.11696]
+- id: adapters
+  title: "Parameter-Efficient Transfer Learning for NLP"
+  authors: [Neil Houlsby, Andrei Giurgiu, Stanislaw Jastrzebski, Bruna Morrone, Quentin de Laroussilhe, Andrea Gesmundo, Mona Attariyan, Sylvain Gelly]
+  date: 2019-02-02
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 36th International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2019
+  pages: "2790-2799"
+  subcategories: [peft, lora-reft]
+  contribution: "Inserts small trainable adapter modules into a frozen model, so each new task adds few parameters."
+  efficiency:
+    - claim: "3.6% added parameters per task, within 0.4% of full fine-tuning"
+      baseline: "Full fine-tuning"
+      model: "BERT"
+      conditions: "GLUE"
+      source: https://arxiv.org/abs/1902.00751
+  paper_url: https://arxiv.org/abs/1902.00751
+  arxiv: "1902.00751"
+  verified_by: [https://arxiv.org/abs/1902.00751, https://api.openalex.org/works/doi:10.48550/arxiv.1902.00751]
+- id: gptq
+  title: "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"
+  authors: [Elias Frantar, Saleh Ashkboos, Torsten Hoefler, Dan Alistarh]
+  date: 2022-10-31
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2023"
+  venue_short: "ICLR"
+  year: 2023
+  subcategories: [quantization]
+  contribution: "One-shot weight quantization to 3 or 4 bits based on approximate second-order information."
+  efficiency:
+    - claim: "More than double the compression gains"
+      baseline: "Earlier one-shot quantization methods"
+      source: https://arxiv.org/abs/2210.17323
+  paper_url: https://arxiv.org/abs/2210.17323
+  arxiv: "2210.17323"
+  code_url: https://github.com/IST-DASLab/gptq
+  verified_by: [https://arxiv.org/abs/2210.17323, https://api.openalex.org/works/doi:10.48550/arxiv.2210.17323]
+- id: awq
+  title: "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"
+  authors: [Ji Lin, Jiaming Tang, Haotian Tang, Shang Yang, Wei-Ming Chen, Wei-Chen Wang, Guangxuan Xiao, Xingyu Dang, Chuang Gan, Song Han]
+  date: 2023-06-01
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of Machine Learning and Systems"
+  venue_short: "MLSys"
+  year: 2024
+  subcategories: [quantization, on-device]
+  contribution: "Protects the 1% of weights that matter most, found from activation statistics, when quantizing to low bit widths. Includes the TinyChat inference framework."
+  efficiency:
+    - claim: "More than 3x speedup with TinyChat"
+      baseline: "Hugging Face FP16 implementation"
+      hardware: "Desktop and mobile GPUs"
+      source: https://arxiv.org/abs/2306.00978
+  paper_url: https://arxiv.org/abs/2306.00978
+  arxiv: "2306.00978"
+  code_url: https://github.com/mit-han-lab/llm-awq
+  related: [gptq, smoothquant]
+  verified_by: [https://arxiv.org/abs/2306.00978]
+- id: smoothquant
+  title: "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models"
+  authors: [Guangxuan Xiao, Ji Lin, Mickael Seznec, Hao Wu, Julien Demouth, Song Han]
+  date: 2022-11-18
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 40th International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2023
+  pages: "38087-38099"
+  subcategories: [quantization]
+  contribution: "Moves quantization difficulty from activations to weights, which enables 8-bit weights and activations without training."
+  efficiency:
+    - claim: "Up to 1.56x speedup and 2x less memory"
+      baseline: "Not stated"
+      source: https://arxiv.org/abs/2211.10438
+  paper_url: https://arxiv.org/abs/2211.10438
+  arxiv: "2211.10438"
+  code_url: https://github.com/mit-han-lab/smoothquant
+  verified_by: [https://arxiv.org/abs/2211.10438, https://api.openalex.org/works/doi:10.48550/arxiv.2211.10438]
+- id: sparsegpt
+  title: "SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot"
+  authors: [Elias Frantar, Dan Alistarh]
+  date: 2023-01-02
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 40th International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2023
+  pages: "10323-10337"
+  subcategories: [pruning, sparsity]
+  contribution: "Prunes GPT-family models to at least 50% sparsity in one shot, without retraining and with little accuracy loss."
+  paper_url: https://arxiv.org/abs/2301.00774
+  arxiv: "2301.00774"
+  code_url: https://github.com/IST-DASLab/sparsegpt
+  related: [gptq]
+  verified_by: [https://arxiv.org/abs/2301.00774, https://api.openalex.org/works/doi:10.48550/arxiv.2301.00774]
+- id: wanda
+  title: "A Simple and Effective Pruning Approach for Large Language Models"
+  authors: [Mingjie Sun, Zhuang Liu, Anna Bair, J. Zico Kolter]
+  date: 2023-06-20
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2024"
+  venue_short: "ICLR"
+  year: 2024
+  pages: "4942-4964"
+  subcategories: [pruning, sparsity]
+  contribution: "Prunes weights with the smallest magnitude multiplied by their input activations. It needs no retraining or weight updates."
+  paper_url: https://arxiv.org/abs/2306.11695
+  arxiv: "2306.11695"
+  code_url: https://github.com/locuslab/wanda
+  related: [sparsegpt]
+  verified_by: [https://arxiv.org/abs/2306.11695, https://api.openalex.org/works/doi:10.48550/arxiv.2306.11695]
+- id: llm-pruner
+  title: "LLM-Pruner: On the Structural Pruning of Large Language Models"
+  authors: [Xinyin Ma, Gongfan Fang, Xinchao Wang]
+  date: 2023-05-19
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 36"
+  venue_short: "NeurIPS"
+  year: 2023
+  volume: "36"
+  pages: "21702-21720"
+  doi: "10.52202/075280-0950"
+  subcategories: [pruning]
+  contribution: "Structurally prunes coupled parts of a model while keeping its general ability, then recovers performance with 3 hours of tuning on 50K data samples."
+  paper_url: https://arxiv.org/abs/2305.11627
+  arxiv: "2305.11627"
+  code_url: https://github.com/horseee/LLM-Pruner
+  related: [lora]
+  verified_by: [https://arxiv.org/abs/2305.11627, https://doi.org/10.52202/075280-0950]
+- id: minillm
+  title: "MiniLLM: On-Policy Distillation of Large Language Models"
+  authors: [Yuxian Gu, Li Dong, Furu Wei, Minlie Huang]
+  date: 2023-06-14
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2024"
+  venue_short: "ICLR"
+  year: 2024
+  pages: "32694-32717"
+  subcategories: [distillation]
+  contribution: "Distills large language models into smaller ones using reverse KL divergence, tested on students from 120M to 13B parameters."
+  paper_url: https://arxiv.org/abs/2306.08543
+  arxiv: "2306.08543"
+  code_url: https://github.com/microsoft/LMOps
+  verified_by: [https://arxiv.org/abs/2306.08543, https://api.openalex.org/works/doi:10.48550/arxiv.2306.08543]
+- id: minitron
+  title: "Compact Language Models via Pruning and Knowledge Distillation"
+  authors: [Saurav Muralidharan, Sharath Turuvekere Sreenivas, Raviraj Joshi, Marcin Chochowski, Mostofa Patwary, Mohammad Shoeybi, Bryan Catanzaro, Jan Kautz, Pavlo Molchanov]
+  date: 2024-07-19
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems"
+  venue_short: "NeurIPS"
+  year: 2024
+  subcategories: [pruning, distillation, hybrid-compression, slm]
+  contribution: "Gives a guide to combining structured pruning with distillation, and uses it to derive 8B and 4B models from a 15B model."
+  efficiency:
+    - claim: "Up to 40x fewer training tokens per model"
+      baseline: "Training from scratch"
+      model: "Minitron 8B and 4B"
+      source: https://arxiv.org/abs/2407.14679
+  paper_url: https://arxiv.org/abs/2407.14679
+  arxiv: "2407.14679"
+  verified_by: [https://arxiv.org/abs/2407.14679, https://proceedings.neurips.cc/paper_files/paper/2024/hash/4822991365c962105b1b95b1107d30e5-Abstract-Conference.html]
+- id: svd-llm
+  title: "SVD-LLM: Truncation-aware Singular Value Decomposition for Large Language Model Compression"
+  authors: [Xin Wang, Yu Zheng, Zhongwei Wan, Mi Zhang]
+  date: 2024-03-12
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2025"
+  venue_short: "ICLR"
+  year: 2025
+  pages: "19299-19319"
+  subcategories: [low-rank]
+  contribution: "Compresses models with singular value decomposition that accounts for the error caused by truncation."
+  paper_url: https://arxiv.org/abs/2403.07378
+  arxiv: "2403.07378"
+  code_url: https://github.com/AIoT-MLSys-Lab/SVD-LLM
+  verified_by: [https://arxiv.org/abs/2403.07378, https://api.openalex.org/works/doi:10.48550/arxiv.2403.07378]
+- id: bitnet-b158
+  title: "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits"
+  authors: [Shuming Ma, Hongyu Wang, Lingxiao Ma, Lei Wang, Wenhui Wang, Shaohan Huang, Li Dong, Ruiping Wang, Jilong Xue, Furu Wei]
+  date: 2024-02-27
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2024
+  subcategories: [quantization, on-device]
+  contribution: "Trains models whose weights are only -1, 0 or 1. It matches full-precision models of the same size in perplexity and task performance."
+  paper_url: https://arxiv.org/abs/2402.17764
+  arxiv: "2402.17764"
+  verified_by: [https://arxiv.org/abs/2402.17764]
+- id: quip-sharp
+  title: "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks"
+  authors: [Albert Tseng, Jerry Chee, Qingyao Sun, Volodymyr Kuleshov, Christopher De Sa]
+  date: 2024-02-06
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 41st International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2024
+  pages: "48630-48656"
+  subcategories: [quantization]
+  contribution: "Improves weight quantization at 4 bits and below with randomized Hadamard transforms and lattice-based vector codebooks."
+  paper_url: https://arxiv.org/abs/2402.04396
+  arxiv: "2402.04396"
+  code_url: https://github.com/Cornell-RelaxML/quip-sharp
+  verified_by: [https://arxiv.org/abs/2402.04396, https://openalex.org/W7238633347]
+- id: spinquant
+  title: "SpinQuant: LLM quantization with learned rotations"
+  authors: [Zechun Liu, Changsheng Zhao, Igor Fedorov, Bilge Soran, Dhruv Choudhary, Raghuraman Krishnamoorthi, Vikas Chandra, Yuandong Tian, Tijmen Blankevoort]
+  date: 2024-05-26
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2025"
+  venue_short: "ICLR"
+  year: 2025
+  pages: "92009-92032"
+  subcategories: [quantization, kv-quantization]
+  contribution: "Learns rotation matrices that make weights, activations and the KV cache easier to quantize to 4 bits."
+  paper_url: https://arxiv.org/abs/2405.16406
+  arxiv: "2405.16406"
+  code_url: https://github.com/facebookresearch/SpinQuant
+  related: [smoothquant]
+  verified_by: [https://arxiv.org/abs/2405.16406, https://api.openalex.org/works/doi:10.48550/arxiv.2405.16406]
+- id: deep-compression
+  title: "Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding"
+  authors: [Song Han, Huizi Mao, William J. Dally]
+  date: 2015-10-01
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2016"
+  venue_short: "ICLR"
+  year: 2016
+  subcategories: [hybrid-compression, pruning, quantization]
+  contribution: "Chains pruning, trained quantization and Huffman coding to shrink networks without losing accuracy."
+  efficiency:
+    - claim: "35x less storage"
+      baseline: "Uncompressed model"
+      model: "AlexNet"
+      conditions: "ImageNet"
+      source: https://arxiv.org/abs/1510.00149
+    - claim: "49x less storage"
+      baseline: "Uncompressed model"
+      model: "VGG-16"
+      conditions: "ImageNet"
+      source: https://arxiv.org/abs/1510.00149
+  paper_url: https://arxiv.org/abs/1510.00149
+  arxiv: "1510.00149"
+  verified_by: [https://arxiv.org/abs/1510.00149]
+- id: flashattention-3
+  title: "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision"
+  authors: [Jay Shah, Ganesh Bikshandi, Ying Zhang, Vijay Thakkar, Pradeep Ramani, Tri Dao]
+  date: 2024-07-11
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 37"
+  venue_short: "NeurIPS"
+  year: 2024
+  volume: "37"
+  pages: "68658-68685"
+  doi: "10.52202/079017-2193"
+  subcategories: [flashattention, gpu-kernels, long-context, mixed-precision]
+  contribution: "Overlaps computation and data movement on Hopper GPUs, and uses FP8 low precision with block quantization."
+  efficiency:
+    - claim: "1.5-2.0x speedup, up to 740 TFLOPs/s with FP16"
+      baseline: "FlashAttention-2"
+      hardware: "NVIDIA H100"
+      source: https://arxiv.org/abs/2407.08608
+  paper_url: https://arxiv.org/abs/2407.08608
+  arxiv: "2407.08608"
+  related: [flashattention-2]
+  verified_by: [https://arxiv.org/abs/2407.08608, https://doi.org/10.52202/079017-2193]
+- id: flashattention-4
+  title: "FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling"
+  authors: [Ted Zadouri, Markus Hoehnerbach, Jay Shah, Timmy Liu, Vijay Thakkar, Tri Dao]
+  date: 2026-03-05
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2026
+  subcategories: [flashattention, gpu-kernels, long-context]
+  contribution: "Redesigns attention for Blackwell GPUs, where matrix units have become faster than the rest of the chip, with new pipelines and cheaper softmax steps."
+  efficiency:
+    - claim: "Up to 1.3x speedup"
+      baseline: "cuDNN 9.13"
+      hardware: "NVIDIA B200"
+      conditions: "BF16"
+      source: https://arxiv.org/abs/2603.05451
+    - claim: "Up to 2.7x speedup"
+      baseline: "Triton"
+      hardware: "NVIDIA B200"
+      conditions: "BF16"
+      source: https://arxiv.org/abs/2603.05451
+  paper_url: https://arxiv.org/abs/2603.05451
+  arxiv: "2603.05451"
+  related: [flashattention-3]
+  verified_by: [https://arxiv.org/abs/2603.05451]
+- id: mpfa
+  title: "MpFA: Hardware-Efficient Train-Free QK4V8 FlashAttention Kernels on Blackwell GPUs"
+  authors: [Chencheng Deng, Jianbin Fang, Dezun Dong]
+  date: 2026-09-27
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2026
+  subcategories: [flashattention, gpu-kernels, quantization]
+  contribution: "A training-free Blackwell attention kernel that uses FP4 for the query-key product and FP8 for the value product, with a correction that recovers part of the lost accuracy."
+  efficiency:
+    - claim: "2.81x end-to-end output throughput"
+      baseline: "FlashAttention-4 in BF16"
+      model: "Llama-3.1-8B and Qwen3-14B"
+      hardware: "NVIDIA SM100"
+      conditions: "16K-128K contexts"
+      source: https://arxiv.org/abs/2609.33135
+  paper_url: https://arxiv.org/abs/2609.33135
+  arxiv: "2609.33135"
+  related: [flashattention-4]
+  verified_by: [https://arxiv.org/abs/2609.33135]
+- id: triton-tlx-attention
+  title: "Efficient FlashAttention on Blackwell via Fixed-Shift Softmax and Persistent Scheduling"
+  authors: [Oleksandr Stashuk, Hongtao Yu, Jay Shah]
+  date: 2026-09-24
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2026
+  subcategories: [flashattention, gpu-kernels]
+  contribution: "Implements an attention pipeline in the style of FlashAttention-4 in Triton TLX, with a fixed-shift softmax that removes repeated corrections."
+  efficiency:
+    - claim: "7.3% higher average throughput"
+      baseline: "FlashAttention-4"
+      hardware: "NVIDIA B200"
+      conditions: "BF16, up to 32,768 tokens, head dimension 128"
+      source: https://arxiv.org/abs/2610.02229
+  paper_url: https://arxiv.org/abs/2610.02229
+  arxiv: "2610.02229"
+  related: [flashattention-4]
+  verified_by: [https://arxiv.org/abs/2610.02229]
+- id: fp4-flashattention-4
+  title: "Hardware-Aware FP4 FlashAttention-4"
+  authors: [Robert Hu]
+  date: 2026-09-03
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2026
+  subcategories: [flashattention, gpu-kernels, quantization, mixed-precision]
+  contribution: "Maps attention scores directly to FP4 probabilities for non-causal inference, and passes the forward quantization into the backward pass for training."
+  efficiency:
+    - claim: "Up to 2.13x forward throughput"
+      baseline: "BF16"
+      hardware: "NVIDIA GB200"
+      conditions: "Non-causal inference"
+      source: https://arxiv.org/abs/2609.04105
+  paper_url: https://arxiv.org/abs/2609.04105
+  arxiv: "2609.04105"
+  related: [flashattention-4]
+  verified_by: [https://arxiv.org/abs/2609.04105]
+- id: hifa4
+  title: "HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference"
+  authors: [Hui Dong, Yanzhao Li, Jie Gao, Chunlu Li, Zhiyuan Zhang, Yupeng Sun, Zhenyuan Chen, Zhiqiang Zou]
+  date: 2026-07-05
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2026
+  subcategories: [flashattention, quantization, hardware-aware]
+  contribution: "Runs both matrix products of FlashAttention in 4 bits on Ascend NPUs and corrects a scaling error in the softmax normalizer. The latency gain is projected, not measured on hardware."
+  paper_url: https://arxiv.org/abs/2607.04302
+  arxiv: "2607.04302"
+  related: [flashattention]
+  verified_by: [https://arxiv.org/abs/2607.04302]
+- id: zyfa
+  title: "ZYFA: Speed and Accuracy of FP8 FlashAttention on AMD CDNA4"
+  authors: [Quentin Anthony, Ganesh Bikshandi, Praneeth Medepalli, Stephen Ebert]
+  date: 2026-11-05
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2026
+  subcategories: [flashattention, gpu-kernels, quantization]
+  contribution: "FP8 attention kernels for AMD GPUs that compute probabilities without an exponential and interleave softmax with matrix work across thread groups."
+  efficiency:
+    - claim: "1.16-1.76x throughput"
+      baseline: "AMD AITER kernels"
+      hardware: "AMD MI355X"
+      conditions: "Attention inputs from three models"
+      source: https://arxiv.org/abs/2611.07496
+  paper_url: https://arxiv.org/abs/2611.07496
+  arxiv: "2611.07496"
+  code_url: https://github.com/Zyphra/zyfa
+  related: [flashattention-3]
+  verified_by: [https://arxiv.org/abs/2611.07496]
+- id: amla
+  title: "AMLA: MUL by ADD in FlashAttention Rescaling"
+  authors: [Qichen Liao, Chengqiu Hu, Fangzheng Miao, Bao Li, Yiyang Liu, Junlong Lyu, Lirui Jiang, Jun Wang, Lingchao Zheng, Jun Li, Yuwei Fan]
+  date: 2025-09-24
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2025
+  subcategories: [flashattention, mla, hardware-aware]
+  contribution: "A kernel for multi-head latent attention on Ascend NPUs that replaces floating-point multiplications with integer additions when rescaling."
+  efficiency:
+    - claim: "86.8% of peak FLOPS, against 66.7%"
+      baseline: "FlashMLA on NVIDIA H800"
+      hardware: "Ascend 910"
+      source: https://arxiv.org/abs/2509.25224
+  paper_url: https://arxiv.org/abs/2509.25224
+  arxiv: "2509.25224"
+  related: [flashattention, deepseek-v2]
+  verified_by: [https://arxiv.org/abs/2509.25224]
+- id: multi-query-attention
+  title: "Fast Transformer Decoding: One Write-Head is All You Need"
+  authors: [Noam Shazeer]
+  date: 2019-11-06
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2019
+  subcategories: [mqa-gqa]
+  contribution: "Shares one set of keys and values across all attention heads, which shrinks the KV cache and the memory bandwidth needed for decoding."
+  paper_url: https://arxiv.org/abs/1911.02150
+  arxiv: "1911.02150"
+  verified_by: [https://arxiv.org/abs/1911.02150]
+- id: gqa
+  title: "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"
+  authors: [Joshua Ainslie, James Lee-Thorp, Michiel de Jong, Yury Zemlyanskiy, Federico Lebrón, Sumit Sanghai]
+  date: 2023-05-22
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing"
+  venue_short: "EMNLP"
+  year: 2023
+  pages: "4895-4901"
+  doi: "10.18653/v1/2023.emnlp-main.298"
+  subcategories: [mqa-gqa]
+  contribution: "Shares keys and values within groups of heads, and converts existing multi-head checkpoints using 5% of the original pre-training compute."
+  paper_url: https://arxiv.org/abs/2305.13245
+  arxiv: "2305.13245"
+  related: [multi-query-attention]
+  verified_by: [https://arxiv.org/abs/2305.13245, https://doi.org/10.18653/v1/2023.emnlp-main.298]
+- id: deepseek-v2
+  title: "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model"
+  authors: [DeepSeek-AI, Aixin Liu, Bei Feng, Bin Wang, Bingxuan Wang]
+  et_al: true
+  date: 2024-05-07
+  added_on: 2026-12-22
+  status: technical_report
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2024
+  subcategories: [mla, moe]
+  contribution: "Introduces multi-head latent attention, which compresses keys and values, in a mixture-of-experts model with 236B total and 21B active parameters."
+  efficiency:
+    - claim: "93.3% smaller KV cache and up to 5.76x generation throughput"
+      baseline: "DeepSeek 67B"
+      source: https://arxiv.org/abs/2405.04434
+  paper_url: https://arxiv.org/abs/2405.04434
+  arxiv: "2405.04434"
+  related: [deepseekmoe]
+  verified_by: [https://arxiv.org/abs/2405.04434]
+- id: kivi
+  title: "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache"
+  authors: [Zirui Liu, Jiayi Yuan, Hongye Jin, Shaochen Zhong, Zhaozhuo Xu, Vladimir Braverman, Beidi Chen, Xia Hu]
+  date: 2024-02-05
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Machine Learning 2024"
+  venue_short: "ICML"
+  year: 2024
+  subcategories: [kv-quantization]
+  contribution: "Quantizes the KV cache to 2 bits without tuning, per channel for keys and per token for values."
+  efficiency:
+    - claim: "2.6x less peak memory and 2.35-3.47x throughput"
+      baseline: "Not stated"
+      model: "Llama, Falcon and Mistral"
+      source: https://arxiv.org/abs/2402.02750
+  paper_url: https://arxiv.org/abs/2402.02750
+  arxiv: "2402.02750"
+  code_url: https://github.com/jy-yuan/KIVI
+  verified_by: [https://arxiv.org/abs/2402.02750]
+- id: kvquant
+  title: "KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization"
+  authors: [Coleman Hooper, Sehoon Kim, Hiva Mohammadzadeh, Michael W. Mahoney, Yakun Sophia Shao, Kurt Keutzer, Amir Gholami]
+  date: 2024-01-31
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 37"
+  venue_short: "NeurIPS"
+  year: 2024
+  volume: "37"
+  pages: "1270-1303"
+  doi: "10.52202/079017-0040"
+  subcategories: [kv-quantization, long-context]
+  contribution: "Quantizes KV-cache activations below 4 bits with methods suited to the patterns of keys and values."
+  efficiency:
+    - claim: "Up to about 1.7x speedup"
+      baseline: "FP16 matrix-vector multiplication"
+      model: "LLaMA-7B"
+      source: https://arxiv.org/abs/2401.18079
+  paper_url: https://arxiv.org/abs/2401.18079
+  arxiv: "2401.18079"
+  verified_by: [https://arxiv.org/abs/2401.18079, https://doi.org/10.52202/079017-0040]
+- id: h2o
+  title: "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models"
+  authors: [Zhenyu Zhang, Ying Sheng, Tianyi Zhou, Tianlong Chen, Lianmin Zheng, Ruisi Cai, Zhao Song, Yuandong Tian, Christopher Ré, Clark Barrett, Zhangyang Wang, Beidi Chen]
+  date: 2023-06-24
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 36"
+  venue_short: "NeurIPS"
+  year: 2023
+  volume: "36"
+  pages: "34661-34710"
+  doi: "10.52202/075280-1506"
+  subcategories: [kv-eviction]
+  contribution: "Evicts KV-cache entries while keeping recent tokens and the few \"heavy hitter\" tokens that receive most attention."
+  efficiency:
+    - claim: "Up to 29x throughput"
+      baseline: "DeepSpeed Zero-Inference and Hugging Face Accelerate"
+      model: "OPT-6.7B and OPT-30B"
+      conditions: "20% heavy hitters"
+      source: https://arxiv.org/abs/2306.14048
+  paper_url: https://arxiv.org/abs/2306.14048
+  arxiv: "2306.14048"
+  code_url: https://github.com/FMInference/H2O
+  verified_by: [https://arxiv.org/abs/2306.14048, https://doi.org/10.52202/075280-1506]
+- id: streamingllm
+  title: "Efficient Streaming Language Models with Attention Sinks"
+  authors: [Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, Mike Lewis]
+  date: 2023-09-29
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2024"
+  venue_short: "ICLR"
+  year: 2024
+  pages: "21875-21895"
+  subcategories: [kv-eviction, long-context]
+  contribution: "Keeps a few initial \"attention sink\" tokens with a sliding window, so models can stream millions of tokens without fine-tuning."
+  efficiency:
+    - claim: "Up to 22.2x speedup"
+      baseline: "Sliding window with recomputation"
+      source: https://arxiv.org/abs/2309.17453
+  paper_url: https://arxiv.org/abs/2309.17453
+  arxiv: "2309.17453"
+  code_url: https://github.com/mit-han-lab/streaming-llm
+  verified_by: [https://arxiv.org/abs/2309.17453, https://api.openalex.org/works/doi:10.48550/arxiv.2309.17453]
+- id: snapkv
+  title: "SnapKV: LLM Knows What You are Looking for Before Generation"
+  authors: [Yuhong Li, Yingbing Huang, Bowen Yang, Bharat Venkitesh, Acyr Locatelli, Hanchen Ye, Tianle Cai, Patrick Lewis, Deming Chen]
+  date: 2024-04-22
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 37"
+  venue_short: "NeurIPS"
+  year: 2024
+  volume: "37"
+  pages: "22947-22970"
+  doi: "10.52202/079017-0722"
+  subcategories: [kv-eviction, long-context]
+  contribution: "Selects which prompt tokens to keep in the KV cache from the attention pattern seen just before generation."
+  efficiency:
+    - claim: "3.6x faster generation and 8.2x better memory efficiency"
+      baseline: "Baseline model"
+      conditions: "16K-token inputs"
+      source: https://arxiv.org/abs/2404.14469
+  paper_url: https://arxiv.org/abs/2404.14469
+  arxiv: "2404.14469"
+  related: [h2o]
+  verified_by: [https://arxiv.org/abs/2404.14469, https://doi.org/10.52202/079017-0722]
+- id: minicache
+  title: "MiniCache: KV Cache Compression in Depth Dimension for Large Language Models"
+  authors: [Akide Liu, Jing Liu, Zizheng Pan, Yefei He, Gholamreza Haffari, Bohan Zhuang]
+  date: 2024-05-23
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 37"
+  venue_short: "NeurIPS"
+  year: 2024
+  volume: "37"
+  pages: "139997-140031"
+  doi: "10.52202/079017-4443"
+  subcategories: [kv-hybrid, kv-sharing]
+  contribution: "Merges KV-cache states across neighbouring layers, and keeps distinct states unmerged."
+  paper_url: https://arxiv.org/abs/2405.14366
+  arxiv: "2405.14366"
+  verified_by: [https://arxiv.org/abs/2405.14366, https://doi.org/10.52202/079017-4443]
+- id: turboquant
+  title: "TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate"
+  authors: [Amir Zandieh, Majid Daliri, Majid Hadian, Vahab Mirrokni]
+  date: 2025-04-28
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2026"
+  venue_short: "ICLR"
+  year: 2026
+  pages: "56418-56439"
+  subcategories: [kv-quantization, quantization]
+  contribution: "An online vector quantizer that combines a random rotation with a 1-bit correction step, with distortion close to the theoretical limit."
+  paper_url: https://arxiv.org/abs/2504.19874
+  arxiv: "2504.19874"
+  verified_by: [https://arxiv.org/abs/2504.19874, https://api.openalex.org/works/doi:10.48550/arxiv.2504.19874]
+- id: gear
+  title: "GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM"
+  authors: [Hao Kang, Qingru Zhang, Souvik Kundu, Geonhwa Jeong, Zaoxing Liu, Tushar Krishna, Tuo Zhao]
+  date: 2024-03-08
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2024
+  subcategories: [kv-hybrid, kv-quantization, kv-low-rank]
+  contribution: "Combines quantization with a low-rank and a sparse correction of the remaining error in the KV cache."
+  efficiency:
+    - claim: "Up to 2.38x throughput and 2.29x lower peak memory"
+      baseline: "Alternatives named in the paper"
+      conditions: "4-bit compression"
+      source: https://arxiv.org/abs/2403.05527
+  paper_url: https://arxiv.org/abs/2403.05527
+  arxiv: "2403.05527"
+  code_url: https://github.com/HaoKang-Timmy/GEAR
+  verified_by: [https://arxiv.org/abs/2403.05527]
+- id: palu
+  title: "Palu: Compressing KV-Cache with Low-Rank Projection"
+  authors: [Chi-Chih Chang, Wei-Cheng Lin, Chien-Yu Lin, Chong-Yan Chen, Yu-Fang Hu, Pei-Shuo Wang, Ning-Chi Huang, Luis Ceze, Mohamed S. Abdelfattah, Kai-Chiang Wu]
+  date: 2024-07-30
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2025"
+  venue_short: "ICLR"
+  year: 2025
+  pages: "50222-50249"
+  subcategories: [kv-low-rank, kv-hybrid]
+  contribution: "Stores the KV cache in a low-rank latent form, with rank search, quantization support and custom GPU kernels."
+  efficiency:
+    - claim: "50% smaller KV cache and up to 1.89x speedup on RoPE attention"
+      baseline: "Uncompressed attention module"
+      source: https://arxiv.org/abs/2407.21118
+  paper_url: https://arxiv.org/abs/2407.21118
+  arxiv: "2407.21118"
+  code_url: https://github.com/shadowpa0327/Palu
+  verified_by: [https://arxiv.org/abs/2407.21118, https://api.openalex.org/works/doi:10.48550/arxiv.2407.21118]
+- id: cachegen
+  title: "CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving"
+  authors: [Yuhan Liu, Hanchen Li, Yihua Cheng, Siddhant Ray, Yuyang Huang, Qizheng Zhang, Kuntai Du, Jiayi Yao, Shan Lu, Ganesh Ananthanarayanan, Michael Maire, Henry Hoffmann, Ari Holtzman, Junchen Jiang]
+  date: 2023-10-11
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the ACM SIGCOMM 2024 Conference"
+  venue_short: "SIGCOMM"
+  year: 2024
+  pages: "38-56"
+  doi: "10.1145/3651890.3672274"
+  subcategories: [kv-sharing, kv-quantization]
+  contribution: "Encodes the KV cache into compact bitstreams, so stored contexts load faster over a network."
+  efficiency:
+    - claim: "3.5-4.3x smaller KV cache and 3.2-3.7x lower total delay"
+      baseline: "Recent systems that reuse the KV cache"
+      source: https://arxiv.org/abs/2310.07240
+  paper_url: https://arxiv.org/abs/2310.07240
+  arxiv: "2310.07240"
+  code_url: https://github.com/UChi-JCL/CacheGen
+  verified_by: [https://arxiv.org/abs/2310.07240, https://doi.org/10.1145/3651890.3672274]
+- id: pyramidkv
+  title: "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling"
+  authors: [Zefan Cai, Yichi Zhang, Bofei Gao, Yuliang Liu, Yucheng Li, Tianyu Liu, Keming Lu, Wayne Xiong, Yue Dong, Junjie Hu, Wen Xiao]
+  date: 2024-06-04
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Second Annual Conference on Language Modeling (COLM 2025)"
+  venue_short: "COLM"
+  year: 2025
+  pages: "4709-4745"
+  doi: "10.52202/087201-0181"
+  subcategories: [kv-eviction]
+  contribution: "Gives more KV-cache budget to lower layers and less to higher ones, following how attention narrows with depth. It matches full-cache performance on LongBench with 12% of the cache."
+  paper_url: https://arxiv.org/abs/2406.02069
+  arxiv: "2406.02069"
+  related: [snapkv]
+  verified_by: [https://arxiv.org/abs/2406.02069, https://doi.org/10.52202/087201-0181]
+- id: cacheblend
+  title: "CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion"
+  authors: [Jiayi Yao, Hanchen Li, Yuhan Liu, Siddhant Ray, Yihua Cheng, Qizheng Zhang, Kuntai Du, Shan Lu, Junchen Jiang]
+  date: 2024-05-26
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the Twentieth European Conference on Computer Systems"
+  venue_short: "EuroSys"
+  year: 2025
+  pages: "94-109"
+  doi: "10.1145/3689031.3696098"
+  subcategories: [kv-sharing, rag]
+  contribution: "Reuses cached text chunks at any position in the prompt and recomputes only a small share of their tokens."
+  efficiency:
+    - claim: "2.2-3.3x lower time to first token and 2.8-5x throughput"
+      baseline: "Full KV recomputation"
+      model: "Three open-source models"
+      source: https://arxiv.org/abs/2405.16444
+  paper_url: https://arxiv.org/abs/2405.16444
+  arxiv: "2405.16444"
+  code_url: https://github.com/LMCache/LMCache
+  verified_by: [https://arxiv.org/abs/2405.16444, https://doi.org/10.1145/3689031.3696098]
+- id: duoattention
+  title: "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads"
+  authors: [Guangxuan Xiao, Jiaming Tang, Jingwei Zuo, Junxian Guo, Shang Yang, Haotian Tang, Yao Fu, Song Han]
+  date: 2024-10-14
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2025"
+  venue_short: "ICLR"
+  year: 2025
+  pages: "37228-37253"
+  subcategories: [kv-hybrid, kv-eviction, long-context]
+  contribution: "Keeps a full KV cache only for retrieval heads and a short, constant-length cache for the other heads."
+  efficiency:
+    - claim: "Up to 2.55x less memory and 2.18x faster decoding"
+      baseline: "Full attention"
+      model: "Multi-head attention models"
+      source: https://arxiv.org/abs/2410.10819
+  paper_url: https://arxiv.org/abs/2410.10819
+  arxiv: "2410.10819"
+  code_url: https://github.com/mit-han-lab/duo-attention
+  related: [streamingllm]
+  verified_by: [https://arxiv.org/abs/2410.10819, https://api.openalex.org/works/doi:10.48550/arxiv.2410.10819]
+- id: native-sparse-attention
+  title: "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention"
+  authors: [Jingyang Yuan, Huazuo Gao, Damai Dai, Junyu Luo, Liang Zhao, Zhengyan Zhang, Zhenda Xie, Y. X. Wei, Lean Wang, Zhiping Xiao, Yuqing Wang, Chong Ruan, Ming Zhang, Wenfeng Liang, Wangding Zeng]
+  date: 2025-02-16
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+  venue_short: "ACL"
+  year: 2025
+  pages: "23078-23097"
+  doi: "10.18653/v1/2025.acl-long.1126"
+  subcategories: [sparse-attention, long-context]
+  contribution: "A sparse attention mechanism that is trained from the start and designed around how modern hardware runs."
+  paper_url: https://arxiv.org/abs/2502.11089
+  arxiv: "2502.11089"
+  verified_by: [https://arxiv.org/abs/2502.11089, https://doi.org/10.18653/v1/2025.acl-long.1126]
+- id: longlora
+  title: "LongLoRA: Efficient Fine-tuning of Long-Context Large Language Models"
+  authors: [Yukang Chen, Shengju Qian, Haotian Tang, Xin Lai, Zhijian Liu, Song Han, Jiaya Jia]
+  date: 2023-09-21
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2024"
+  venue_short: "ICLR"
+  year: 2024
+  pages: "8220-8238"
+  subcategories: [sparse-attention, long-context, lora-reft]
+  contribution: "Extends context length cheaply by combining shifted sparse attention during training with LoRA. It takes Llama2 7B from 4K to 100K tokens on one 8x A100 machine."
+  paper_url: https://arxiv.org/abs/2309.12307
+  arxiv: "2309.12307"
+  code_url: https://github.com/dvlab-research/LongLoRA
+  related: [lora]
+  verified_by: [https://arxiv.org/abs/2309.12307, https://api.openalex.org/works/doi:10.48550/arxiv.2309.12307]
+- id: sglang
+  title: "SGLang: Efficient Execution of Structured Language Model Programs"
+  authors: [Lianmin Zheng, Liangsheng Yin, Zhiqiang Xie, Chuyue Sun, Jeff Huang, Cody Hao Yu, Shiyi Cao, Christos Kozyrakis, Ion Stoica, Joseph E. Gonzalez, Clark Barrett, Ying Sheng]
+  date: 2023-12-12
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 37"
+  venue_short: "NeurIPS"
+  year: 2024
+  volume: "37"
+  pages: "62557-62583"
+  doi: "10.52202/079017-2000"
+  subcategories: [kv-sharing, gpu-kernels]
+  contribution: "A language and runtime for multi-call model programs. RadixAttention reuses the KV cache across calls."
+  efficiency:
+    - claim: "Up to 6.4x higher throughput"
+      baseline: "State-of-the-art inference systems named in the paper"
+      source: https://arxiv.org/abs/2312.07104
+  paper_url: https://arxiv.org/abs/2312.07104
+  arxiv: "2312.07104"
+  code_url: https://github.com/sgl-project/sglang
+  related: [vllm]
+  verified_by: [https://arxiv.org/abs/2312.07104, https://doi.org/10.52202/079017-2000]
+- id: yoco
+  title: "You Only Cache Once: Decoder-Decoder Architectures for Language Models"
+  authors: [Yutao Sun, Li Dong, Yi Zhu, Shaohan Huang, Wenhui Wang, Shuming Ma, Quanlu Zhang, Jianyong Wang, Furu Wei]
+  date: 2024-05-08
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 37"
+  venue_short: "NeurIPS"
+  year: 2024
+  volume: "37"
+  pages: "7339-7361"
+  doi: "10.52202/079017-0235"
+  subcategories: [kv-sharing, hybrid-architectures, long-context]
+  contribution: "A decoder-decoder design that computes one global KV cache and reuses it in all later layers."
+  paper_url: https://arxiv.org/abs/2405.05254
+  arxiv: "2405.05254"
+  verified_by: [https://arxiv.org/abs/2405.05254, https://doi.org/10.52202/079017-0235]
+- id: surrokv
+  title: "Construct Before You Repair: Surrogate Contexts for Non-Prefix KV Cache Reuse"
+  authors: [Yi Zhong, Jinlong Pang, Cheng-Wei Ching, Chaeeun Kim, Rui Zhang, Chen Qian, Liting Hu]
+  date: 2026-12-19
+  added_on: 2026-12-22
+  status: accepted
+  venue: "International Conference on Learning Representations (ICLR 2027)"
+  venue_short: "ICLR"
+  year: 2027
+  subcategories: [kv-sharing, long-context]
+  contribution: "Builds the KV cache of each reusable chunk behind a fixed stand-in context, which reduces mismatch when the chunk is reused later. It adds no online latency."
+  paper_url: https://arxiv.org/abs/2612.32638
+  arxiv: "2612.32638"
+  related: [cacheblend]
+  verified_by: [https://arxiv.org/abs/2612.32638]
+- id: defect
+  title: "DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving"
+  authors: [Hongyu Su, Kun Quan, Shuai Zhang, Zuchao Li, Haojun Ai, Baoyuan Qi]
+  date: 2026-12-14
+  added_on: 2026-12-22
+  status: accepted
+  venue: "AAAI Conference on Artificial Intelligence (AAAI 2027)"
+  venue_short: "AAAI"
+  year: 2027
+  subcategories: [kv-quantization, long-context]
+  contribution: "Learns two-dimensional codebooks for each rotary position pair and gives more precision to pairs that queries depend on."
+  efficiency:
+    - claim: "7.33x less KV-cache storage"
+      baseline: "BF16 cache"
+      conditions: "2.13 bits per element"
+      source: https://arxiv.org/abs/2612.22714
+    - claim: "Up to 1.59x end-to-end speedup"
+      baseline: "Not stated"
+      hardware: "NVIDIA A800"
+      conditions: "Large batch sizes"
+      source: https://arxiv.org/abs/2612.22714
+  paper_url: https://arxiv.org/abs/2612.22714
+  arxiv: "2612.22714"
+  verified_by: [https://arxiv.org/abs/2612.22714]
+- id: kvfocus
+  title: "KVFocus: A Perturbation-Theoretic Token-Risk Score for Selective KV Cache Reuse in RAG"
+  authors: [Shizhuo Zhang, Nuowen Kan, Chenglin Li, Ruixiao Zhang, Yifan Zhao, Yuanpeng He, Huixin Zhang, Fan He, Hang Xu, Hao Zhang, Wenrui Dai, Junni Zou, Hongkai Xiong]
+  date: 2026-11-26
+  added_on: 2026-12-22
+  status: accepted
+  venue: "Advances in Neural Information Processing Systems (NeurIPS 2026)"
+  venue_short: "NeurIPS"
+  year: 2026
+  subcategories: [kv-sharing, rag, ttft]
+  contribution: "Scores how much each reused token could disturb the answer and recomputes only the riskiest ones."
+  efficiency:
+    - claim: "2.22x faster time to first token on average, with 18% lower quality"
+      baseline: "Full recomputation"
+      model: "Three 7B or 8B models"
+      conditions: "Seven datasets"
+      source: https://arxiv.org/abs/2611.36349
+  paper_url: https://arxiv.org/abs/2611.36349
+  arxiv: "2611.36349"
+  related: [cacheblend]
+  verified_by: [https://arxiv.org/abs/2611.36349]
+- id: prkv
+  title: "Global Importance Estimation for KV Cache Eviction"
+  authors: [Seojin Kim, Noseong Park]
+  date: 2026-11-16
+  added_on: 2026-12-22
+  status: accepted
+  venue: "Advances in Neural Information Processing Systems (NeurIPS 2026)"
+  venue_short: "NeurIPS"
+  year: 2026
+  subcategories: [kv-eviction, long-context]
+  contribution: "Ranks tokens for eviction with Personalized PageRank over attention, so importance can spread across several steps."
+  paper_url: https://arxiv.org/abs/2611.24969
+  arxiv: "2611.24969"
+  related: [h2o]
+  verified_by: [https://arxiv.org/abs/2611.24969]
+- id: patchkv
+  title: "PatchKV: Weight-Space Compensation of KV Cache"
+  authors: [Chanryeol Lee, Chanhyuk Lee, Yeonwoo Choi, Donggyun Kim, Seunghoon Hong]
+  date: 2026-09-30
+  added_on: 2026-12-22
+  status: accepted
+  venue: "Advances in Neural Information Processing Systems (NeurIPS 2026)"
+  venue_short: "NeurIPS"
+  year: 2026
+  subcategories: [kv-hybrid, long-context]
+  contribution: "Makes up for a compressed KV cache with a small, closed-form change to the model weights, computed once per context."
+  paper_url: https://arxiv.org/abs/2609.39329
+  arxiv: "2609.39329"
+  code_url: https://github.com/cusasak/PatchKV
+  verified_by: [https://arxiv.org/abs/2609.39329]
+- id: beaconkv
+  title: "BeaconKV: Key-Value Cache Compression Guided by Beacon Queries for Efficient Large Reasoning Model Inference"
+  authors: [Janghyeon Kim, Minsoo Kim, Kyuhong Shim, Jungwook Choi]
+  date: 2026-09-04
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 43rd International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2026
+  pages: "58040-58056"
+  subcategories: [kv-eviction, reasoning-tokens]
+  contribution: "Keeps representative past queries to predict which earlier tokens a reasoning model will look at again."
+  efficiency:
+    - claim: "Up to 5.8x less memory and over 4.3x throughput"
+      baseline: "Not stated"
+      model: "Four open-source reasoning models"
+      source: https://arxiv.org/abs/2609.04971
+  paper_url: https://arxiv.org/abs/2609.04971
+  arxiv: "2609.04971"
+  code_url: https://github.com/aiha-lab/BeaconKV
+  verified_by: [https://arxiv.org/abs/2609.04971, https://api.openalex.org/works/doi:10.48550/arxiv.2609.04971]
+- id: slimkv
+  title: "SlimKV: Joint Token-Feature KV Cache Compression with Reconstruction-Free Beacon Attention"
+  authors: [Zihan Teng, Jiayu Zhao, Wentao Ren, Minhao Fan, Tianrui Ma, Song Chen, Weichen Liu]
+  date: 2026-10-02
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing"
+  venue_short: "EMNLP"
+  year: 2026
+  pages: "22662-22677"
+  doi: "10.18653/2026.emnlp-main.983"
+  subcategories: [kv-hybrid, kv-low-rank, long-context]
+  contribution: "Compresses the KV cache in both token count and feature size, and runs attention directly on the compressed form."
+  efficiency:
+    - claim: "Up to 3.38x end-to-end decoding speedup"
+      baseline: "Uncompressed model"
+      conditions: "128K tokens"
+      source: https://arxiv.org/abs/2610.02953
+  paper_url: https://arxiv.org/abs/2610.02953
+  arxiv: "2610.02953"
+  verified_by: [https://arxiv.org/abs/2610.02953, https://doi.org/10.18653/2026.emnlp-main.983]
+- id: speculative-decoding
+  title: "Fast Inference from Transformers via Speculative Decoding"
+  authors: [Yaniv Leviathan, Matan Kalman, Yossi Matias]
+  date: 2022-11-30
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 40th International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2023
+  pages: "19274-19286"
+  subcategories: [speculative-decoding]
+  contribution: "A small model drafts several tokens and the large model checks them in parallel, with outputs that follow the same distribution."
+  efficiency:
+    - claim: "2-3x faster"
+      baseline: "Standard T5X implementation"
+      model: "T5-XXL"
+      source: https://arxiv.org/abs/2211.17192
+  paper_url: https://arxiv.org/abs/2211.17192
+  arxiv: "2211.17192"
+  verified_by: [https://arxiv.org/abs/2211.17192, https://api.openalex.org/works/doi:10.48550/arxiv.2211.17192]
+- id: speculative-sampling
+  title: "Accelerating Large Language Model Decoding with Speculative Sampling"
+  authors: [Charlie Chen, Sebastian Borgeaud, Geoffrey Irving, Jean-Baptiste Lespiau, Laurent Sifre, John Jumper]
+  date: 2023-02-02
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2023
+  subcategories: [speculative-decoding]
+  contribution: "Generates several tokens per call of the large model by scoring drafts from a faster model, using a modified rejection sampling scheme."
+  efficiency:
+    - claim: "2-2.5x faster decoding"
+      baseline: "Standard decoding"
+      model: "Chinchilla 70B"
+      conditions: "Distributed setup"
+      source: https://arxiv.org/abs/2302.01318
+  paper_url: https://arxiv.org/abs/2302.01318
+  arxiv: "2302.01318"
+  related: [speculative-decoding]
+  verified_by: [https://arxiv.org/abs/2302.01318]
+- id: medusa
+  title: "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads"
+  authors: [Tianle Cai, Yuhong Li, Zhengyang Geng, Hongwu Peng, Jason D. Lee, Deming Chen, Tri Dao]
+  date: 2024-01-19
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 41st International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2024
+  pages: "5209-5235"
+  subcategories: [speculative-decoding]
+  contribution: "Adds extra decoding heads to a model so it predicts several next tokens in parallel without a separate draft model."
+  paper_url: https://arxiv.org/abs/2401.10774
+  arxiv: "2401.10774"
+  code_url: https://github.com/FasterDecoding/Medusa
+  related: [speculative-decoding]
+  verified_by: [https://arxiv.org/abs/2401.10774, https://api.openalex.org/works/doi:10.48550/arxiv.2401.10774]
+- id: eagle
+  title: "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty"
+  authors: [Yuhui Li, Fangyun Wei, Chao Zhang, Hongyang Zhang]
+  date: 2024-01-26
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 41st International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2024
+  pages: "28935-28948"
+  subcategories: [speculative-decoding]
+  contribution: "Drafts at the level of hidden features instead of tokens, and uses the sampled token to resolve uncertainty."
+  efficiency:
+    - claim: "2.7-3.5x lower latency"
+      baseline: "Not stated"
+      model: "LLaMA2-Chat 70B"
+      source: https://arxiv.org/abs/2401.15077
+  paper_url: https://arxiv.org/abs/2401.15077
+  arxiv: "2401.15077"
+  related: [speculative-decoding, medusa]
+  verified_by: [https://arxiv.org/abs/2401.15077, https://api.openalex.org/works/doi:10.48550/arxiv.2401.15077]
+- id: eagle-3
+  title: "EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test"
+  authors: [Yuhui Li, Fangyun Wei, Chao Zhang, Hongyang Zhang]
+  date: 2025-03-03
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 38"
+  venue_short: "NeurIPS"
+  year: 2025
+  volume: "38"
+  pages: "151568-151587"
+  doi: "10.52202/085713-4562"
+  subcategories: [speculative-decoding]
+  contribution: "Predicts draft tokens directly from features fused across several layers, instead of predicting features."
+  efficiency:
+    - claim: "About 1.4x improvement"
+      baseline: "EAGLE-2"
+      source: https://arxiv.org/abs/2503.01840
+  paper_url: https://arxiv.org/abs/2503.01840
+  arxiv: "2503.01840"
+  code_url: https://github.com/SafeAILab/EAGLE
+  related: [eagle]
+  verified_by: [https://arxiv.org/abs/2503.01840, https://doi.org/10.52202/085713-4562]
+- id: adatree
+  title: "AdaTree: Serving-Aware Adaptive Tree Construction for Speculative Decoding"
+  authors: [Soohyun Cha, Jungi Lee, Jaewoong Sim]
+  date: 2026-11-28
+  added_on: 2026-12-22
+  status: accepted
+  venue: "Advances in Neural Information Processing Systems (NeurIPS 2026)"
+  venue_short: "NeurIPS"
+  year: 2026
+  subcategories: [speculative-decoding]
+  contribution: "Chooses the draft tree for speculative decoding from the current request rate and request type while serving."
+  paper_url: https://arxiv.org/abs/2611.38572
+  arxiv: "2611.38572"
+  related: [speculative-decoding]
+  verified_by: [https://arxiv.org/abs/2611.38572]
+- id: spirit
+  title: "SPIRIT: Speed-Driven Online Adaptation for Self-Speculative Decoding"
+  authors: [Chenghao Liu, Chengbo Zhan, Hui Lu, Jia Rao]
+  date: 2026-12-04
+  added_on: 2026-12-22
+  status: accepted
+  venue: "Advances in Neural Information Processing Systems (NeurIPS 2026)"
+  venue_short: "NeurIPS"
+  year: 2026
+  subcategories: [speculative-decoding, early-exit]
+  contribution: "Picks which layers to skip in self-speculative decoding by measuring real decoding speed, without training or profiling."
+  efficiency:
+    - claim: "Up to 1.74x speedup with FP16 drafts and 2.48x with NF4 drafts"
+      baseline: "Not stated"
+      source: https://arxiv.org/abs/2612.08211
+  paper_url: https://arxiv.org/abs/2612.08211
+  arxiv: "2612.08211"
+  related: [layerskip]
+  verified_by: [https://arxiv.org/abs/2612.08211]
+- id: vllm
+  title: "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+  authors: [Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, Ion Stoica]
+  date: 2023-09-12
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 29th Symposium on Operating Systems Principles"
+  venue_short: "SOSP"
+  year: 2023
+  pages: "611-626"
+  doi: "10.1145/3600006.3613165"
+  subcategories: [paged-attention, continuous-batching, kv-sharing]
+  contribution: "Manages the KV cache in pages, as an operating system does with memory, which nearly removes wasted cache space."
+  efficiency:
+    - claim: "2-4x throughput at the same latency"
+      baseline: "FasterTransformer and Orca"
+      source: https://arxiv.org/abs/2309.06180
+  paper_url: https://arxiv.org/abs/2309.06180
+  arxiv: "2309.06180"
+  code_url: https://github.com/vllm-project/vllm
+  verified_by: [https://arxiv.org/abs/2309.06180, https://doi.org/10.1145/3600006.3613165]
+- id: flexgen
+  title: "FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU"
+  authors: [Ying Sheng, Lianmin Zheng, Binhang Yuan, Zhuohan Li, Max Ryabinin, Daniel Y. Fu, Zhiqiang Xie, Beidi Chen, Clark Barrett, Joseph E. Gonzalez, Percy Liang, Christopher Ré, Ion Stoica, Ce Zhang]
+  date: 2023-03-13
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 40th International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2023
+  volume: "202"
+  pages: "31094-31116"
+  subcategories: [offloading, kv-quantization]
+  contribution: "Runs large models on one GPU by scheduling weights, activations and cache across GPU, CPU and disk, with 4-bit compression."
+  paper_url: https://arxiv.org/abs/2303.06865
+  arxiv: "2303.06865"
+  code_url: https://github.com/FMInference/FlexGen
+  verified_by: [https://arxiv.org/abs/2303.06865, https://api.openalex.org/works/doi:10.48550/arxiv.2303.06865]
+- id: distserve
+  title: "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving"
+  authors: [Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu, Xin Jin, Hao Zhang]
+  date: 2024-01-18
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "USENIX Symposium on Operating Systems Design and Implementation (OSDI 2024)"
+  venue_short: "OSDI"
+  year: 2024
+  subcategories: [distributed-inference, ttft, tpot]
+  contribution: "Runs prefill and decoding on separate GPUs, so the two phases stop slowing each other and can be tuned separately."
+  efficiency:
+    - claim: "7.4x more requests or 12.6x tighter latency targets"
+      baseline: "State-of-the-art systems named in the paper"
+      conditions: "Over 90% of requests within latency limits"
+      source: https://arxiv.org/abs/2401.09670
+  paper_url: https://arxiv.org/abs/2401.09670
+  arxiv: "2401.09670"
+  related: [vllm]
+  verified_by: [https://arxiv.org/abs/2401.09670]
+- id: sarathi-serve
+  title: "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve"
+  authors: [Amey Agrawal, Nitin Kedia, Ashish Panwar, Jayashree Mohan, Nipun Kwatra, Bhargav S. Gulavani, Alexey Tumanov, Ramachandran Ramjee]
+  date: 2024-03-04
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "USENIX Symposium on Operating Systems Design and Implementation (OSDI 2024)"
+  venue_short: "OSDI"
+  year: 2024
+  subcategories: [continuous-batching, distributed-inference]
+  contribution: "Splits prefill into chunks and schedules them alongside decoding, so new requests do not stall ongoing ones."
+  efficiency:
+    - claim: "2.6x higher serving capacity"
+      baseline: "vLLM"
+      model: "Mistral-7B"
+      hardware: "One NVIDIA A100"
+      source: https://arxiv.org/abs/2403.02310
+  paper_url: https://arxiv.org/abs/2403.02310
+  arxiv: "2403.02310"
+  code_url: https://github.com/microsoft/sarathi-serve
+  related: [vllm]
+  verified_by: [https://arxiv.org/abs/2403.02310, https://www.usenix.org/conference/osdi24/presentation/agrawal]
+- id: layerskip
+  title: "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding"
+  authors: [Mostafa Elhoushi, Akshat Shrivastava, Diana Liskovich, Basil Hosmer, Bram Wasti, Liangzhen Lai, Anas Mahmoud, Bilge Acun, Saurabh Agarwal, Ahmed Roman, Ahmed A Aly, Beidi Chen, Carole-Jean Wu]
+  date: 2024-04-25
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+  venue_short: "ACL"
+  year: 2024
+  pages: "12622-12642"
+  doi: "10.18653/v1/2024.acl-long.681"
+  subcategories: [early-exit, speculative-decoding]
+  contribution: "Trains with layer dropout so a model can exit early, then checks and corrects the draft with its remaining layers."
+  efficiency:
+    - claim: "Up to 2.16x speedup"
+      baseline: "Not stated"
+      conditions: "CNN/DM summarization"
+      source: https://arxiv.org/abs/2404.16710
+  paper_url: https://arxiv.org/abs/2404.16710
+  arxiv: "2404.16710"
+  code_url: https://github.com/facebookresearch/LayerSkip
+  related: [speculative-decoding]
+  verified_by: [https://arxiv.org/abs/2404.16710, https://doi.org/10.18653/v1/2024.acl-long.681]
+- id: calm
+  title: "Confident Adaptive Language Modeling"
+  authors: [Tal Schuster, Adam Fisch, Jai Gupta, Mostafa Dehghani, Dara Bahri, Vinh Q. Tran, Yi Tay, Donald Metzler]
+  date: 2022-07-14
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 35"
+  venue_short: "NeurIPS"
+  year: 2022
+  volume: "35"
+  pages: "17456-17472"
+  doi: "10.52202/068431-1269"
+  subcategories: [early-exit, dynamic-computation]
+  contribution: "Lets each generated token stop at an earlier layer once a confidence test passes, with guarantees on output quality."
+  efficiency:
+    - claim: "Up to 3x potential speedup"
+      baseline: "Full model"
+      source: https://arxiv.org/abs/2207.07061
+  paper_url: https://arxiv.org/abs/2207.07061
+  arxiv: "2207.07061"
+  verified_by: [https://arxiv.org/abs/2207.07061, https://doi.org/10.52202/068431-1269]
+- id: mooncake
+  title: "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving"
+  authors: [Ruoyu Qin, Zheming Li, Weiran He, Mingxing Zhang, Yongwei Wu, Weimin Zheng, Xinran Xu]
+  date: 2024-06-24
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "ACM Transactions on Storage"
+  venue_short: "ACM TOS"
+  venue_type: journal
+  year: 2026
+  volume: "22"
+  pages: "1-38"
+  doi: "10.1145/3773772"
+  subcategories: [distributed-inference, kv-sharing, offloading]
+  contribution: "A serving platform built around a shared KV-cache pool that separates prefill from decoding. It serves the Kimi assistant."
+  efficiency:
+    - claim: "75% more requests"
+      baseline: "Baseline named in the paper"
+      model: "Kimi"
+      conditions: "Real workloads"
+      source: https://arxiv.org/abs/2407.00079
+  paper_url: https://arxiv.org/abs/2407.00079
+  arxiv: "2407.00079"
+  related: [vllm]
+  verified_by: [https://arxiv.org/abs/2407.00079, https://doi.org/10.1145/3773772]
+- id: splitwise
+  title: "Splitwise: Efficient generative LLM inference using phase splitting"
+  authors: [Pratyush Patel, Esha Choukse, Chaojie Zhang, Aashaka Shah, Íñigo Goiri, Saeed Maleki, Ricardo Bianchini]
+  date: 2023-11-30
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "2024 ACM/IEEE 51st Annual International Symposium on Computer Architecture (ISCA)"
+  venue_short: "ISCA"
+  year: 2024
+  pages: "118-132"
+  doi: "10.1109/isca59077.2024.00019"
+  subcategories: [distributed-inference, energy]
+  contribution: "Places the prompt and generation phases on different machines, matched to what each phase needs."
+  efficiency:
+    - claim: "1.4x throughput at 20% lower cost"
+      baseline: "Current cluster designs"
+      source: https://arxiv.org/abs/2311.18677
+  paper_url: https://arxiv.org/abs/2311.18677
+  arxiv: "2311.18677"
+  verified_by: [https://arxiv.org/abs/2311.18677, https://doi.org/10.1109/isca59077.2024.00019]
+- id: llm-in-a-flash
+  title: "LLM in a flash: Efficient Large Language Model Inference with Limited Memory"
+  authors: [Keivan Alizadeh, Iman Mirzadeh, Dmitry Belenko, Karen Khatamifard, Minsik Cho, Carlo C Del Mundo, Mohammad Rastegari, Mehrdad Farajtabar]
+  date: 2023-12-12
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+  venue_short: "ACL"
+  year: 2024
+  pages: "12562-12584"
+  doi: "10.18653/v1/2024.acl-long.678"
+  subcategories: [offloading, on-device]
+  contribution: "Loads model weights from flash storage on demand, which runs models up to twice the size of available memory."
+  efficiency:
+    - claim: "4-5x faster on CPU and 20-25x faster on GPU"
+      baseline: "Naive loading"
+      source: https://arxiv.org/abs/2312.11514
+  paper_url: https://arxiv.org/abs/2312.11514
+  arxiv: "2312.11514"
+  verified_by: [https://arxiv.org/abs/2312.11514, https://doi.org/10.18653/v1/2024.acl-long.678]
+- id: flashinfer
+  title: "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving"
+  authors: [Zihao Ye, Lequn Chen, Ruihang Lai, Wuwei Lin, Yineng Zhang, Stephanie Wang, Tianqi Chen, Baris Kasikci, Vinod Grover, Arvind Krishnamurthy, Luis Ceze]
+  date: 2025-01-02
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of Machine Learning and Systems"
+  venue_short: "MLSys"
+  year: 2025
+  subcategories: [gpu-kernels]
+  contribution: "An attention engine for serving that supports different KV-cache layouts and compiles custom attention variants."
+  efficiency:
+    - claim: "29-69% lower inter-token latency"
+      baseline: "Compiler backends"
+      conditions: "LLM serving benchmark"
+      source: https://arxiv.org/abs/2501.01005
+  paper_url: https://arxiv.org/abs/2501.01005
+  arxiv: "2501.01005"
+  code_url: https://github.com/flashinfer-ai/flashinfer
+  related: [sglang, vllm]
+  verified_by: [https://arxiv.org/abs/2501.01005]
+- id: tome
+  title: "Token Merging: Your ViT But Faster"
+  authors: [Daniel Bolya, Cheng-Yang Fu, Xiaoliang Dai, Peizhao Zhang, Christoph Feichtenhofer, Judy Hoffman]
+  date: 2022-10-17
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2023"
+  venue_short: "ICLR"
+  year: 2023
+  subcategories: [token-pruning-merging]
+  contribution: "Merges similar tokens inside a vision Transformer, with no training needed."
+  efficiency:
+    - claim: "2x throughput with a 0.2-0.3% accuracy drop"
+      baseline: "Unmodified model"
+      model: "ViT-L @ 512 and ViT-H @ 518"
+      source: https://arxiv.org/abs/2210.09461
+  paper_url: https://arxiv.org/abs/2210.09461
+  arxiv: "2210.09461"
+  code_url: https://github.com/facebookresearch/ToMe
+  verified_by: [https://arxiv.org/abs/2210.09461, https://api.openalex.org/works/doi:10.48550/arxiv.2210.09461]
+- id: fastv
+  title: "An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models"
+  authors: [Liang Chen, Haozhe Zhao, Tianyu Liu, Shuai Bai, Junyang Lin, Chang Zhou, Baobao Chang]
+  date: 2024-03-11
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "European Conference on Computer Vision (ECCV 2024)"
+  venue_short: "ECCV"
+  year: 2024
+  pages: "19-35"
+  doi: "10.1007/978-3-031-73004-7_2"
+  subcategories: [visual-token-compression, token-pruning-merging]
+  contribution: "Observes that visual tokens receive little attention in deep layers, and prunes them after an early layer."
+  efficiency:
+    - claim: "45% lower FLOPs"
+      baseline: "Unpruned model"
+      model: "LLaVA-1.5-13B"
+      source: https://arxiv.org/abs/2403.06764
+  paper_url: https://arxiv.org/abs/2403.06764
+  arxiv: "2403.06764"
+  code_url: https://github.com/pkunlp-icler/FastV
+  verified_by: [https://arxiv.org/abs/2403.06764, https://doi.org/10.1007/978-3-031-73004-7_2]
+- id: llava-prumerge
+  title: "LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models"
+  authors: [Yuzhang Shang, Mu Cai, Bingxin Xu, Yong Jae Lee, Yan Yan]
+  date: 2024-03-22
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "2025 IEEE/CVF International Conference on Computer Vision (ICCV)"
+  venue_short: "ICCV"
+  year: 2025
+  pages: "22857-22867"
+  doi: "10.1109/iccv51701.2025.02122"
+  subcategories: [visual-token-compression, token-pruning-merging]
+  contribution: "Keeps the most important visual tokens, chosen adaptively for each image, and merges related information into them."
+  efficiency:
+    - claim: "14x fewer visual tokens on average"
+      baseline: "Unreduced model"
+      model: "LLaVA-1.5"
+      source: https://arxiv.org/abs/2403.15388
+  paper_url: https://arxiv.org/abs/2403.15388
+  arxiv: "2403.15388"
+  related: [tome]
+  verified_by: [https://arxiv.org/abs/2403.15388, https://doi.org/10.1109/iccv51701.2025.02122]
+- id: sparsevlm
+  title: "SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference"
+  authors: [Yuan Zhang, Chun-Kai Fan, Junpeng Ma, Wenzhao Zheng, Tao Huang, Kuan Cheng, Denis Gudovskiy, Tomoyuki Okuno, Yohei Nakata, Kurt Keutzer, Shanghang Zhang]
+  date: 2024-10-06
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 42nd International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2025
+  pages: "74840-74857"
+  subcategories: [visual-token-compression, token-pruning-merging]
+  contribution: "Uses the text prompt to decide which visual tokens to drop at each layer, without training, and recycles dropped tokens into compact ones."
+  efficiency:
+    - claim: "54% fewer FLOPs and 37% lower latency at 97% of the original accuracy"
+      baseline: "Unpruned model"
+      model: "LLaVA"
+      source: https://arxiv.org/abs/2410.04417
+  paper_url: https://arxiv.org/abs/2410.04417
+  arxiv: "2410.04417"
+  code_url: https://github.com/Gumpest/SparseVLMs
+  related: [fastv]
+  verified_by: [https://arxiv.org/abs/2410.04417, https://api.openalex.org/works/doi:10.48550/arxiv.2410.04417]
+- id: visionzip
+  title: "VisionZip: Longer is Better but Not Necessary in Vision Language Models"
+  authors: [Senqiao Yang, Yukang Chen, Zhuotao Tian, Chengyao Wang, Jingyao Li, Bei Yu, Jiaya Jia]
+  date: 2024-12-05
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  venue_short: "CVPR"
+  year: 2025
+  pages: "19792-19802"
+  doi: "10.1109/cvpr52734.2025.01843"
+  subcategories: [visual-token-compression]
+  contribution: "Selects informative visual tokens before they reach the language model."
+  efficiency:
+    - claim: "8x faster prefilling"
+      baseline: "Not stated"
+      source: https://arxiv.org/abs/2412.04467
+  paper_url: https://arxiv.org/abs/2412.04467
+  arxiv: "2412.04467"
+  code_url: https://github.com/dvlab-research/VisionZip
+  related: [fastv]
+  verified_by: [https://arxiv.org/abs/2412.04467, https://doi.org/10.1109/cvpr52734.2025.01843]
+- id: fastvlm
+  title: "FastVLM: Efficient Vision Encoding for Vision Language Models"
+  authors: [Pavan Kumar Anasosalu Vasu, Fartash Faghri, Chun-Liang Li, Cem Koc, Nate True, Albert Antony, Gokul Santhanam, James Gabriel, Peter Grasch, Oncel Tuzel, Hadi Pouransari]
+  date: 2024-12-17
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  venue_short: "CVPR"
+  year: 2025
+  pages: "19769-19780"
+  doi: "10.1109/cvpr52734.2025.01841"
+  subcategories: [efficient-vlm, on-device, ttft]
+  contribution: "Uses a hybrid vision encoder that produces fewer tokens at high resolution."
+  efficiency:
+    - claim: "3.2x faster time to first token"
+      baseline: "Prior works"
+      conditions: "LLaVA-1.5 setup"
+      source: https://arxiv.org/abs/2412.13303
+  paper_url: https://arxiv.org/abs/2412.13303
+  arxiv: "2412.13303"
+  code_url: https://github.com/apple/ml-fastvlm
+  verified_by: [https://arxiv.org/abs/2412.13303, https://doi.org/10.1109/cvpr52734.2025.01841]
+- id: mobilevlm
+  title: "MobileVLM: A Fast, Strong and Open Vision Language Assistant for Mobile Devices"
+  authors: [Xiangxiang Chu, Limeng Qiao, Xinyang Lin, Shuang Xu, Yang Yang, Yiming Hu, Fei Wei, Xinyu Zhang, Bo Zhang, Xiaolin Wei, Chunhua Shen]
+  date: 2023-12-28
+  added_on: 2026-12-22
+  status: technical_report
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2023
+  subcategories: [efficient-vlm, projectors, mobile]
+  contribution: "Trains 1.4B and 2.7B language models from scratch for mobile use and connects vision with an efficient projector."
+  paper_url: https://arxiv.org/abs/2312.16886
+  arxiv: "2312.16886"
+  code_url: https://github.com/Meituan-AutoML/MobileVLM
+  related: [tokenpacker]
+  verified_by: [https://arxiv.org/abs/2312.16886]
+- id: consistency-models
+  title: "Consistency Models"
+  authors: [Yang Song, Prafulla Dhariwal, Mark Chen, Ilya Sutskever]
+  date: 2023-03-02
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 40th International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2023
+  pages: "32211-32252"
+  subcategories: [diffusion]
+  contribution: "Maps noise directly to data, so images can be generated in one or a few steps instead of many."
+  paper_url: https://arxiv.org/abs/2303.01469
+  arxiv: "2303.01469"
+  verified_by: [https://arxiv.org/abs/2303.01469, https://api.openalex.org/works/doi:10.48550/arxiv.2303.01469]
+- id: distil-whisper
+  title: "Distil-Whisper: Robust Knowledge Distillation via Large-Scale Pseudo Labelling"
+  authors: [Sanchit Gandhi, Patrick von Platen, Alexander M. Rush]
+  date: 2023-11-01
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2023
+  subcategories: [audio, distillation, speculative-decoding]
+  contribution: "Distills the Whisper speech model using large-scale pseudo-labels. It can also act as a draft model for Whisper."
+  efficiency:
+    - claim: "5.8x faster with 51% fewer parameters"
+      baseline: "Whisper"
+      conditions: "Within 1% word error rate on out-of-distribution data"
+      source: https://arxiv.org/abs/2311.00430
+  paper_url: https://arxiv.org/abs/2311.00430
+  arxiv: "2311.00430"
+  related: [speculative-decoding]
+  verified_by: [https://arxiv.org/abs/2311.00430]
+- id: longvu
+  title: "LongVU: Spatiotemporal Adaptive Compression for Long Video-Language Understanding"
+  authors: [Xiaoqian Shen, Yunyang Xiong, Changsheng Zhao, Lemeng Wu, Jun Chen, Chenchen Zhu, Zechun Liu, Fanyi Xiao, Balakrishnan Varadarajan, Florian Bordes, Zhuang Liu, Hu Xu, Hyunwoo J. Kim, Bilge Soran, Raghuraman Krishnamoorthi, Mohamed Elhoseiny, Vikas Chandra]
+  date: 2024-10-22
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 42nd International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2025
+  pages: "54582-54599"
+  subcategories: [video, visual-token-compression]
+  contribution: "Removes near-duplicate frames and compresses the remaining video tokens according to the question and to changes over time."
+  paper_url: https://arxiv.org/abs/2410.17434
+  arxiv: "2410.17434"
+  verified_by: [https://arxiv.org/abs/2410.17434, https://openalex.org/W7233676887]
+- id: tokenpacker
+  title: "TokenPacker: Efficient Visual Projector for Multimodal LLM"
+  authors: [Wentong Li, Yuqian Yuan, Jian Liu, Dongqi Tang, Song Wang, Jie Qin, Jianke Zhu, Lei Zhang]
+  date: 2024-07-02
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Journal of Computer Vision"
+  venue_short: "IJCV"
+  venue_type: journal
+  year: 2025
+  volume: "133"
+  pages: "6794-6812"
+  doi: "10.1007/s11263-025-02491-7"
+  subcategories: [projectors, visual-token-compression]
+  contribution: "A visual projector that starts from low-resolution features and injects fine detail, producing far fewer visual tokens."
+  efficiency:
+    - claim: "75-89% fewer visual tokens"
+      baseline: "Not stated"
+      source: https://arxiv.org/abs/2407.02392
+  paper_url: https://arxiv.org/abs/2407.02392
+  arxiv: "2407.02392"
+  code_url: https://github.com/CircleRadon/TokenPacker
+  verified_by: [https://arxiv.org/abs/2407.02392, https://doi.org/10.1007/s11263-025-02491-7]
+- id: deepcache
+  title: "DeepCache: Accelerating Diffusion Models for Free"
+  authors: [Xinyin Ma, Gongfan Fang, Xinchao Wang]
+  date: 2023-12-01
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  venue_short: "CVPR"
+  year: 2024
+  pages: "15762-15772"
+  doi: "10.1109/cvpr52733.2024.01492"
+  subcategories: [diffusion]
+  contribution: "Reuses high-level features between neighbouring denoising steps in diffusion models, without training."
+  efficiency:
+    - claim: "2.3x speedup with a 0.05 lower CLIP score"
+      baseline: "Unmodified model"
+      model: "Stable Diffusion v1.5"
+      source: https://arxiv.org/abs/2312.00858
+  paper_url: https://arxiv.org/abs/2312.00858
+  arxiv: "2312.00858"
+  code_url: https://github.com/horseee/DeepCache
+  verified_by: [https://arxiv.org/abs/2312.00858, https://doi.org/10.1109/cvpr52733.2024.01492]
+- id: ansight
+  title: "Ansight: Answer-Sensitive, Spatially Diverse Visual Token Pruning"
+  authors: [Peyman Gholami, Robert Xiao, Leonid Sigal]
+  date: 2026-12-17
+  added_on: 2026-12-22
+  status: accepted
+  venue: "International Conference on Learning Representations (ICLR 2027)"
+  venue_short: "ICLR"
+  year: 2027
+  subcategories: [visual-token-compression, token-pruning-merging, multimodal-kv]
+  contribution: "Learns which visual tokens the answer depends on from gradients, then keeps a relevant and spatially varied subset."
+  efficiency:
+    - claim: "2.7x faster end to end and 94% less KV-cache memory"
+      baseline: "Full model"
+      model: "LLaVA-NeXT-7B"
+      conditions: "5% of visual tokens kept"
+      source: https://arxiv.org/abs/2612.29796
+  paper_url: https://arxiv.org/abs/2612.29796
+  arxiv: "2612.29796"
+  related: [sparsevlm]
+  verified_by: [https://arxiv.org/abs/2612.29796]
+- id: drama
+  title: "DRAMA: Dissecting Attention Redundancy for Accelerating Multimodal Diffusion Large Language Models"
+  authors: [Yi-Hsin Hung, Fangfu Liu, Shao-Yuan Lo, Chu-Song Chen]
+  date: 2026-11-12
+  added_on: 2026-12-22
+  status: accepted
+  venue: "Advances in Neural Information Processing Systems (NeurIPS 2026)"
+  venue_short: "NeurIPS"
+  year: 2026
+  subcategories: [visual-token-compression, diffusion, token-pruning-merging]
+  contribution: "Speeds up multimodal diffusion language models by pruning visual tokens and stopping denoising once attention settles."
+  efficiency:
+    - claim: "18.67x average speedup"
+      baseline: "Not stated"
+      conditions: "Six vision-language benchmarks"
+      source: https://arxiv.org/abs/2611.16345
+  paper_url: https://arxiv.org/abs/2611.16345
+  arxiv: "2611.16345"
+  verified_by: [https://arxiv.org/abs/2611.16345]
+- id: mcunet
+  title: "MCUNet: Tiny Deep Learning on IoT Devices"
+  authors: [Ji Lin, Wei-Ming Chen, Yujun Lin, John Cohn, Chuang Gan, Song Han]
+  date: 2020-07-20
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems 33"
+  venue_short: "NeurIPS"
+  year: 2020
+  volume: "33"
+  pages: "11711-11722"
+  subcategories: [on-device, co-design]
+  contribution: "Designs the network and the inference engine together so image recognition fits on microcontrollers."
+  efficiency:
+    - claim: "4.8x less memory and 1.7-3.3x faster inference"
+      baseline: "TF-Lite Micro and CMSIS-NN"
+      hardware: "Microcontrollers"
+      source: https://arxiv.org/abs/2007.10319
+  paper_url: https://arxiv.org/abs/2007.10319
+  arxiv: "2007.10319"
+  verified_by: [https://arxiv.org/abs/2007.10319, https://api.openalex.org/works/doi:10.48550/arxiv.2007.10319]
+- id: haq
+  title: "HAQ: Hardware-Aware Automated Quantization with Mixed Precision"
+  authors: [Kuan Wang, Zhijian Liu, Yujun Lin, Ji Lin, Song Han]
+  date: 2018-11-21
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  venue_short: "CVPR"
+  year: 2019
+  pages: "8604-8612"
+  doi: "10.1109/cvpr.2019.00881"
+  subcategories: [hardware-aware, quantization, energy]
+  contribution: "Uses reinforcement learning with feedback from the hardware to choose a bit width for each layer."
+  efficiency:
+    - claim: "1.4-1.95x lower latency and 1.9x lower energy"
+      baseline: "Fixed-bitwidth quantization"
+      source: https://arxiv.org/abs/1811.08886
+  paper_url: https://arxiv.org/abs/1811.08886
+  arxiv: "1811.08886"
+  verified_by: [https://arxiv.org/abs/1811.08886, https://doi.org/10.1109/cvpr.2019.00881]
+- id: once-for-all
+  title: "Once-for-All: Train One Network and Specialize it for Efficient Deployment"
+  authors: [Han Cai, Chuang Gan, Tianzhe Wang, Zhekai Zhang, Song Han]
+  date: 2019-08-26
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2020"
+  venue_short: "ICLR"
+  year: 2020
+  subcategories: [hardware-aware, mobile]
+  contribution: "Trains one large network that contains many sub-networks, so each device gets a suitable one without retraining."
+  paper_url: https://arxiv.org/abs/1908.09791
+  arxiv: "1908.09791"
+  code_url: https://github.com/mit-han-lab/once-for-all
+  related: [haq]
+  verified_by: [https://arxiv.org/abs/1908.09791, https://api.openalex.org/works/doi:10.48550/arxiv.1908.09791]
+- id: powerinfer
+  title: "PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU"
+  authors: [Yixin Song, Zeyu Mi, Haotong Xie, Haibo Chen]
+  date: 2023-12-16
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the ACM SIGOPS 30th Symposium on Operating Systems Principles"
+  venue_short: "SOSP"
+  year: 2024
+  pages: "590-606"
+  doi: "10.1145/3694715.3695964"
+  subcategories: [on-device, offloading, hardware-aware]
+  contribution: "Keeps frequently activated neurons on a consumer GPU and computes the rest on the CPU."
+  efficiency:
+    - claim: "Up to 11.69x faster"
+      baseline: "llama.cpp"
+      hardware: "NVIDIA RTX 4090"
+      source: https://arxiv.org/abs/2312.12456
+  paper_url: https://arxiv.org/abs/2312.12456
+  arxiv: "2312.12456"
+  verified_by: [https://arxiv.org/abs/2312.12456, https://doi.org/10.1145/3694715.3695964]
+- id: eie
+  title: "EIE: Efficient Inference Engine on Compressed Deep Neural Network"
+  authors: [Song Han, Xingyu Liu, Huizi Mao, Jing Pu, Ardavan Pedram, Mark A. Horowitz, William J. Dally]
+  date: 2016-02-04
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "2016 ACM/IEEE 43rd Annual International Symposium on Computer Architecture (ISCA)"
+  venue_short: "ISCA"
+  year: 2016
+  pages: "243-254"
+  doi: "10.1109/isca.2016.30"
+  subcategories: [accelerators, co-design, energy, sparsity]
+  contribution: "A hardware accelerator that runs pruned and weight-shared networks directly in compressed form."
+  efficiency:
+    - claim: "189x faster than CPU and 13x faster than GPU"
+      baseline: "CPU and GPU running the uncompressed network"
+      conditions: "Nine neural network benchmarks"
+      source: https://arxiv.org/abs/1602.01528
+  paper_url: https://arxiv.org/abs/1602.01528
+  arxiv: "1602.01528"
+  related: [deep-compression]
+  verified_by: [https://arxiv.org/abs/1602.01528, https://doi.org/10.1109/isca.2016.30]
+- id: apple-foundation-models-2025
+  title: "Apple Intelligence Foundation Language Models: Tech Report 2025"
+  authors: [Ethan Li, Anders Boesen Lindbo Larsen, Chen Zhang, Xiyou Zhou, Jun Qin]
+  et_al: true
+  date: 2025-07-17
+  added_on: 2026-12-22
+  status: technical_report
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2025
+  subcategories: [on-device, kv-sharing, quantization, slm]
+  contribution: "Describes a 3B on-device model with KV-cache sharing and 2-bit quantization-aware training, and a larger mixture-of-experts server model."
+  paper_url: https://arxiv.org/abs/2507.13575
+  arxiv: "2507.13575"
+  verified_by: [https://arxiv.org/abs/2507.13575]
+- id: melting-point
+  title: "MELTing point: Mobile Evaluation of Language Transformers"
+  authors: [Stefanos Laskaridis, Kleomenis Katevas, Lorenzo Minto, Hamed Haddadi]
+  date: 2024-03-19
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 30th Annual International Conference on Mobile Computing and Networking"
+  venue_short: "MobiCom"
+  year: 2024
+  pages: "890-907"
+  doi: "10.1145/3636534.3690668"
+  subcategories: [mobile, energy-measurement, on-device]
+  contribution: "Measures how language models run on phones and other edge devices, and finds that energy use and heat still prevent continuous use."
+  paper_url: https://arxiv.org/abs/2403.12844
+  arxiv: "2403.12844"
+  verified_by: [https://arxiv.org/abs/2403.12844, https://doi.org/10.1145/3636534.3690668]
+- id: powerinfer-2
+  title: "PowerInfer-2: Fast Large Language Model Inference on a Smartphone"
+  authors: [Zhenliang Xue, Yixin Song, Zeyu Mi, Xinrui Zheng, Yubin Xia, Haibo Chen]
+  date: 2024-06-10
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2024
+  subcategories: [mobile, on-device, offloading]
+  contribution: "Splits computation into groups of neurons to run models larger than a phone's memory, including a 47B model at 11.68 tokens per second."
+  efficiency:
+    - claim: "Up to 27.8x faster"
+      baseline: "State-of-the-art frameworks named in the paper"
+      hardware: "Smartphone"
+      source: https://arxiv.org/abs/2406.06282
+  paper_url: https://arxiv.org/abs/2406.06282
+  arxiv: "2406.06282"
+  related: [powerinfer]
+  verified_by: [https://arxiv.org/abs/2406.06282]
+- id: bitnet-cpp
+  title: "1-bit AI Infra: Part 1.1, Fast and Lossless BitNet b1.58 Inference on CPUs"
+  authors: [Jinheng Wang, Hansong Zhou, Ting Song, Shaoguang Mao, Shuming Ma, Hongyu Wang, Yan Xia, Furu Wei]
+  date: 2024-10-21
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2024
+  subcategories: [on-device, energy, quantization]
+  contribution: "CPU kernels for lossless inference of ternary-weight BitNet models."
+  efficiency:
+    - claim: "2.37-6.17x speedup"
+      baseline: "Not stated"
+      model: "BitNet b1.58"
+      hardware: "x86 CPUs"
+      source: https://arxiv.org/abs/2410.16144
+  paper_url: https://arxiv.org/abs/2410.16144
+  arxiv: "2410.16144"
+  code_url: https://github.com/microsoft/BitNet
+  related: [bitnet-b158]
+  verified_by: [https://arxiv.org/abs/2410.16144]
+- id: spatten
+  title: "SpAtten: Efficient Sparse Attention Architecture with Cascade Token and Head Pruning"
+  authors: [Hanrui Wang, Zhekai Zhang, Song Han]
+  date: 2020-12-17
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "2021 IEEE International Symposium on High-Performance Computer Architecture (HPCA)"
+  venue_short: "HPCA"
+  year: 2021
+  pages: "97-110"
+  doi: "10.1109/hpca51647.2021.00018"
+  subcategories: [accelerators, co-design, sparse-attention, token-pruning-merging]
+  contribution: "Designs an algorithm and accelerator together to prune tokens and heads, and to fetch low-precision data first."
+  efficiency:
+    - claim: "10x less DRAM access with no accuracy loss"
+      baseline: "Not stated"
+      conditions: "Average over 30 benchmarks"
+      source: https://arxiv.org/abs/2012.09852
+  paper_url: https://arxiv.org/abs/2012.09852
+  arxiv: "2012.09852"
+  verified_by: [https://arxiv.org/abs/2012.09852, https://doi.org/10.1109/hpca51647.2021.00018]
+- id: frugalgpt
+  title: "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance"
+  authors: [Lingjiao Chen, Matei Zaharia, James Zou]
+  date: 2023-05-09
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Transactions on Machine Learning Research"
+  venue_short: "TMLR"
+  venue_type: journal
+  year: 2024
+  subcategories: [routing]
+  contribution: "Sends each query through a learned cascade of models, from cheap to expensive, to cut cost."
+  efficiency:
+    - claim: "Up to 98% lower cost at matched performance"
+      baseline: "Best individual model, such as GPT-4"
+      source: https://arxiv.org/abs/2305.05176
+  paper_url: https://arxiv.org/abs/2305.05176
+  arxiv: "2305.05176"
+  verified_by: [https://arxiv.org/abs/2305.05176, https://api.openalex.org/works/doi:10.48550/arxiv.2305.05176]
+- id: routellm
+  title: "RouteLLM: Learning to Route LLMs with Preference Data"
+  authors: [Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph E. Gonzalez, M Waleed Kadous, Ion Stoica]
+  date: 2024-06-26
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2025"
+  venue_short: "ICLR"
+  year: 2025
+  pages: "34433-34448"
+  subcategories: [routing]
+  contribution: "Learns from human preference data when to use a strong model and when a cheaper one is enough."
+  efficiency:
+    - claim: "Over 2x lower cost in certain cases"
+      baseline: "Not stated"
+      source: https://arxiv.org/abs/2406.18665
+  paper_url: https://arxiv.org/abs/2406.18665
+  arxiv: "2406.18665"
+  related: [frugalgpt]
+  verified_by: [https://arxiv.org/abs/2406.18665, https://api.openalex.org/works/doi:10.48550/arxiv.2406.18665]
+- id: tokenskip
+  title: "TokenSkip: Controllable Chain-of-Thought Compression in LLMs"
+  authors: [Heming Xia, Chak Tou Leong, Wenjie Wang, Yongqi Li, Wenjie Li]
+  date: 2025-02-17
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+  venue_short: "EMNLP"
+  year: 2025
+  pages: "3351-3363"
+  doi: "10.18653/v1/2025.emnlp-main.165"
+  subcategories: [reasoning-tokens]
+  contribution: "Trains models to skip less important tokens in their reasoning, with a controllable compression ratio."
+  efficiency:
+    - claim: "40% fewer reasoning tokens with under 0.4% performance drop"
+      baseline: "Uncompressed reasoning"
+      model: "Qwen2.5-14B-Instruct"
+      conditions: "GSM8K"
+      source: https://arxiv.org/abs/2502.12067
+  paper_url: https://arxiv.org/abs/2502.12067
+  arxiv: "2502.12067"
+  code_url: https://github.com/hemingkx/TokenSkip
+  verified_by: [https://arxiv.org/abs/2502.12067, https://doi.org/10.18653/v1/2025.emnlp-main.165]
+- id: chain-of-draft
+  title: "Chain of Draft: Thinking Faster by Writing Less"
+  authors: [Silei Xu, Wenhao Xie, Lingxiao Zhao, Pengcheng He]
+  date: 2025-02-25
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2025
+  subcategories: [reasoning-tokens]
+  contribution: "Prompts models to write short draft notes instead of full reasoning steps."
+  efficiency:
+    - claim: "As little as 7.6% of the tokens"
+      baseline: "Chain-of-thought prompting"
+      source: https://arxiv.org/abs/2502.18600
+  paper_url: https://arxiv.org/abs/2502.18600
+  arxiv: "2502.18600"
+  code_url: https://github.com/sileix/chain-of-draft
+  verified_by: [https://arxiv.org/abs/2502.18600]
+- id: s1
+  title: "s1: Simple test-time scaling"
+  authors: [Niklas Muennighoff, Zitong Yang, Weijia Shi, Xiang Lisa Li, Li Fei-Fei, Hannaneh Hajishirzi, Luke Zettlemoyer, Percy Liang, Emmanuel Candès, Tatsunori Hashimoto]
+  date: 2025-01-31
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+  venue_short: "EMNLP"
+  year: 2025
+  pages: "20286-20332"
+  doi: "10.18653/v1/2025.emnlp-main.1025"
+  subcategories: [test-time-compute, reasoning-tokens]
+  contribution: "Fine-tunes on 1,000 reasoning examples and controls thinking length by cutting it short or extending it."
+  paper_url: https://arxiv.org/abs/2501.19393
+  arxiv: "2501.19393"
+  code_url: https://github.com/simplescaling/s1
+  verified_by: [https://arxiv.org/abs/2501.19393, https://doi.org/10.18653/v1/2025.emnlp-main.1025]
+- id: optimal-test-time-compute
+  title: "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters"
+  authors: [Charlie Snell, Jaehoon Lee, Kelvin Xu, Aviral Kumar]
+  date: 2024-08-06
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2025"
+  venue_short: "ICLR"
+  year: 2025
+  pages: "10131-10165"
+  subcategories: [test-time-compute]
+  contribution: "Compares search with a verifier against iterative revision, and allocates test-time compute by question difficulty."
+  efficiency:
+    - claim: "More than 4x better test-time compute efficiency"
+      baseline: "Best-of-N sampling"
+      source: https://arxiv.org/abs/2408.03314
+  paper_url: https://arxiv.org/abs/2408.03314
+  arxiv: "2408.03314"
+  verified_by: [https://arxiv.org/abs/2408.03314, https://api.openalex.org/works/doi:10.48550/arxiv.2408.03314]
+- id: slm-agentic-future
+  title: "Small Language Models are the Future of Agentic AI"
+  authors: [Peter Belcak, Greg Heinrich, Shizhe Diao, Yonggan Fu, Xin Dong, Saurav Muralidharan, Yingyan Celine Lin, Pavlo Molchanov]
+  date: 2025-06-02
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2025
+  subcategories: [slm-agents, slm]
+  contribution: "Argues that small language models are capable enough, better suited and cheaper for many tasks inside agents."
+  paper_url: https://arxiv.org/abs/2506.02153
+  arxiv: "2506.02153"
+  verified_by: [https://arxiv.org/abs/2506.02153]
+- id: llmlingua
+  title: "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models"
+  authors: [Huiqiang Jiang, Qianhui Wu, Chin-Yew Lin, Yuqing Yang, Lili Qiu]
+  date: 2023-10-09
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing"
+  venue_short: "EMNLP"
+  year: 2023
+  pages: "13358-13376"
+  doi: "10.18653/v1/2023.emnlp-main.825"
+  subcategories: [context-management, rag]
+  contribution: "Compresses prompts with a small model that removes tokens carrying little information."
+  efficiency:
+    - claim: "Up to 20x compression with little performance loss"
+      baseline: "Uncompressed prompt"
+      source: https://arxiv.org/abs/2310.05736
+  paper_url: https://arxiv.org/abs/2310.05736
+  arxiv: "2310.05736"
+  verified_by: [https://arxiv.org/abs/2310.05736, https://doi.org/10.18653/v1/2023.emnlp-main.825]
+- id: tale
+  title: "Token-Budget-Aware LLM Reasoning"
+  authors: [Tingxu Han, Zhenting Wang, Chunrong Fang, Shiyu Zhao, Shiqing Ma, Zhenyu Chen]
+  date: 2024-12-24
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Findings of the Association for Computational Linguistics: ACL 2025"
+  venue_short: "ACL Findings"
+  year: 2025
+  pages: "24842-24855"
+  doi: "10.18653/v1/2025.findings-acl.1274"
+  subcategories: [reasoning-tokens]
+  contribution: "Shows that reasoning can be shortened by stating a token budget in the prompt, and adjusts the budget to each problem."
+  paper_url: https://arxiv.org/abs/2412.18547
+  arxiv: "2412.18547"
+  code_url: https://github.com/GeniusHTX/TALE
+  verified_by: [https://arxiv.org/abs/2412.18547, https://doi.org/10.18653/v1/2025.findings-acl.1274]
+- id: ragcache
+  title: "RAGCache: Efficient Knowledge Caching for Retrieval-Augmented Generation"
+  authors: [Chao Jin, Zili Zhang, Xuanlin Jiang, Fangyue Liu, Xin Liu, Xuanzhe Liu, Xin Jin]
+  date: 2024-04-18
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "ACM Transactions on Computer Systems"
+  venue_short: "ACM TOCS"
+  venue_type: journal
+  year: 2025
+  volume: "44"
+  pages: "1-27"
+  doi: "10.1145/3768628"
+  subcategories: [rag, kv-sharing, ttft]
+  contribution: "Caches the intermediate states of retrieved documents across GPU and host memory for reuse between requests."
+  efficiency:
+    - claim: "Up to 4x lower time to first token and 2.1x throughput"
+      baseline: "vLLM with Faiss"
+      source: https://arxiv.org/abs/2404.12457
+  paper_url: https://arxiv.org/abs/2404.12457
+  arxiv: "2404.12457"
+  related: [vllm]
+  verified_by: [https://arxiv.org/abs/2404.12457, https://doi.org/10.1145/3768628]
+- id: llmcompiler
+  title: "An LLM Compiler for Parallel Function Calling"
+  authors: [Sehoon Kim, Suhong Moon, Ryan Tabrizi, Nicholas Lee, Michael W. Mahoney, Kurt Keutzer, Amir Gholami]
+  date: 2023-12-07
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 41st International Conference on Machine Learning"
+  venue_short: "ICML"
+  year: 2024
+  pages: "24370-24391"
+  subcategories: [tool-calling]
+  contribution: "Plans function calls as a dependency graph and runs independent ones in parallel."
+  efficiency:
+    - claim: "Up to 3.7x lower latency and 6.7x lower cost"
+      baseline: "ReAct"
+      source: https://arxiv.org/abs/2312.04511
+  paper_url: https://arxiv.org/abs/2312.04511
+  arxiv: "2312.04511"
+  code_url: https://github.com/SqueezeAILab/LLMCompiler
+  verified_by: [https://arxiv.org/abs/2312.04511, https://api.openalex.org/works/doi:10.48550/arxiv.2312.04511]
+- id: coconut
+  title: "Training Large Language Models to Reason in a Continuous Latent Space"
+  authors: [Shibo Hao, Sainbayar Sukhbaatar, DiJia Su, Xian Li, Zhiting Hu, Jason Weston, Yuandong Tian]
+  date: 2024-12-09
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Second Annual Conference on Language Modeling (COLM 2025)"
+  venue_short: "COLM"
+  year: 2025
+  pages: "10264-10283"
+  doi: "10.52202/087201-0388"
+  subcategories: [reasoning-tokens]
+  contribution: "Reasons in continuous hidden states instead of written tokens."
+  paper_url: https://arxiv.org/abs/2412.06769
+  arxiv: "2412.06769"
+  verified_by: [https://arxiv.org/abs/2412.06769, https://doi.org/10.52202/087201-0388]
+- id: meta-tool
+  title: "Meta-Tool: Efficient Few-Shot Tool Adaptation for Small Language Models"
+  authors: [Sachin Kumar]
+  date: 2026-04-22
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Findings of the Association for Computational Linguistics: ACL 2026"
+  venue_short: "ACL Findings"
+  year: 2026
+  pages: "10132-10147"
+  doi: "10.18653/v1/2026.findings-acl.492"
+  subcategories: [tool-calling, slm-agents, slm]
+  contribution: "Finds that well-chosen few-shot prompts match a more complex adaptation network for tool use on a 3B model."
+  efficiency:
+    - claim: "10x lower latency at 79.7% of the average performance"
+      baseline: "GPT-5"
+      model: "Llama-3.2-3B-Instruct"
+      source: https://arxiv.org/abs/2604.20148
+  paper_url: https://arxiv.org/abs/2604.20148
+  arxiv: "2604.20148"
+  related: [slm-tool-calling]
+  verified_by: [https://arxiv.org/abs/2604.20148, https://doi.org/10.18653/v1/2026.findings-acl.492]
+- id: mlperf-inference
+  title: "MLPerf Inference Benchmark"
+  authors: [Vijay Janapa Reddi, Christine Cheng, David Kanter, Peter Mattson, Guenther Schmuelling]
+  et_al: true
+  date: 2019-11-06
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "2020 ACM/IEEE 47th Annual International Symposium on Computer Architecture (ISCA)"
+  venue_short: "ISCA"
+  year: 2020
+  pages: "446-459"
+  doi: "10.1109/isca45697.2020.00045"
+  subcategories: [throughput-latency, reproducibility]
+  contribution: "Sets rules and practices for comparing inference systems fairly across very different hardware."
+  paper_url: https://arxiv.org/abs/1911.02549
+  arxiv: "1911.02549"
+  related: [mlperf-training]
+  verified_by: [https://arxiv.org/abs/1911.02549, https://doi.org/10.1109/isca45697.2020.00045]
+- id: mlperf-training
+  title: "MLPerf Training Benchmark"
+  authors: [Peter Mattson, Christine Cheng, Cody Coleman, Greg Diamos, Paulius Micikevicius]
+  et_al: true
+  date: 2019-10-02
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of Machine Learning and Systems"
+  venue_short: "MLSys"
+  year: 2020
+  volume: "2"
+  pages: "336-349"
+  subcategories: [flops, reproducibility]
+  contribution: "Defines a benchmark for training systems that handles the randomness and optimization choices that make training hard to compare."
+  paper_url: https://arxiv.org/abs/1910.01500
+  arxiv: "1910.01500"
+  verified_by: [https://arxiv.org/abs/1910.01500, https://openalex.org/W3038103902]
+- id: long-range-arena
+  title: "Long Range Arena: A Benchmark for Efficient Transformers"
+  authors: [Yi Tay, Mostafa Dehghani, Samira Abnar, Yikang Shen, Dara Bahri, Philip Pham, Jinfeng Rao, Liu Yang, Sebastian Ruder, Donald Metzler]
+  date: 2020-11-08
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2021"
+  venue_short: "ICLR"
+  year: 2021
+  subcategories: [quality-tradeoffs, efficient-transformers]
+  contribution: "Compares efficient Transformers on tasks with sequences from 1K to 16K tokens across text, images and mathematical expressions."
+  paper_url: https://arxiv.org/abs/2011.04006
+  arxiv: "2011.04006"
+  code_url: https://github.com/google-research/long-range-arena
+  related: [performers]
+  verified_by: [https://arxiv.org/abs/2011.04006, https://api.openalex.org/works/doi:10.48550/arxiv.2011.04006]
+- id: longbench
+  title: "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding"
+  authors: [Yushi Bai, Xin Lv, Jiajie Zhang, Hongchang Lyu, Jiankai Tang, Zhidian Huang, Zhengxiao Du, Xiao Liu, Aohan Zeng, Lei Hou, Yuxiao Dong, Jie Tang, Juanzi Li]
+  date: 2023-08-28
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+  venue_short: "ACL"
+  year: 2024
+  pages: "3119-3137"
+  doi: "10.18653/v1/2024.acl-long.172"
+  subcategories: [quality-tradeoffs, long-context]
+  contribution: "A bilingual long-context benchmark with 21 datasets in 6 task categories."
+  paper_url: https://arxiv.org/abs/2308.14508
+  arxiv: "2308.14508"
+  code_url: https://github.com/THUDM/LongBench
+  verified_by: [https://arxiv.org/abs/2308.14508, https://doi.org/10.18653/v1/2024.acl-long.172]
+- id: ruler
+  title: "RULER: What's the Real Context Size of Your Long-Context Language Models?"
+  authors: [Cheng-Ping Hsieh, Simeng Sun, Samuel Kriman, Shantanu Acharya, Dima Rekesh, Fei Jia, Yang Zhang, Boris Ginsburg]
+  date: 2024-04-09
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Conference on Language Modeling (COLM 2024)"
+  venue_short: "COLM"
+  year: 2024
+  subcategories: [quality-tradeoffs, long-context]
+  contribution: "Tests long-context models with 13 synthetic tasks, and finds that only half of the 17 models tested hold up at 32K tokens."
+  paper_url: https://arxiv.org/abs/2404.06654
+  arxiv: "2404.06654"
+  code_url: https://github.com/hsiehjackson/RULER
+  related: [longbench]
+  verified_by: [https://arxiv.org/abs/2404.06654]
+- id: power-hungry-processing
+  title: "Power Hungry Processing: Watts Driving the Cost of AI Deployment?"
+  authors: [Alexandra Sasha Luccioni, Yacine Jernite, Emma Strubell]
+  date: 2023-11-28
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "The 2024 ACM Conference on Fairness Accountability and Transparency"
+  venue_short: "FAccT"
+  year: 2024
+  pages: "85-99"
+  doi: "10.1145/3630106.3658542"
+  subcategories: [energy-measurement]
+  contribution: "Measures the energy and carbon cost of 1,000 inferences for task-specific and general-purpose models."
+  paper_url: https://arxiv.org/abs/2311.16863
+  arxiv: "2311.16863"
+  verified_by: [https://arxiv.org/abs/2311.16863, https://doi.org/10.1145/3630106.3658542]
+- id: words-to-watts
+  title: "From Words to Watts: Benchmarking the Energy Costs of Large Language Model Inference"
+  authors: [Siddharth Samsi, Dan Zhao, Joseph McDonald, Baolin Li, Adam Michaleas, Michael Jones, William Bergeron, Jeremy Kepner, Devesh Tiwari, Vijay Gadepally]
+  date: 2023-10-04
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "2023 IEEE High Performance Extreme Computing Conference (HPEC)"
+  venue_short: "HPEC"
+  year: 2023
+  pages: "1-9"
+  doi: "10.1109/hpec58863.2023.10363447"
+  subcategories: [energy-measurement, throughput-latency]
+  contribution: "Measures speed and energy use of LLaMA inference on V100 and A100 GPUs, using up to 32 GPUs."
+  paper_url: https://arxiv.org/abs/2310.03003
+  arxiv: "2310.03003"
+  verified_by: [https://arxiv.org/abs/2310.03003, https://doi.org/10.1109/hpec58863.2023.10363447]
+- id: efficiency-misnomer
+  title: "The Efficiency Misnomer"
+  authors: [Mostafa Dehghani, Anurag Arnab, Lucas Beyer, Ashish Vaswani, Yi Tay]
+  date: 2021-10-25
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "International Conference on Learning Representations 2022"
+  venue_short: "ICLR"
+  year: 2022
+  subcategories: [flops, throughput-latency, quality-tradeoffs]
+  contribution: "Shows that FLOPs, parameter count and speed can disagree, so reporting only one can mislead."
+  paper_url: https://arxiv.org/abs/2110.12894
+  arxiv: "2110.12894"
+  verified_by: [https://arxiv.org/abs/2110.12894, https://api.openalex.org/works/doi:10.48550/arxiv.2110.12894]
+- id: etalon
+  title: "Etalon: Holistic Performance Evaluation Framework for LLM Inference Systems"
+  authors: [Amey Agrawal, Anmol Agarwal, Nitin Kedia, Jayashree Mohan, Souvik Kundu, Nipun Kwatra, Ramachandran Ramjee, Alexey Tumanov]
+  date: 2024-07-09
+  added_on: 2026-12-22
+  status: preprint
+  venue: "arXiv"
+  venue_short: "arXiv"
+  year: 2024
+  subcategories: [ttft, tpot, throughput-latency]
+  contribution: "Proposes an evaluation framework for serving systems whose metrics reflect how users experience streamed output."
+  paper_url: https://arxiv.org/abs/2407.07000
+  arxiv: "2407.07000"
+  code_url: https://github.com/project-etalon/etalon
+  related: [vllm]
+  verified_by: [https://arxiv.org/abs/2407.07000]
+- id: ml-energy
+  title: "The ML.ENERGY Benchmark: Toward Automated Inference Energy Measurement and Optimization"
+  authors: [Jae-Won Chung, Jeff J. Ma, Ruofan Wu, Jiachen Liu, Oh Jun Kweon, Yuxuan Xia, Zhiyu Wu, Mosharaf Chowdhury]
+  date: 2025-05-09
+  added_on: 2026-12-22
+  status: peer_reviewed
+  venue: "Advances in Neural Information Processing Systems (Datasets and Benchmarks Track)"
+  venue_short: "NeurIPS"
+  year: 2025
+  subcategories: [energy-measurement, reproducibility]
+  contribution: "A benchmark and tool for measuring inference energy under realistic serving, covering 40 model architectures and 6 tasks."
+  paper_url: https://arxiv.org/abs/2505.06371
+  arxiv: "2505.06371"
+  code_url: https://github.com/ml-energy/benchmark
+  verified_by: [https://arxiv.org/abs/2505.06371]

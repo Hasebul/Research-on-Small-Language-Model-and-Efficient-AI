@@ -10,9 +10,32 @@ How efficiency and its trade-offs with quality are measured and reported.
 
 | First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-26 | **KVFocus: A Perturbation-Theoretic Token-Risk Score for Selective KV Cache Reuse in RAG**<br>Shizhuo Zhang et al. | NeurIPS 2026<br>Accepted, awaiting publication | Scores how much each reused token could disturb the answer and recomputes only the riskiest ones. | 2.22x faster time to first token on average, with 18% lower quality (vs. Full recomputation; Three 7B or 8B models; Seven datasets) [[source]](https://arxiv.org/abs/2611.36349) | [Paper](https://arxiv.org/abs/2611.36349)<br>[BibTeX](../bibtex.md#kvfocus) |
 | 2025-07-21 | **State of the Art and Future Directions of Small Language Models: A Systematic Review**<br>Flavio Corradini, Matteo Leonesi, Marco Piangerelli | BDCC 2025<br>Peer reviewed | A systematic review of small language models and their future directions. | Not recorded | [Paper](https://doi.org/10.3390/bdcc9070189)<br>[BibTeX](../bibtex.md#slm-systematic-review) |
+| 2025-05-09 | **The ML.ENERGY Benchmark: Toward Automated Inference Energy Measurement and Optimization**<br>Jae-Won Chung et al. | NeurIPS 2025<br>Peer reviewed | A benchmark and tool for measuring inference energy under realistic serving, covering 40 model architectures and 6 tasks. | Not recorded | [Paper](https://arxiv.org/abs/2505.06371)<br>[Code](https://github.com/ml-energy/benchmark)<br>[BibTeX](../bibtex.md#ml-energy) |
 | 2025-02-02 | **Evaluating Small Language Models for News Summarization: Implications and Factors Influencing Performance**<br>Borui Xu et al. | NAACL 2025<br>Peer reviewed | Evaluates 19 small language models on 2,000 news samples. The best ones are comparable to 70B models while writing shorter summaries, and instruction tuning does not consistently help. | Not recorded | [Paper](https://aclanthology.org/2025.naacl-long.253/)<br>[BibTeX](../bibtex.md#slm-news-summarization) |
+| 2024-12-17 | **FastVLM: Efficient Vision Encoding for Vision Language Models**<br>Pavan Kumar Anasosalu Vasu et al. | CVPR 2025<br>Peer reviewed | Uses a hybrid vision encoder that produces fewer tokens at high resolution. | 3.2x faster time to first token (vs. Prior works; LLaVA-1.5 setup) [[source]](https://arxiv.org/abs/2412.13303) | [Paper](https://arxiv.org/abs/2412.13303)<br>[Code](https://github.com/apple/ml-fastvlm)<br>[BibTeX](../bibtex.md#fastvlm) |
 | 2024-09-24 | **Small Language Models: Survey, Measurements, and Insights**<br>Zhenyan Lu et al. | arXiv 2024<br>Preprint | Surveys 70 open-source small language models (100M-5B parameters) and measures their on-device latency and memory use. | Not recorded | [Paper](https://arxiv.org/abs/2409.15790)<br>[BibTeX](../bibtex.md#slm-survey-measurements) |
+| 2024-07-09 | **Etalon: Holistic Performance Evaluation Framework for LLM Inference Systems**<br>Amey Agrawal et al. | arXiv 2024<br>Preprint | Proposes an evaluation framework for serving systems whose metrics reflect how users experience streamed output. | Not recorded | [Paper](https://arxiv.org/abs/2407.07000)<br>[Code](https://github.com/project-etalon/etalon)<br>[BibTeX](../bibtex.md#etalon) |
+| 2024-04-18 | **RAGCache: Efficient Knowledge Caching for Retrieval-Augmented Generation**<br>Chao Jin et al. | ACM TOCS 2025<br>Peer reviewed | Caches the intermediate states of retrieved documents across GPU and host memory for reuse between requests. | Up to 4x lower time to first token and 2.1x throughput (vs. vLLM with Faiss) [[source]](https://arxiv.org/abs/2404.12457) | [Paper](https://arxiv.org/abs/2404.12457)<br>[BibTeX](../bibtex.md#ragcache) |
+| 2024-04-09 | **RULER: What's the Real Context Size of Your Long-Context Language Models?**<br>Cheng-Ping Hsieh et al. | COLM 2024<br>Peer reviewed | Tests long-context models with 13 synthetic tasks, and finds that only half of the 17 models tested hold up at 32K tokens. | Not recorded | [Paper](https://arxiv.org/abs/2404.06654)<br>[Code](https://github.com/hsiehjackson/RULER)<br>[BibTeX](../bibtex.md#ruler) |
+| 2024-03-19 | **MELTing point: Mobile Evaluation of Language Transformers**<br>Stefanos Laskaridis et al. | MobiCom 2024<br>Peer reviewed | Measures how language models run on phones and other edge devices, and finds that energy use and heat still prevent continuous use. | Not recorded | [Paper](https://arxiv.org/abs/2403.12844)<br>[BibTeX](../bibtex.md#melting-point) |
+
+<details>
+<summary><b>Read more: 8 older papers</b></summary>
+
+| First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2024-01-18 | **DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving**<br>Yinmin Zhong et al. | OSDI 2024<br>Peer reviewed | Runs prefill and decoding on separate GPUs, so the two phases stop slowing each other and can be tuned separately. | 7.4x more requests or 12.6x tighter latency targets (vs. State-of-the-art systems named in the paper; Over 90% of requests within latency limits) [[source]](https://arxiv.org/abs/2401.09670) | [Paper](https://arxiv.org/abs/2401.09670)<br>[BibTeX](../bibtex.md#distserve) |
+| 2023-11-28 | **Power Hungry Processing: Watts Driving the Cost of AI Deployment?**<br>Alexandra Sasha Luccioni, Yacine Jernite, Emma Strubell | FAccT 2024<br>Peer reviewed | Measures the energy and carbon cost of 1,000 inferences for task-specific and general-purpose models. | Not recorded | [Paper](https://arxiv.org/abs/2311.16863)<br>[BibTeX](../bibtex.md#power-hungry-processing) |
+| 2023-10-04 | **From Words to Watts: Benchmarking the Energy Costs of Large Language Model Inference**<br>Siddharth Samsi et al. | HPEC 2023<br>Peer reviewed | Measures speed and energy use of LLaMA inference on V100 and A100 GPUs, using up to 32 GPUs. | Not recorded | [Paper](https://arxiv.org/abs/2310.03003)<br>[BibTeX](../bibtex.md#words-to-watts) |
+| 2023-08-28 | **LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding**<br>Yushi Bai et al. | ACL 2024<br>Peer reviewed | A bilingual long-context benchmark with 21 datasets in 6 task categories. | Not recorded | [Paper](https://arxiv.org/abs/2308.14508)<br>[Code](https://github.com/THUDM/LongBench)<br>[BibTeX](../bibtex.md#longbench) |
+| 2021-10-25 | **The Efficiency Misnomer**<br>Mostafa Dehghani et al. | ICLR 2022<br>Peer reviewed | Shows that FLOPs, parameter count and speed can disagree, so reporting only one can mislead. | Not recorded | [Paper](https://arxiv.org/abs/2110.12894)<br>[BibTeX](../bibtex.md#efficiency-misnomer) |
+| 2020-11-08 | **Long Range Arena: A Benchmark for Efficient Transformers**<br>Yi Tay et al. | ICLR 2021<br>Peer reviewed | Compares efficient Transformers on tasks with sequences from 1K to 16K tokens across text, images and mathematical expressions. | Not recorded | [Paper](https://arxiv.org/abs/2011.04006)<br>[Code](https://github.com/google-research/long-range-arena)<br>[BibTeX](../bibtex.md#long-range-arena) |
+| 2019-11-06 | **MLPerf Inference Benchmark**<br>Vijay Janapa Reddi et al. | ISCA 2020<br>Peer reviewed | Sets rules and practices for comparing inference systems fairly across very different hardware. | Not recorded | [Paper](https://arxiv.org/abs/1911.02549)<br>[BibTeX](../bibtex.md#mlperf-inference) |
+| 2019-10-02 | **MLPerf Training Benchmark**<br>Peter Mattson et al. | MLSys 2020<br>Peer reviewed | Defines a benchmark for training systems that handles the randomness and optimization choices that make training hard to compare. | Not recorded | [Paper](https://arxiv.org/abs/1910.01500)<br>[BibTeX](../bibtex.md#mlperf-training) |
+
+</details>
 
 ## By subtopic
 
@@ -22,31 +45,50 @@ How efficiency and its trade-offs with quality are measured and reported.
 
 ### Training and inference FLOPs
 
-_No verified papers here yet._
+- 2021-10-25: [The Efficiency Misnomer](https://arxiv.org/abs/2110.12894)
+- 2019-10-02: [MLPerf Training Benchmark](https://arxiv.org/abs/1910.01500)
 
 ### Throughput and latency
 
 - 2024-09-24: [Small Language Models: Survey, Measurements, and Insights](https://arxiv.org/abs/2409.15790)
+- 2024-07-09: [Etalon: Holistic Performance Evaluation Framework for LLM Inference Systems](https://arxiv.org/abs/2407.07000)
+- 2023-10-04: [From Words to Watts: Benchmarking the Energy Costs of Large Language Model Inference](https://arxiv.org/abs/2310.03003)
+- 2021-10-25: [The Efficiency Misnomer](https://arxiv.org/abs/2110.12894)
+- 2019-11-06: [MLPerf Inference Benchmark](https://arxiv.org/abs/1911.02549)
 
 ### Time to first token
 
-_No verified papers here yet._
+- 2026-11-26: [KVFocus: A Perturbation-Theoretic Token-Risk Score for Selective KV Cache Reuse in RAG](https://arxiv.org/abs/2611.36349)
+- 2024-12-17: [FastVLM: Efficient Vision Encoding for Vision Language Models](https://arxiv.org/abs/2412.13303)
+- 2024-07-09: [Etalon: Holistic Performance Evaluation Framework for LLM Inference Systems](https://arxiv.org/abs/2407.07000)
+- 2024-04-18: [RAGCache: Efficient Knowledge Caching for Retrieval-Augmented Generation](https://arxiv.org/abs/2404.12457)
+- 2024-01-18: [DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](https://arxiv.org/abs/2401.09670)
 
 ### Time per output token
 
-_No verified papers here yet._
+- 2024-07-09: [Etalon: Holistic Performance Evaluation Framework for LLM Inference Systems](https://arxiv.org/abs/2407.07000)
+- 2024-01-18: [DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](https://arxiv.org/abs/2401.09670)
 
 ### Energy consumption
 
-_No verified papers here yet._
+- 2025-05-09: [The ML.ENERGY Benchmark: Toward Automated Inference Energy Measurement and Optimization](https://arxiv.org/abs/2505.06371)
+- 2024-03-19: [MELTing point: Mobile Evaluation of Language Transformers](https://arxiv.org/abs/2403.12844)
+- 2023-11-28: [Power Hungry Processing: Watts Driving the Cost of AI Deployment?](https://arxiv.org/abs/2311.16863)
+- 2023-10-04: [From Words to Watts: Benchmarking the Energy Costs of Large Language Model Inference](https://arxiv.org/abs/2310.03003)
 
 ### Quality-efficiency trade-offs
 
 - 2025-02-02: [Evaluating Small Language Models for News Summarization: Implications and Factors Influencing Performance](https://aclanthology.org/2025.naacl-long.253/)
+- 2024-04-09: [RULER: What's the Real Context Size of Your Long-Context Language Models?](https://arxiv.org/abs/2404.06654)
+- 2023-08-28: [LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding](https://arxiv.org/abs/2308.14508)
+- 2021-10-25: [The Efficiency Misnomer](https://arxiv.org/abs/2110.12894)
+- 2020-11-08: [Long Range Arena: A Benchmark for Efficient Transformers](https://arxiv.org/abs/2011.04006)
 
 ### Reproducibility and robustness
 
-_No verified papers here yet._
+- 2025-05-09: [The ML.ENERGY Benchmark: Toward Automated Inference Energy Measurement and Optimization](https://arxiv.org/abs/2505.06371)
+- 2019-11-06: [MLPerf Inference Benchmark](https://arxiv.org/abs/1911.02549)
+- 2019-10-02: [MLPerf Training Benchmark](https://arxiv.org/abs/1910.01500)
 
 ### Surveys and measurement studies
 

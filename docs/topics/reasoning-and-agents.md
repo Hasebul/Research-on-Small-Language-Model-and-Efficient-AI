@@ -10,34 +10,72 @@ Reducing the cost of reasoning, tool use, retrieval and multi-step agents.
 
 | First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-11-26 | **KVFocus: A Perturbation-Theoretic Token-Risk Score for Selective KV Cache Reuse in RAG**<br>Shizhuo Zhang et al. | NeurIPS 2026<br>Accepted, awaiting publication | Scores how much each reused token could disturb the answer and recomputes only the riskiest ones. | 2.22x faster time to first token on average, with 18% lower quality (vs. Full recomputation; Three 7B or 8B models; Seven datasets) [[source]](https://arxiv.org/abs/2611.36349) | [Paper](https://arxiv.org/abs/2611.36349)<br>[BibTeX](../bibtex.md#kvfocus) |
+| 2026-09-04 | **BeaconKV: Key-Value Cache Compression Guided by Beacon Queries for Efficient Large Reasoning Model Inference**<br>Janghyeon Kim et al. | ICML 2026<br>Peer reviewed | Keeps representative past queries to predict which earlier tokens a reasoning model will look at again. | Up to 5.8x less memory and over 4.3x throughput (baseline not stated in the abstract; Four open-source reasoning models) [[source]](https://arxiv.org/abs/2609.04971) | [Paper](https://arxiv.org/abs/2609.04971)<br>[Code](https://github.com/aiha-lab/BeaconKV)<br>[BibTeX](../bibtex.md#beaconkv) |
+| 2026-04-22 | **Meta-Tool: Efficient Few-Shot Tool Adaptation for Small Language Models**<br>Sachin Kumar | ACL Findings 2026<br>Peer reviewed | Finds that well-chosen few-shot prompts match a more complex adaptation network for tool use on a 3B model. | 10x lower latency at 79.7% of the average performance (vs. GPT-5; Llama-3.2-3B-Instruct) [[source]](https://arxiv.org/abs/2604.20148) | [Paper](https://arxiv.org/abs/2604.20148)<br>[BibTeX](../bibtex.md#meta-tool) |
 | 2025-12-17 | **Small Language Models for Efficient Agentic Tool Calling: Outperforming Large Models with Targeted Fine-tuning**<br>Polaris Jhandi et al. | AAAI Workshop 2026<br>Workshop | Fine-tunes OPT-350M for tool calling and reports a 77.55% pass rate on ToolBench, against 26.00% for ChatGPT-CoT. | Not recorded | [Paper](https://arxiv.org/abs/2512.15943)<br>[BibTeX](../bibtex.md#slm-tool-calling) |
+| 2025-06-02 | **Small Language Models are the Future of Agentic AI**<br>Peter Belcak et al. | arXiv 2025<br>Preprint | Argues that small language models are capable enough, better suited and cheaper for many tasks inside agents. | Not recorded | [Paper](https://arxiv.org/abs/2506.02153)<br>[BibTeX](../bibtex.md#slm-agentic-future) |
+| 2025-02-25 | **Chain of Draft: Thinking Faster by Writing Less**<br>Silei Xu et al. | arXiv 2025<br>Preprint | Prompts models to write short draft notes instead of full reasoning steps. | As little as 7.6% of the tokens (vs. Chain-of-thought prompting) [[source]](https://arxiv.org/abs/2502.18600) | [Paper](https://arxiv.org/abs/2502.18600)<br>[Code](https://github.com/sileix/chain-of-draft)<br>[BibTeX](../bibtex.md#chain-of-draft) |
+| 2025-02-17 | **TokenSkip: Controllable Chain-of-Thought Compression in LLMs**<br>Heming Xia et al. | EMNLP 2025<br>Peer reviewed | Trains models to skip less important tokens in their reasoning, with a controllable compression ratio. | 40% fewer reasoning tokens with under 0.4% performance drop (vs. Uncompressed reasoning; Qwen2.5-14B-Instruct; GSM8K) [[source]](https://arxiv.org/abs/2502.12067) | [Paper](https://arxiv.org/abs/2502.12067)<br>[Code](https://github.com/hemingkx/TokenSkip)<br>[BibTeX](../bibtex.md#tokenskip) |
+| 2025-01-31 | **s1: Simple test-time scaling**<br>Niklas Muennighoff et al. | EMNLP 2025<br>Peer reviewed | Fine-tunes on 1,000 reasoning examples and controls thinking length by cutting it short or extending it. | Not recorded | [Paper](https://arxiv.org/abs/2501.19393)<br>[Code](https://github.com/simplescaling/s1)<br>[BibTeX](../bibtex.md#s1) |
+| 2024-12-24 | **Token-Budget-Aware LLM Reasoning**<br>Tingxu Han et al. | ACL Findings 2025<br>Peer reviewed | Shows that reasoning can be shortened by stating a token budget in the prompt, and adjusts the budget to each problem. | Not recorded | [Paper](https://arxiv.org/abs/2412.18547)<br>[Code](https://github.com/GeniusHTX/TALE)<br>[BibTeX](../bibtex.md#tale) |
+| 2024-12-09 | **Training Large Language Models to Reason in a Continuous Latent Space**<br>Shibo Hao et al. | COLM 2025<br>Peer reviewed | Reasons in continuous hidden states instead of written tokens. | Not recorded | [Paper](https://arxiv.org/abs/2412.06769)<br>[BibTeX](../bibtex.md#coconut) |
+
+<details>
+<summary><b>Read more: 7 older papers</b></summary>
+
+| First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2024-08-06 | **Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters**<br>Charlie Snell et al. | ICLR 2025<br>Peer reviewed | Compares search with a verifier against iterative revision, and allocates test-time compute by question difficulty. | More than 4x better test-time compute efficiency (vs. Best-of-N sampling) [[source]](https://arxiv.org/abs/2408.03314) | [Paper](https://arxiv.org/abs/2408.03314)<br>[BibTeX](../bibtex.md#optimal-test-time-compute) |
+| 2024-06-26 | **RouteLLM: Learning to Route LLMs with Preference Data**<br>Isaac Ong et al. | ICLR 2025<br>Peer reviewed | Learns from human preference data when to use a strong model and when a cheaper one is enough. | Over 2x lower cost in certain cases (baseline not stated in the abstract) [[source]](https://arxiv.org/abs/2406.18665) | [Paper](https://arxiv.org/abs/2406.18665)<br>[BibTeX](../bibtex.md#routellm) |
+| 2024-05-26 | **CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion**<br>Jiayi Yao et al. | EuroSys 2025<br>Peer reviewed | Reuses cached text chunks at any position in the prompt and recomputes only a small share of their tokens. | 2.2-3.3x lower time to first token and 2.8-5x throughput (vs. Full KV recomputation; Three open-source models) [[source]](https://arxiv.org/abs/2405.16444) | [Paper](https://arxiv.org/abs/2405.16444)<br>[Code](https://github.com/LMCache/LMCache)<br>[BibTeX](../bibtex.md#cacheblend) |
+| 2024-04-18 | **RAGCache: Efficient Knowledge Caching for Retrieval-Augmented Generation**<br>Chao Jin et al. | ACM TOCS 2025<br>Peer reviewed | Caches the intermediate states of retrieved documents across GPU and host memory for reuse between requests. | Up to 4x lower time to first token and 2.1x throughput (vs. vLLM with Faiss) [[source]](https://arxiv.org/abs/2404.12457) | [Paper](https://arxiv.org/abs/2404.12457)<br>[BibTeX](../bibtex.md#ragcache) |
+| 2023-12-07 | **An LLM Compiler for Parallel Function Calling**<br>Sehoon Kim et al. | ICML 2024<br>Peer reviewed | Plans function calls as a dependency graph and runs independent ones in parallel. | Up to 3.7x lower latency and 6.7x lower cost (vs. ReAct) [[source]](https://arxiv.org/abs/2312.04511) | [Paper](https://arxiv.org/abs/2312.04511)<br>[Code](https://github.com/SqueezeAILab/LLMCompiler)<br>[BibTeX](../bibtex.md#llmcompiler) |
+| 2023-10-09 | **LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models**<br>Huiqiang Jiang et al. | EMNLP 2023<br>Peer reviewed | Compresses prompts with a small model that removes tokens carrying little information. | Up to 20x compression with little performance loss (vs. Uncompressed prompt) [[source]](https://arxiv.org/abs/2310.05736) | [Paper](https://arxiv.org/abs/2310.05736)<br>[BibTeX](../bibtex.md#llmlingua) |
+| 2023-05-09 | **FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance**<br>Lingjiao Chen, Matei Zaharia, James Zou | TMLR 2024<br>Peer reviewed | Sends each query through a learned cascade of models, from cheap to expensive, to cut cost. | Up to 98% lower cost at matched performance (vs. Best individual model, such as GPT-4) [[source]](https://arxiv.org/abs/2305.05176) | [Paper](https://arxiv.org/abs/2305.05176)<br>[BibTeX](../bibtex.md#frugalgpt) |
+
+</details>
 
 ## By subtopic
 
 ### Reasoning token reduction
 
-_No verified papers here yet._
+- 2026-09-04: [BeaconKV: Key-Value Cache Compression Guided by Beacon Queries for Efficient Large Reasoning Model Inference](https://arxiv.org/abs/2609.04971)
+- 2025-02-25: [Chain of Draft: Thinking Faster by Writing Less](https://arxiv.org/abs/2502.18600)
+- 2025-02-17: [TokenSkip: Controllable Chain-of-Thought Compression in LLMs](https://arxiv.org/abs/2502.12067)
+- 2025-01-31: [s1: Simple test-time scaling](https://arxiv.org/abs/2501.19393)
+- 2024-12-24: [Token-Budget-Aware LLM Reasoning](https://arxiv.org/abs/2412.18547)
+- 2024-12-09: [Training Large Language Models to Reason in a Continuous Latent Space](https://arxiv.org/abs/2412.06769)
 
 ### Test-time compute optimization
 
-_No verified papers here yet._
+- 2025-01-31: [s1: Simple test-time scaling](https://arxiv.org/abs/2501.19393)
+- 2024-08-06: [Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters](https://arxiv.org/abs/2408.03314)
 
 ### Model routing and cascades
 
-_No verified papers here yet._
+- 2024-06-26: [RouteLLM: Learning to Route LLMs with Preference Data](https://arxiv.org/abs/2406.18665)
+- 2023-05-09: [FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance](https://arxiv.org/abs/2305.05176)
 
 ### Small language model agents
 
+- 2026-04-22: [Meta-Tool: Efficient Few-Shot Tool Adaptation for Small Language Models](https://arxiv.org/abs/2604.20148)
 - 2025-12-17: [Small Language Models for Efficient Agentic Tool Calling: Outperforming Large Models with Targeted Fine-tuning](https://arxiv.org/abs/2512.15943)
+- 2025-06-02: [Small Language Models are the Future of Agentic AI](https://arxiv.org/abs/2506.02153)
 
 ### Efficient tool calling
 
+- 2026-04-22: [Meta-Tool: Efficient Few-Shot Tool Adaptation for Small Language Models](https://arxiv.org/abs/2604.20148)
 - 2025-12-17: [Small Language Models for Efficient Agentic Tool Calling: Outperforming Large Models with Targeted Fine-tuning](https://arxiv.org/abs/2512.15943)
+- 2023-12-07: [An LLM Compiler for Parallel Function Calling](https://arxiv.org/abs/2312.04511)
 
 ### Context management
 
-_No verified papers here yet._
+- 2023-10-09: [LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models](https://arxiv.org/abs/2310.05736)
 
 ### Efficient RAG
 
-_No verified papers here yet._
+- 2026-11-26: [KVFocus: A Perturbation-Theoretic Token-Risk Score for Selective KV Cache Reuse in RAG](https://arxiv.org/abs/2611.36349)
+- 2024-05-26: [CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion](https://arxiv.org/abs/2405.16444)
+- 2024-04-18: [RAGCache: Efficient Knowledge Caching for Retrieval-Augmented Generation](https://arxiv.org/abs/2404.12457)
+- 2023-10-09: [LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models](https://arxiv.org/abs/2310.05736)

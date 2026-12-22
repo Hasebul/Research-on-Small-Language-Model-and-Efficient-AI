@@ -10,40 +10,107 @@ Algorithms and systems that raise throughput or lower latency at inference time.
 
 | First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-11 | **Beyond the Gate: Contribution-Aware Expert Skipping for MoE LLMs**<br>Zeliang Zong et al. | AAAI 2027<br>Accepted, awaiting publication | Estimates how much each selected expert changes the output and skips those that matter little, without training or calibration. | Skips 50% of expert evaluations, up to 1.5x end-to-end throughput (vs. Full Top-K routing; 10 math, code and reasoning benchmarks) [[source]](https://arxiv.org/abs/2612.18209) | [Paper](https://arxiv.org/abs/2612.18209)<br>[BibTeX](../bibtex.md#case-moe) |
+| 2026-12-04 | **SPIRIT: Speed-Driven Online Adaptation for Self-Speculative Decoding**<br>Chenghao Liu et al. | NeurIPS 2026<br>Accepted, awaiting publication | Picks which layers to skip in self-speculative decoding by measuring real decoding speed, without training or profiling. | Up to 1.74x speedup with FP16 drafts and 2.48x with NF4 drafts (baseline not stated in the abstract) [[source]](https://arxiv.org/abs/2612.08211) | [Paper](https://arxiv.org/abs/2612.08211)<br>[BibTeX](../bibtex.md#spirit) |
+| 2026-11-28 | **AdaTree: Serving-Aware Adaptive Tree Construction for Speculative Decoding**<br>Soohyun Cha, Jungi Lee, Jaewoong Sim | NeurIPS 2026<br>Accepted, awaiting publication | Chooses the draft tree for speculative decoding from the current request rate and request type while serving. | Not recorded | [Paper](https://arxiv.org/abs/2611.38572)<br>[BibTeX](../bibtex.md#adatree) |
+| 2026-11-05 | **ZYFA: Speed and Accuracy of FP8 FlashAttention on AMD CDNA4**<br>Quentin Anthony et al. | arXiv 2026<br>Preprint | FP8 attention kernels for AMD GPUs that compute probabilities without an exponential and interleave softmax with matrix work across thread groups. | 1.16-1.76x throughput (vs. AMD AITER kernels; AMD MI355X; Attention inputs from three models) [[source]](https://arxiv.org/abs/2611.07496) | [Paper](https://arxiv.org/abs/2611.07496)<br>[Code](https://github.com/Zyphra/zyfa)<br>[BibTeX](../bibtex.md#zyfa) |
+| 2026-09-27 | **MpFA: Hardware-Efficient Train-Free QK4V8 FlashAttention Kernels on Blackwell GPUs**<br>Chencheng Deng, Jianbin Fang, Dezun Dong | arXiv 2026<br>Preprint | A training-free Blackwell attention kernel that uses FP4 for the query-key product and FP8 for the value product, with a correction that recovers part of the lost accuracy. | 2.81x end-to-end output throughput (vs. FlashAttention-4 in BF16; Llama-3.1-8B and Qwen3-14B; NVIDIA SM100; 16K-128K contexts) [[source]](https://arxiv.org/abs/2609.33135) | [Paper](https://arxiv.org/abs/2609.33135)<br>[BibTeX](../bibtex.md#mpfa) |
+| 2026-09-24 | **Efficient FlashAttention on Blackwell via Fixed-Shift Softmax and Persistent Scheduling**<br>Oleksandr Stashuk, Hongtao Yu, Jay Shah | arXiv 2026<br>Preprint | Implements an attention pipeline in the style of FlashAttention-4 in Triton TLX, with a fixed-shift softmax that removes repeated corrections. | 7.3% higher average throughput (vs. FlashAttention-4; NVIDIA B200; BF16, up to 32,768 tokens, head dimension 128) [[source]](https://arxiv.org/abs/2610.02229) | [Paper](https://arxiv.org/abs/2610.02229)<br>[BibTeX](../bibtex.md#triton-tlx-attention) |
+| 2026-09-03 | **Hardware-Aware FP4 FlashAttention-4**<br>Robert Hu | arXiv 2026<br>Preprint | Maps attention scores directly to FP4 probabilities for non-causal inference, and passes the forward quantization into the backward pass for training. | Up to 2.13x forward throughput (vs. BF16; NVIDIA GB200; Non-causal inference) [[source]](https://arxiv.org/abs/2609.04105) | [Paper](https://arxiv.org/abs/2609.04105)<br>[BibTeX](../bibtex.md#fp4-flashattention-4) |
+| 2026-03-05 | **FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling**<br>Ted Zadouri et al. | arXiv 2026<br>Preprint | Redesigns attention for Blackwell GPUs, where matrix units have become faster than the rest of the chip, with new pipelines and cheaper softmax steps. | Up to 1.3x speedup (vs. cuDNN 9.13; NVIDIA B200; BF16) [[source]](https://arxiv.org/abs/2603.05451)<br>Up to 2.7x speedup (vs. Triton; NVIDIA B200; BF16) [[source]](https://arxiv.org/abs/2603.05451) | [Paper](https://arxiv.org/abs/2603.05451)<br>[BibTeX](../bibtex.md#flashattention-4) |
+| 2025-03-03 | **EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test**<br>Yuhui Li et al. | NeurIPS 2025<br>Peer reviewed | Predicts draft tokens directly from features fused across several layers, instead of predicting features. | About 1.4x improvement (vs. EAGLE-2) [[source]](https://arxiv.org/abs/2503.01840) | [Paper](https://arxiv.org/abs/2503.01840)<br>[Code](https://github.com/SafeAILab/EAGLE)<br>[BibTeX](../bibtex.md#eagle-3) |
+| 2025-01-02 | **FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving**<br>Zihao Ye et al. | MLSys 2025<br>Peer reviewed | An attention engine for serving that supports different KV-cache layouts and compiles custom attention variants. | 29-69% lower inter-token latency (vs. Compiler backends; LLM serving benchmark) [[source]](https://arxiv.org/abs/2501.01005) | [Paper](https://arxiv.org/abs/2501.01005)<br>[Code](https://github.com/flashinfer-ai/flashinfer)<br>[BibTeX](../bibtex.md#flashinfer) |
+
+<details>
+<summary><b>Read more: 22 older papers</b></summary>
+
+| First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2024-07-11 | **FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision**<br>Jay Shah et al. | NeurIPS 2024<br>Peer reviewed | Overlaps computation and data movement on Hopper GPUs, and uses FP8 low precision with block quantization. | 1.5-2.0x speedup, up to 740 TFLOPs/s with FP16 (vs. FlashAttention-2; NVIDIA H100) [[source]](https://arxiv.org/abs/2407.08608) | [Paper](https://arxiv.org/abs/2407.08608)<br>[BibTeX](../bibtex.md#flashattention-3) |
+| 2024-06-24 | **Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving**<br>Ruoyu Qin et al. | ACM TOS 2026<br>Peer reviewed | A serving platform built around a shared KV-cache pool that separates prefill from decoding. It serves the Kimi assistant. | 75% more requests (vs. Baseline named in the paper; Kimi; Real workloads) [[source]](https://arxiv.org/abs/2407.00079) | [Paper](https://arxiv.org/abs/2407.00079)<br>[BibTeX](../bibtex.md#mooncake) |
+| 2024-06-10 | **PowerInfer-2: Fast Large Language Model Inference on a Smartphone**<br>Zhenliang Xue et al. | arXiv 2024<br>Preprint | Splits computation into groups of neurons to run models larger than a phone's memory, including a 47B model at 11.68 tokens per second. | Up to 27.8x faster (vs. State-of-the-art frameworks named in the paper; Smartphone) [[source]](https://arxiv.org/abs/2406.06282) | [Paper](https://arxiv.org/abs/2406.06282)<br>[BibTeX](../bibtex.md#powerinfer-2) |
+| 2024-04-25 | **LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding**<br>Mostafa Elhoushi et al. | ACL 2024<br>Peer reviewed | Trains with layer dropout so a model can exit early, then checks and corrects the draft with its remaining layers. | Up to 2.16x speedup (baseline not stated in the abstract; CNN/DM summarization) [[source]](https://arxiv.org/abs/2404.16710) | [Paper](https://arxiv.org/abs/2404.16710)<br>[Code](https://github.com/facebookresearch/LayerSkip)<br>[BibTeX](../bibtex.md#layerskip) |
+| 2024-04-02 | **Mixture-of-Depths: Dynamically allocating compute in transformer-based language models**<br>David Raposo et al. | arXiv 2024<br>Preprint | Lets a Transformer route compute to selected tokens at each layer, so the other tokens skip that layer. | Upwards of 50% faster per step in sampling (vs. Baseline Transformer with equivalent training FLOPs) [[source]](https://arxiv.org/abs/2404.02258) | [Paper](https://arxiv.org/abs/2404.02258)<br>[BibTeX](../bibtex.md#mixture-of-depths) |
+| 2024-03-04 | **Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve**<br>Amey Agrawal et al. | OSDI 2024<br>Peer reviewed | Splits prefill into chunks and schedules them alongside decoding, so new requests do not stall ongoing ones. | 2.6x higher serving capacity (vs. vLLM; Mistral-7B; One NVIDIA A100) [[source]](https://arxiv.org/abs/2403.02310) | [Paper](https://arxiv.org/abs/2403.02310)<br>[Code](https://github.com/microsoft/sarathi-serve)<br>[BibTeX](../bibtex.md#sarathi-serve) |
+| 2024-01-26 | **EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty**<br>Yuhui Li et al. | ICML 2024<br>Peer reviewed | Drafts at the level of hidden features instead of tokens, and uses the sampled token to resolve uncertainty. | 2.7-3.5x lower latency (baseline not stated in the abstract; LLaMA2-Chat 70B) [[source]](https://arxiv.org/abs/2401.15077) | [Paper](https://arxiv.org/abs/2401.15077)<br>[BibTeX](../bibtex.md#eagle) |
+| 2024-01-19 | **Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads**<br>Tianle Cai et al. | ICML 2024<br>Peer reviewed | Adds extra decoding heads to a model so it predicts several next tokens in parallel without a separate draft model. | Not recorded | [Paper](https://arxiv.org/abs/2401.10774)<br>[Code](https://github.com/FasterDecoding/Medusa)<br>[BibTeX](../bibtex.md#medusa) |
+| 2024-01-18 | **DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving**<br>Yinmin Zhong et al. | OSDI 2024<br>Peer reviewed | Runs prefill and decoding on separate GPUs, so the two phases stop slowing each other and can be tuned separately. | 7.4x more requests or 12.6x tighter latency targets (vs. State-of-the-art systems named in the paper; Over 90% of requests within latency limits) [[source]](https://arxiv.org/abs/2401.09670) | [Paper](https://arxiv.org/abs/2401.09670)<br>[BibTeX](../bibtex.md#distserve) |
+| 2023-12-16 | **PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU**<br>Yixin Song et al. | SOSP 2024<br>Peer reviewed | Keeps frequently activated neurons on a consumer GPU and computes the rest on the CPU. | Up to 11.69x faster (vs. llama.cpp; NVIDIA RTX 4090) [[source]](https://arxiv.org/abs/2312.12456) | [Paper](https://arxiv.org/abs/2312.12456)<br>[BibTeX](../bibtex.md#powerinfer) |
+| 2023-12-12 | **LLM in a flash: Efficient Large Language Model Inference with Limited Memory**<br>Keivan Alizadeh et al. | ACL 2024<br>Peer reviewed | Loads model weights from flash storage on demand, which runs models up to twice the size of available memory. | 4-5x faster on CPU and 20-25x faster on GPU (vs. Naive loading) [[source]](https://arxiv.org/abs/2312.11514) | [Paper](https://arxiv.org/abs/2312.11514)<br>[BibTeX](../bibtex.md#llm-in-a-flash) |
+| 2023-12-12 | **SGLang: Efficient Execution of Structured Language Model Programs**<br>Lianmin Zheng et al. | NeurIPS 2024<br>Peer reviewed | A language and runtime for multi-call model programs. RadixAttention reuses the KV cache across calls. | Up to 6.4x higher throughput (vs. State-of-the-art inference systems named in the paper) [[source]](https://arxiv.org/abs/2312.07104) | [Paper](https://arxiv.org/abs/2312.07104)<br>[Code](https://github.com/sgl-project/sglang)<br>[BibTeX](../bibtex.md#sglang) |
+| 2023-12-11 | **Gated Linear Attention Transformers with Hardware-Efficient Training**<br>Songlin Yang et al. | ICML 2024<br>Peer reviewed | Adds data-dependent gates to linear attention and gives a hardware-efficient training algorithm, FlashLinearAttention. | Faster as a standalone layer, even at short lengths (vs. FlashAttention-2; Sequence length such as 1K) [[source]](https://arxiv.org/abs/2312.06635) | [Paper](https://arxiv.org/abs/2312.06635)<br>[BibTeX](../bibtex.md#gated-linear-attention) |
+| 2023-11-30 | **Splitwise: Efficient generative LLM inference using phase splitting**<br>Pratyush Patel et al. | ISCA 2024<br>Peer reviewed | Places the prompt and generation phases on different machines, matched to what each phase needs. | 1.4x throughput at 20% lower cost (vs. Current cluster designs) [[source]](https://arxiv.org/abs/2311.18677) | [Paper](https://arxiv.org/abs/2311.18677)<br>[BibTeX](../bibtex.md#splitwise) |
+| 2023-11-01 | **Distil-Whisper: Robust Knowledge Distillation via Large-Scale Pseudo Labelling**<br>Sanchit Gandhi, Patrick von Platen, Alexander M. Rush | arXiv 2023<br>Preprint | Distills the Whisper speech model using large-scale pseudo-labels. It can also act as a draft model for Whisper. | 5.8x faster with 51% fewer parameters (vs. Whisper; Within 1% word error rate on out-of-distribution data) [[source]](https://arxiv.org/abs/2311.00430) | [Paper](https://arxiv.org/abs/2311.00430)<br>[BibTeX](../bibtex.md#distil-whisper) |
+| 2023-09-12 | **Efficient Memory Management for Large Language Model Serving with PagedAttention**<br>Woosuk Kwon et al. | SOSP 2023<br>Peer reviewed | Manages the KV cache in pages, as an operating system does with memory, which nearly removes wasted cache space. | 2-4x throughput at the same latency (vs. FasterTransformer and Orca) [[source]](https://arxiv.org/abs/2309.06180) | [Paper](https://arxiv.org/abs/2309.06180)<br>[Code](https://github.com/vllm-project/vllm)<br>[BibTeX](../bibtex.md#vllm) |
 | 2023-07-17 | **FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning**<br>Tri Dao | ICLR 2024<br>Peer reviewed | Reduces non-matrix-multiply operations and improves how attention work is divided across and within GPU thread blocks. | Around 2x speedup, reaching 50-73% of theoretical maximum FLOPs/s (vs. FlashAttention; NVIDIA A100) [[source]](https://arxiv.org/abs/2307.08691) | [Paper](https://arxiv.org/abs/2307.08691)<br>[Code](https://github.com/Dao-AILab/flash-attention)<br>[BibTeX](../bibtex.md#flashattention-2) |
+| 2023-03-13 | **FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU**<br>Ying Sheng et al. | ICML 2023<br>Peer reviewed | Runs large models on one GPU by scheduling weights, activations and cache across GPU, CPU and disk, with 4-bit compression. | Not recorded | [Paper](https://arxiv.org/abs/2303.06865)<br>[Code](https://github.com/FMInference/FlexGen)<br>[BibTeX](../bibtex.md#flexgen) |
+| 2023-02-02 | **Accelerating Large Language Model Decoding with Speculative Sampling**<br>Charlie Chen et al. | arXiv 2023<br>Preprint | Generates several tokens per call of the large model by scoring drafts from a faster model, using a modified rejection sampling scheme. | 2-2.5x faster decoding (vs. Standard decoding; Chinchilla 70B; Distributed setup) [[source]](https://arxiv.org/abs/2302.01318) | [Paper](https://arxiv.org/abs/2302.01318)<br>[BibTeX](../bibtex.md#speculative-sampling) |
+| 2022-11-30 | **Fast Inference from Transformers via Speculative Decoding**<br>Yaniv Leviathan, Matan Kalman, Yossi Matias | ICML 2023<br>Peer reviewed | A small model drafts several tokens and the large model checks them in parallel, with outputs that follow the same distribution. | 2-3x faster (vs. Standard T5X implementation; T5-XXL) [[source]](https://arxiv.org/abs/2211.17192) | [Paper](https://arxiv.org/abs/2211.17192)<br>[BibTeX](../bibtex.md#speculative-decoding) |
+| 2022-07-14 | **Confident Adaptive Language Modeling**<br>Tal Schuster et al. | NeurIPS 2022<br>Peer reviewed | Lets each generated token stop at an earlier layer once a confidence test passes, with guarantees on output quality. | Up to 3x potential speedup (vs. Full model) [[source]](https://arxiv.org/abs/2207.07061) | [Paper](https://arxiv.org/abs/2207.07061)<br>[BibTeX](../bibtex.md#calm) |
 | 2022-05-27 | **FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness**<br>Tri Dao et al. | NeurIPS 2022<br>Peer reviewed | An exact attention algorithm that uses tiling to cut reads and writes between GPU high-bandwidth memory and on-chip SRAM. | 15% faster end-to-end training (vs. MLPerf 1.1 training speed record; BERT-large; Sequence length 512) [[source]](https://arxiv.org/abs/2205.14135)<br>3x training speedup (vs. Existing baselines named in the paper; GPT-2; Sequence length 1K) [[source]](https://arxiv.org/abs/2205.14135) | [Paper](https://arxiv.org/abs/2205.14135)<br>[Code](https://github.com/Dao-AILab/flash-attention)<br>[BibTeX](../bibtex.md#flashattention) |
+
+</details>
 
 ## By subtopic
 
 ### Speculative decoding
 
-_No verified papers here yet._
+- 2026-12-04: [SPIRIT: Speed-Driven Online Adaptation for Self-Speculative Decoding](https://arxiv.org/abs/2612.08211)
+- 2026-11-28: [AdaTree: Serving-Aware Adaptive Tree Construction for Speculative Decoding](https://arxiv.org/abs/2611.38572)
+- 2025-03-03: [EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test](https://arxiv.org/abs/2503.01840)
+- 2024-04-25: [LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding](https://arxiv.org/abs/2404.16710)
+- 2024-01-26: [EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty](https://arxiv.org/abs/2401.15077)
+- 2024-01-19: [Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads](https://arxiv.org/abs/2401.10774)
+- 2023-11-01: [Distil-Whisper: Robust Knowledge Distillation via Large-Scale Pseudo Labelling](https://arxiv.org/abs/2311.00430)
+- 2023-02-02: [Accelerating Large Language Model Decoding with Speculative Sampling](https://arxiv.org/abs/2302.01318)
+- 2022-11-30: [Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192)
 
 ### Early exiting
 
-_No verified papers here yet._
+- 2026-12-04: [SPIRIT: Speed-Driven Online Adaptation for Self-Speculative Decoding](https://arxiv.org/abs/2612.08211)
+- 2024-04-25: [LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding](https://arxiv.org/abs/2404.16710)
+- 2022-07-14: [Confident Adaptive Language Modeling](https://arxiv.org/abs/2207.07061)
 
 ### Dynamic computation
 
-_No verified papers here yet._
+- 2026-12-11: [Beyond the Gate: Contribution-Aware Expert Skipping for MoE LLMs](https://arxiv.org/abs/2612.18209)
+- 2024-04-02: [Mixture-of-Depths: Dynamically allocating compute in transformer-based language models](https://arxiv.org/abs/2404.02258)
+- 2022-07-14: [Confident Adaptive Language Modeling](https://arxiv.org/abs/2207.07061)
 
 ### Continuous batching
 
-_No verified papers here yet._
+- 2024-03-04: [Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve](https://arxiv.org/abs/2403.02310)
+- 2023-09-12: [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
 
 ### PagedAttention
 
-_No verified papers here yet._
+- 2023-09-12: [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
 
 ### Memory offloading
 
-_No verified papers here yet._
+- 2024-06-24: [Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving](https://arxiv.org/abs/2407.00079)
+- 2024-06-10: [PowerInfer-2: Fast Large Language Model Inference on a Smartphone](https://arxiv.org/abs/2406.06282)
+- 2023-12-16: [PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU](https://arxiv.org/abs/2312.12456)
+- 2023-12-12: [LLM in a flash: Efficient Large Language Model Inference with Limited Memory](https://arxiv.org/abs/2312.11514)
+- 2023-03-13: [FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU](https://arxiv.org/abs/2303.06865)
 
 ### GPU kernel optimization
 
+- 2026-11-05: [ZYFA: Speed and Accuracy of FP8 FlashAttention on AMD CDNA4](https://arxiv.org/abs/2611.07496)
+- 2026-09-27: [MpFA: Hardware-Efficient Train-Free QK4V8 FlashAttention Kernels on Blackwell GPUs](https://arxiv.org/abs/2609.33135)
+- 2026-09-24: [Efficient FlashAttention on Blackwell via Fixed-Shift Softmax and Persistent Scheduling](https://arxiv.org/abs/2610.02229)
+- 2026-09-03: [Hardware-Aware FP4 FlashAttention-4](https://arxiv.org/abs/2609.04105)
+- 2026-03-05: [FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling](https://arxiv.org/abs/2603.05451)
+- 2025-01-02: [FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving](https://arxiv.org/abs/2501.01005)
+- 2024-07-11: [FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608)
+- 2023-12-12: [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+- 2023-12-11: [Gated Linear Attention Transformers with Hardware-Efficient Training](https://arxiv.org/abs/2312.06635)
 - 2023-07-17: [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691)
 - 2022-05-27: [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)
 
 ### Distributed inference
 
-_No verified papers here yet._
+- 2024-06-24: [Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving](https://arxiv.org/abs/2407.00079)
+- 2024-03-04: [Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve](https://arxiv.org/abs/2403.02310)
+- 2024-01-18: [DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](https://arxiv.org/abs/2401.09670)
+- 2023-11-30: [Splitwise: Efficient generative LLM inference using phase splitting](https://arxiv.org/abs/2311.18677)

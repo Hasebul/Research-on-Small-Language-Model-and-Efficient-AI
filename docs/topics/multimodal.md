@@ -10,38 +10,79 @@ Efficiency methods for vision, video, audio and generative models.
 
 | First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-17 | **Ansight: Answer-Sensitive, Spatially Diverse Visual Token Pruning**<br>Peyman Gholami, Robert Xiao, Leonid Sigal | ICLR 2027<br>Accepted, awaiting publication | Learns which visual tokens the answer depends on from gradients, then keeps a relevant and spatially varied subset. | 2.7x faster end to end and 94% less KV-cache memory (vs. Full model; LLaVA-NeXT-7B; 5% of visual tokens kept) [[source]](https://arxiv.org/abs/2612.29796) | [Paper](https://arxiv.org/abs/2612.29796)<br>[BibTeX](../bibtex.md#ansight) |
+| 2026-11-12 | **DRAMA: Dissecting Attention Redundancy for Accelerating Multimodal Diffusion Large Language Models**<br>Yi-Hsin Hung et al. | NeurIPS 2026<br>Accepted, awaiting publication | Speeds up multimodal diffusion language models by pruning visual tokens and stopping denoising once attention settles. | 18.67x average speedup (baseline not stated in the abstract; Six vision-language benchmarks) [[source]](https://arxiv.org/abs/2611.16345) | [Paper](https://arxiv.org/abs/2611.16345)<br>[BibTeX](../bibtex.md#drama) |
 | 2025-02-19 | **Qwen2.5-VL Technical Report**<br>Shuai Bai et al. | arXiv 2025<br>Technical report | Trains a dynamic-resolution vision Transformer from scratch and uses window attention to reduce compute while keeping native image resolution. Released in three sizes. | Not recorded | [Paper](https://arxiv.org/abs/2502.13923)<br>[BibTeX](../bibtex.md#qwen2.5-vl) |
+| 2024-12-17 | **FastVLM: Efficient Vision Encoding for Vision Language Models**<br>Pavan Kumar Anasosalu Vasu et al. | CVPR 2025<br>Peer reviewed | Uses a hybrid vision encoder that produces fewer tokens at high resolution. | 3.2x faster time to first token (vs. Prior works; LLaVA-1.5 setup) [[source]](https://arxiv.org/abs/2412.13303) | [Paper](https://arxiv.org/abs/2412.13303)<br>[Code](https://github.com/apple/ml-fastvlm)<br>[BibTeX](../bibtex.md#fastvlm) |
+| 2024-12-05 | **VisionZip: Longer is Better but Not Necessary in Vision Language Models**<br>Senqiao Yang et al. | CVPR 2025<br>Peer reviewed | Selects informative visual tokens before they reach the language model. | 8x faster prefilling (baseline not stated in the abstract) [[source]](https://arxiv.org/abs/2412.04467) | [Paper](https://arxiv.org/abs/2412.04467)<br>[Code](https://github.com/dvlab-research/VisionZip)<br>[BibTeX](../bibtex.md#visionzip) |
+| 2024-10-22 | **LongVU: Spatiotemporal Adaptive Compression for Long Video-Language Understanding**<br>Xiaoqian Shen et al. | ICML 2025<br>Peer reviewed | Removes near-duplicate frames and compresses the remaining video tokens according to the question and to changes over time. | Not recorded | [Paper](https://arxiv.org/abs/2410.17434)<br>[BibTeX](../bibtex.md#longvu) |
+| 2024-10-06 | **SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference**<br>Yuan Zhang et al. | ICML 2025<br>Peer reviewed | Uses the text prompt to decide which visual tokens to drop at each layer, without training, and recycles dropped tokens into compact ones. | 54% fewer FLOPs and 37% lower latency at 97% of the original accuracy (vs. Unpruned model; LLaVA) [[source]](https://arxiv.org/abs/2410.04417) | [Paper](https://arxiv.org/abs/2410.04417)<br>[Code](https://github.com/Gumpest/SparseVLMs)<br>[BibTeX](../bibtex.md#sparsevlm) |
+| 2024-07-02 | **TokenPacker: Efficient Visual Projector for Multimodal LLM**<br>Wentong Li et al. | IJCV 2025<br>Peer reviewed | A visual projector that starts from low-resolution features and injects fine detail, producing far fewer visual tokens. | 75-89% fewer visual tokens (baseline not stated in the abstract) [[source]](https://arxiv.org/abs/2407.02392) | [Paper](https://arxiv.org/abs/2407.02392)<br>[Code](https://github.com/CircleRadon/TokenPacker)<br>[BibTeX](../bibtex.md#tokenpacker) |
+| 2024-03-22 | **LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models**<br>Yuzhang Shang et al. | ICCV 2025<br>Peer reviewed | Keeps the most important visual tokens, chosen adaptively for each image, and merges related information into them. | 14x fewer visual tokens on average (vs. Unreduced model; LLaVA-1.5) [[source]](https://arxiv.org/abs/2403.15388) | [Paper](https://arxiv.org/abs/2403.15388)<br>[BibTeX](../bibtex.md#llava-prumerge) |
+| 2024-03-11 | **An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models**<br>Liang Chen et al. | ECCV 2024<br>Peer reviewed | Observes that visual tokens receive little attention in deep layers, and prunes them after an early layer. | 45% lower FLOPs (vs. Unpruned model; LLaVA-1.5-13B) [[source]](https://arxiv.org/abs/2403.06764) | [Paper](https://arxiv.org/abs/2403.06764)<br>[Code](https://github.com/pkunlp-icler/FastV)<br>[BibTeX](../bibtex.md#fastv) |
+
+<details>
+<summary><b>Read more: 6 older papers</b></summary>
+
+| First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2023-12-28 | **MobileVLM: A Fast, Strong and Open Vision Language Assistant for Mobile Devices**<br>Xiangxiang Chu et al. | arXiv 2023<br>Technical report | Trains 1.4B and 2.7B language models from scratch for mobile use and connects vision with an efficient projector. | Not recorded | [Paper](https://arxiv.org/abs/2312.16886)<br>[Code](https://github.com/Meituan-AutoML/MobileVLM)<br>[BibTeX](../bibtex.md#mobilevlm) |
+| 2023-12-01 | **DeepCache: Accelerating Diffusion Models for Free**<br>Xinyin Ma, Gongfan Fang, Xinchao Wang | CVPR 2024<br>Peer reviewed | Reuses high-level features between neighbouring denoising steps in diffusion models, without training. | 2.3x speedup with a 0.05 lower CLIP score (vs. Unmodified model; Stable Diffusion v1.5) [[source]](https://arxiv.org/abs/2312.00858) | [Paper](https://arxiv.org/abs/2312.00858)<br>[Code](https://github.com/horseee/DeepCache)<br>[BibTeX](../bibtex.md#deepcache) |
+| 2023-11-01 | **Distil-Whisper: Robust Knowledge Distillation via Large-Scale Pseudo Labelling**<br>Sanchit Gandhi, Patrick von Platen, Alexander M. Rush | arXiv 2023<br>Preprint | Distills the Whisper speech model using large-scale pseudo-labels. It can also act as a draft model for Whisper. | 5.8x faster with 51% fewer parameters (vs. Whisper; Within 1% word error rate on out-of-distribution data) [[source]](https://arxiv.org/abs/2311.00430) | [Paper](https://arxiv.org/abs/2311.00430)<br>[BibTeX](../bibtex.md#distil-whisper) |
+| 2023-03-02 | **Consistency Models**<br>Yang Song et al. | ICML 2023<br>Peer reviewed | Maps noise directly to data, so images can be generated in one or a few steps instead of many. | Not recorded | [Paper](https://arxiv.org/abs/2303.01469)<br>[BibTeX](../bibtex.md#consistency-models) |
+| 2022-10-17 | **Token Merging: Your ViT But Faster**<br>Daniel Bolya et al. | ICLR 2023<br>Peer reviewed | Merges similar tokens inside a vision Transformer, with no training needed. | 2x throughput with a 0.2-0.3% accuracy drop (vs. Unmodified model; ViT-L @ 512 and ViT-H @ 518) [[source]](https://arxiv.org/abs/2210.09461) | [Paper](https://arxiv.org/abs/2210.09461)<br>[Code](https://github.com/facebookresearch/ToMe)<br>[BibTeX](../bibtex.md#tome) |
+| 2020-12-17 | **SpAtten: Efficient Sparse Attention Architecture with Cascade Token and Head Pruning**<br>Hanrui Wang, Zhekai Zhang, Song Han | HPCA 2021<br>Peer reviewed | Designs an algorithm and accelerator together to prune tokens and heads, and to fetch low-precision data first. | 10x less DRAM access with no accuracy loss (baseline not stated in the abstract; Average over 30 benchmarks) [[source]](https://arxiv.org/abs/2012.09852) | [Paper](https://arxiv.org/abs/2012.09852)<br>[BibTeX](../bibtex.md#spatten) |
+
+</details>
 
 ## By subtopic
 
 ### Efficient vision-language models
 
 - 2025-02-19: [Qwen2.5-VL Technical Report](https://arxiv.org/abs/2502.13923)
+- 2024-12-17: [FastVLM: Efficient Vision Encoding for Vision Language Models](https://arxiv.org/abs/2412.13303)
+- 2023-12-28: [MobileVLM: A Fast, Strong and Open Vision Language Assistant for Mobile Devices](https://arxiv.org/abs/2312.16886)
 
 ### Visual token compression
 
-_No verified papers here yet._
+- 2026-12-17: [Ansight: Answer-Sensitive, Spatially Diverse Visual Token Pruning](https://arxiv.org/abs/2612.29796)
+- 2026-11-12: [DRAMA: Dissecting Attention Redundancy for Accelerating Multimodal Diffusion Large Language Models](https://arxiv.org/abs/2611.16345)
+- 2024-12-05: [VisionZip: Longer is Better but Not Necessary in Vision Language Models](https://arxiv.org/abs/2412.04467)
+- 2024-10-22: [LongVU: Spatiotemporal Adaptive Compression for Long Video-Language Understanding](https://arxiv.org/abs/2410.17434)
+- 2024-10-06: [SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference](https://arxiv.org/abs/2410.04417)
+- 2024-07-02: [TokenPacker: Efficient Visual Projector for Multimodal LLM](https://arxiv.org/abs/2407.02392)
+- 2024-03-22: [LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models](https://arxiv.org/abs/2403.15388)
+- 2024-03-11: [An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models](https://arxiv.org/abs/2403.06764)
 
 ### Token pruning and merging
 
-_No verified papers here yet._
+- 2026-12-17: [Ansight: Answer-Sensitive, Spatially Diverse Visual Token Pruning](https://arxiv.org/abs/2612.29796)
+- 2026-11-12: [DRAMA: Dissecting Attention Redundancy for Accelerating Multimodal Diffusion Large Language Models](https://arxiv.org/abs/2611.16345)
+- 2024-10-06: [SparseVLM: Visual Token Sparsification for Efficient Vision-Language Model Inference](https://arxiv.org/abs/2410.04417)
+- 2024-03-22: [LLaVA-PruMerge: Adaptive Token Reduction for Efficient Large Multimodal Models](https://arxiv.org/abs/2403.15388)
+- 2024-03-11: [An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models](https://arxiv.org/abs/2403.06764)
+- 2022-10-17: [Token Merging: Your ViT But Faster](https://arxiv.org/abs/2210.09461)
+- 2020-12-17: [SpAtten: Efficient Sparse Attention Architecture with Cascade Token and Head Pruning](https://arxiv.org/abs/2012.09852)
 
 ### Efficient multimodal projectors
 
-_No verified papers here yet._
+- 2024-07-02: [TokenPacker: Efficient Visual Projector for Multimodal LLM](https://arxiv.org/abs/2407.02392)
+- 2023-12-28: [MobileVLM: A Fast, Strong and Open Vision Language Assistant for Mobile Devices](https://arxiv.org/abs/2312.16886)
 
 ### Video frame selection and compression
 
-_No verified papers here yet._
+- 2024-10-22: [LongVU: Spatiotemporal Adaptive Compression for Long Video-Language Understanding](https://arxiv.org/abs/2410.17434)
 
 ### Audio and speech efficiency
 
-_No verified papers here yet._
+- 2023-11-01: [Distil-Whisper: Robust Knowledge Distillation via Large-Scale Pseudo Labelling](https://arxiv.org/abs/2311.00430)
 
 ### Efficient diffusion and generative models
 
-_No verified papers here yet._
+- 2026-11-12: [DRAMA: Dissecting Attention Redundancy for Accelerating Multimodal Diffusion Large Language Models](https://arxiv.org/abs/2611.16345)
+- 2023-12-01: [DeepCache: Accelerating Diffusion Models for Free](https://arxiv.org/abs/2312.00858)
+- 2023-03-02: [Consistency Models](https://arxiv.org/abs/2303.01469)
 
 ### Multimodal KV-cache optimization
 
-_No verified papers here yet._
+- 2026-12-17: [Ansight: Answer-Sensitive, Spatially Diverse Visual Token Pruning](https://arxiv.org/abs/2612.29796)

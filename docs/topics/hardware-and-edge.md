@@ -10,30 +10,83 @@ Running models on constrained devices, and designing hardware and software toget
 
 | First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-07-05 | **HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference**<br>Hui Dong et al. | arXiv 2026<br>Preprint | Runs both matrix products of FlashAttention in 4 bits on Ascend NPUs and corrects a scaling error in the softmax normalizer. The latency gain is projected, not measured on hardware. | Not recorded | [Paper](https://arxiv.org/abs/2607.04302)<br>[BibTeX](../bibtex.md#hifa4) |
+| 2025-09-24 | **AMLA: MUL by ADD in FlashAttention Rescaling**<br>Qichen Liao et al. | arXiv 2025<br>Preprint | A kernel for multi-head latent attention on Ascend NPUs that replaces floating-point multiplications with integer additions when rescaling. | 86.8% of peak FLOPS, against 66.7% (vs. FlashMLA on NVIDIA H800; Ascend 910) [[source]](https://arxiv.org/abs/2509.25224) | [Paper](https://arxiv.org/abs/2509.25224)<br>[BibTeX](../bibtex.md#amla) |
+| 2025-07-17 | **Apple Intelligence Foundation Language Models: Tech Report 2025**<br>Ethan Li et al. | arXiv 2025<br>Technical report | Describes a 3B on-device model with KV-cache sharing and 2-bit quantization-aware training, and a larger mixture-of-experts server model. | Not recorded | [Paper](https://arxiv.org/abs/2507.13575)<br>[BibTeX](../bibtex.md#apple-foundation-models-2025) |
+| 2024-12-17 | **FastVLM: Efficient Vision Encoding for Vision Language Models**<br>Pavan Kumar Anasosalu Vasu et al. | CVPR 2025<br>Peer reviewed | Uses a hybrid vision encoder that produces fewer tokens at high resolution. | 3.2x faster time to first token (vs. Prior works; LLaVA-1.5 setup) [[source]](https://arxiv.org/abs/2412.13303) | [Paper](https://arxiv.org/abs/2412.13303)<br>[Code](https://github.com/apple/ml-fastvlm)<br>[BibTeX](../bibtex.md#fastvlm) |
+| 2024-10-21 | **1-bit AI Infra: Part 1.1, Fast and Lossless BitNet b1.58 Inference on CPUs**<br>Jinheng Wang et al. | arXiv 2024<br>Preprint | CPU kernels for lossless inference of ternary-weight BitNet models. | 2.37-6.17x speedup (baseline not stated in the abstract; BitNet b1.58; x86 CPUs) [[source]](https://arxiv.org/abs/2410.16144) | [Paper](https://arxiv.org/abs/2410.16144)<br>[Code](https://github.com/microsoft/BitNet)<br>[BibTeX](../bibtex.md#bitnet-cpp) |
 | 2024-09-24 | **Small Language Models: Survey, Measurements, and Insights**<br>Zhenyan Lu et al. | arXiv 2024<br>Preprint | Surveys 70 open-source small language models (100M-5B parameters) and measures their on-device latency and memory use. | Not recorded | [Paper](https://arxiv.org/abs/2409.15790)<br>[BibTeX](../bibtex.md#slm-survey-measurements) |
+| 2024-06-10 | **PowerInfer-2: Fast Large Language Model Inference on a Smartphone**<br>Zhenliang Xue et al. | arXiv 2024<br>Preprint | Splits computation into groups of neurons to run models larger than a phone's memory, including a 47B model at 11.68 tokens per second. | Up to 27.8x faster (vs. State-of-the-art frameworks named in the paper; Smartphone) [[source]](https://arxiv.org/abs/2406.06282) | [Paper](https://arxiv.org/abs/2406.06282)<br>[BibTeX](../bibtex.md#powerinfer-2) |
+| 2024-04-22 | **Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone**<br>Marah Abdin et al. | arXiv 2024<br>Technical report | Reports a 3.8B model, trained on heavily filtered web data and synthetic data, that is small enough to run on a phone. | Not recorded | [Paper](https://arxiv.org/abs/2404.14219)<br>[BibTeX](../bibtex.md#phi-3) |
+| 2024-03-19 | **MELTing point: Mobile Evaluation of Language Transformers**<br>Stefanos Laskaridis et al. | MobiCom 2024<br>Peer reviewed | Measures how language models run on phones and other edge devices, and finds that energy use and heat still prevent continuous use. | Not recorded | [Paper](https://arxiv.org/abs/2403.12844)<br>[BibTeX](../bibtex.md#melting-point) |
+| 2024-02-27 | **The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits**<br>Shuming Ma et al. | arXiv 2024<br>Preprint | Trains models whose weights are only -1, 0 or 1. It matches full-precision models of the same size in perplexity and task performance. | Not recorded | [Paper](https://arxiv.org/abs/2402.17764)<br>[BibTeX](../bibtex.md#bitnet-b158) |
+
+<details>
+<summary><b>Read more: 11 older papers</b></summary>
+
+| First released | Paper | Venue | Core contribution | Reported efficiency gain | Links |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2024-02-22 | **MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases**<br>Zechun Liu et al. | ICML 2024<br>Peer reviewed | Finds that deep and thin designs with shared embeddings, grouped-query attention and block-wise weight sharing work best below one billion parameters. | Not recorded | [Paper](https://arxiv.org/abs/2402.14905)<br>[Code](https://github.com/facebookresearch/MobileLLM)<br>[BibTeX](../bibtex.md#mobilellm) |
+| 2023-12-28 | **MobileVLM: A Fast, Strong and Open Vision Language Assistant for Mobile Devices**<br>Xiangxiang Chu et al. | arXiv 2023<br>Technical report | Trains 1.4B and 2.7B language models from scratch for mobile use and connects vision with an efficient projector. | Not recorded | [Paper](https://arxiv.org/abs/2312.16886)<br>[Code](https://github.com/Meituan-AutoML/MobileVLM)<br>[BibTeX](../bibtex.md#mobilevlm) |
+| 2023-12-16 | **PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU**<br>Yixin Song et al. | SOSP 2024<br>Peer reviewed | Keeps frequently activated neurons on a consumer GPU and computes the rest on the CPU. | Up to 11.69x faster (vs. llama.cpp; NVIDIA RTX 4090) [[source]](https://arxiv.org/abs/2312.12456) | [Paper](https://arxiv.org/abs/2312.12456)<br>[BibTeX](../bibtex.md#powerinfer) |
+| 2023-12-12 | **LLM in a flash: Efficient Large Language Model Inference with Limited Memory**<br>Keivan Alizadeh et al. | ACL 2024<br>Peer reviewed | Loads model weights from flash storage on demand, which runs models up to twice the size of available memory. | 4-5x faster on CPU and 20-25x faster on GPU (vs. Naive loading) [[source]](https://arxiv.org/abs/2312.11514) | [Paper](https://arxiv.org/abs/2312.11514)<br>[BibTeX](../bibtex.md#llm-in-a-flash) |
+| 2023-11-30 | **Splitwise: Efficient generative LLM inference using phase splitting**<br>Pratyush Patel et al. | ISCA 2024<br>Peer reviewed | Places the prompt and generation phases on different machines, matched to what each phase needs. | 1.4x throughput at 20% lower cost (vs. Current cluster designs) [[source]](https://arxiv.org/abs/2311.18677) | [Paper](https://arxiv.org/abs/2311.18677)<br>[BibTeX](../bibtex.md#splitwise) |
+| 2023-06-01 | **AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration**<br>Ji Lin et al. | MLSys 2024<br>Peer reviewed | Protects the 1% of weights that matter most, found from activation statistics, when quantizing to low bit widths. Includes the TinyChat inference framework. | More than 3x speedup with TinyChat (vs. Hugging Face FP16 implementation; Desktop and mobile GPUs) [[source]](https://arxiv.org/abs/2306.00978) | [Paper](https://arxiv.org/abs/2306.00978)<br>[Code](https://github.com/mit-han-lab/llm-awq)<br>[BibTeX](../bibtex.md#awq) |
+| 2020-12-17 | **SpAtten: Efficient Sparse Attention Architecture with Cascade Token and Head Pruning**<br>Hanrui Wang, Zhekai Zhang, Song Han | HPCA 2021<br>Peer reviewed | Designs an algorithm and accelerator together to prune tokens and heads, and to fetch low-precision data first. | 10x less DRAM access with no accuracy loss (baseline not stated in the abstract; Average over 30 benchmarks) [[source]](https://arxiv.org/abs/2012.09852) | [Paper](https://arxiv.org/abs/2012.09852)<br>[BibTeX](../bibtex.md#spatten) |
+| 2020-07-20 | **MCUNet: Tiny Deep Learning on IoT Devices**<br>Ji Lin et al. | NeurIPS 2020<br>Peer reviewed | Designs the network and the inference engine together so image recognition fits on microcontrollers. | 4.8x less memory and 1.7-3.3x faster inference (vs. TF-Lite Micro and CMSIS-NN; Microcontrollers) [[source]](https://arxiv.org/abs/2007.10319) | [Paper](https://arxiv.org/abs/2007.10319)<br>[BibTeX](../bibtex.md#mcunet) |
+| 2019-08-26 | **Once-for-All: Train One Network and Specialize it for Efficient Deployment**<br>Han Cai et al. | ICLR 2020<br>Peer reviewed | Trains one large network that contains many sub-networks, so each device gets a suitable one without retraining. | Not recorded | [Paper](https://arxiv.org/abs/1908.09791)<br>[Code](https://github.com/mit-han-lab/once-for-all)<br>[BibTeX](../bibtex.md#once-for-all) |
+| 2018-11-21 | **HAQ: Hardware-Aware Automated Quantization with Mixed Precision**<br>Kuan Wang et al. | CVPR 2019<br>Peer reviewed | Uses reinforcement learning with feedback from the hardware to choose a bit width for each layer. | 1.4-1.95x lower latency and 1.9x lower energy (vs. Fixed-bitwidth quantization) [[source]](https://arxiv.org/abs/1811.08886) | [Paper](https://arxiv.org/abs/1811.08886)<br>[BibTeX](../bibtex.md#haq) |
+| 2016-02-04 | **EIE: Efficient Inference Engine on Compressed Deep Neural Network**<br>Song Han et al. | ISCA 2016<br>Peer reviewed | A hardware accelerator that runs pruned and weight-shared networks directly in compressed form. | 189x faster than CPU and 13x faster than GPU (vs. CPU and GPU running the uncompressed network; Nine neural network benchmarks) [[source]](https://arxiv.org/abs/1602.01528) | [Paper](https://arxiv.org/abs/1602.01528)<br>[BibTeX](../bibtex.md#eie) |
+
+</details>
 
 ## By subtopic
 
 ### On-device AI
 
+- 2025-07-17: [Apple Intelligence Foundation Language Models: Tech Report 2025](https://arxiv.org/abs/2507.13575)
+- 2024-12-17: [FastVLM: Efficient Vision Encoding for Vision Language Models](https://arxiv.org/abs/2412.13303)
+- 2024-10-21: [1-bit AI Infra: Part 1.1, Fast and Lossless BitNet b1.58 Inference on CPUs](https://arxiv.org/abs/2410.16144)
 - 2024-09-24: [Small Language Models: Survey, Measurements, and Insights](https://arxiv.org/abs/2409.15790)
+- 2024-06-10: [PowerInfer-2: Fast Large Language Model Inference on a Smartphone](https://arxiv.org/abs/2406.06282)
+- 2024-04-22: [Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone](https://arxiv.org/abs/2404.14219)
+- 2024-03-19: [MELTing point: Mobile Evaluation of Language Transformers](https://arxiv.org/abs/2403.12844)
+- 2024-02-27: [The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits](https://arxiv.org/abs/2402.17764)
+- 2024-02-22: [MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases](https://arxiv.org/abs/2402.14905)
+- 2023-12-16: [PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU](https://arxiv.org/abs/2312.12456)
+- 2023-12-12: [LLM in a flash: Efficient Large Language Model Inference with Limited Memory](https://arxiv.org/abs/2312.11514)
+- 2023-06-01: [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978)
+- 2020-07-20: [MCUNet: Tiny Deep Learning on IoT Devices](https://arxiv.org/abs/2007.10319)
 
 ### Mobile deployment
 
-_No verified papers here yet._
+- 2024-06-10: [PowerInfer-2: Fast Large Language Model Inference on a Smartphone](https://arxiv.org/abs/2406.06282)
+- 2024-03-19: [MELTing point: Mobile Evaluation of Language Transformers](https://arxiv.org/abs/2403.12844)
+- 2023-12-28: [MobileVLM: A Fast, Strong and Open Vision Language Assistant for Mobile Devices](https://arxiv.org/abs/2312.16886)
+- 2019-08-26: [Once-for-All: Train One Network and Specialize it for Efficient Deployment](https://arxiv.org/abs/1908.09791)
 
 ### Energy-efficient computing
 
-_No verified papers here yet._
+- 2024-10-21: [1-bit AI Infra: Part 1.1, Fast and Lossless BitNet b1.58 Inference on CPUs](https://arxiv.org/abs/2410.16144)
+- 2023-11-30: [Splitwise: Efficient generative LLM inference using phase splitting](https://arxiv.org/abs/2311.18677)
+- 2018-11-21: [HAQ: Hardware-Aware Automated Quantization with Mixed Precision](https://arxiv.org/abs/1811.08886)
+- 2016-02-04: [EIE: Efficient Inference Engine on Compressed Deep Neural Network](https://arxiv.org/abs/1602.01528)
 
 ### Hardware-aware optimization
 
-_No verified papers here yet._
+- 2026-07-05: [HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference](https://arxiv.org/abs/2607.04302)
+- 2025-09-24: [AMLA: MUL by ADD in FlashAttention Rescaling](https://arxiv.org/abs/2509.25224)
+- 2023-12-16: [PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU](https://arxiv.org/abs/2312.12456)
+- 2019-08-26: [Once-for-All: Train One Network and Specialize it for Efficient Deployment](https://arxiv.org/abs/1908.09791)
+- 2018-11-21: [HAQ: Hardware-Aware Automated Quantization with Mixed Precision](https://arxiv.org/abs/1811.08886)
 
 ### AI accelerators
 
-_No verified papers here yet._
+- 2020-12-17: [SpAtten: Efficient Sparse Attention Architecture with Cascade Token and Head Pruning](https://arxiv.org/abs/2012.09852)
+- 2016-02-04: [EIE: Efficient Inference Engine on Compressed Deep Neural Network](https://arxiv.org/abs/1602.01528)
 
 ### Hardware-software co-design
 
-_No verified papers here yet._
+- 2020-12-17: [SpAtten: Efficient Sparse Attention Architecture with Cascade Token and Head Pruning](https://arxiv.org/abs/2012.09852)
+- 2020-07-20: [MCUNet: Tiny Deep Learning on IoT Devices](https://arxiv.org/abs/2007.10319)
+- 2016-02-04: [EIE: Efficient Inference Engine on Compressed Deep Neural Network](https://arxiv.org/abs/1602.01528)

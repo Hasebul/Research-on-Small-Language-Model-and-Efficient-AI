@@ -92,6 +92,12 @@ def test_table_cells_escape_pipes(db):
     assert "2x \\| 3x" in efficiency_text(paper)
 
 
+def test_unstated_baseline_is_labelled(db):
+    paper = make_papers(db, 1)[0]
+    paper["efficiency"] = [{"claim": "2x", "baseline": "Not stated", "source": "https://example.com"}]
+    assert "baseline not stated in the abstract" in efficiency_text(paper)
+
+
 def test_internal_links_resolve(db):
     files = build_files(db)
     static = {"LICENSE", "CONTRIBUTING.md"}

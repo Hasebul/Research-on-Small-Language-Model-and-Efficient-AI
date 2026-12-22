@@ -23,7 +23,8 @@ def authors_text(paper, limit=3):
 def efficiency_text(paper):
     parts = []
     for claim in paper.get("efficiency", []):
-        details = [f"vs. {claim['baseline']}"]
+        stated = claim["baseline"] != "Not stated"
+        details = [f"vs. {claim['baseline']}" if stated else "baseline not stated in the abstract"]
         details += [claim[f] for f in ("model", "hardware", "conditions") if claim.get(f)]
         parts.append(f"{cell(claim['claim'])} ({cell('; '.join(details))}) [[source]]({claim['source']})")
     return "<br>".join(parts) or "Not recorded"
