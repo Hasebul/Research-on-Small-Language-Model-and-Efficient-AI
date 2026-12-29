@@ -2,6 +2,8 @@ title: Awesome Efficient AI
 repo: Hasebul/Research-on-Small-Language-Model-and-Efficient-AI
 # Papers visible in each list before the "Read more" section.
 visible_papers: 10
+# Papers added on or before this date are the first collection, not a weekly update.
+first_collection: 2026-12-22
 # Shown on the README, in this order. A topic is a list of subcategory ids.
 focus_topics:
   - title: LLM architecture optimization

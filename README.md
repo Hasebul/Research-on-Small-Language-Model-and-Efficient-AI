@@ -13,6 +13,7 @@ A curated list of research on small language models and efficient AI. Each paper
 - [FlashAttention and efficient attention](#flashattention-and-efficient-attention)
 - [All research topics](#all-research-topics)
 - [Labs and researchers](#labs-and-researchers)
+- [Weekly digests](docs/digests/README.md)
 - [Collection statistics](#collection-statistics)
 - [Use and contribute](#use-and-contribute)
 

@@ -14,7 +14,7 @@ STATUSES = {
 REQUIRED = ("id", "title", "authors", "date", "added_on", "status", "venue", "venue_short",
             "year", "subcategories", "contribution", "paper_url", "verified_by")
 OPTIONAL = {"aliases", "et_al", "efficiency", "limitations", "arxiv", "doi", "code_url", "related",
-            "volume", "pages", "venue_type"}
+            "volume", "pages", "venue_type", "quoted", "history"}
 CLAIM_REQUIRED = ("claim", "baseline", "source")
 CLAIM_OPTIONAL = {"model", "hardware", "conditions"}
 LAB_REQUIRED = ("name", "type", "organization", "people", "focus", "url", "verified_by")
@@ -101,6 +101,18 @@ def check_labs(labs):
     return errors
 
 
+def check_discovery(settings, taxonomy):
+    known = {sub for category in taxonomy for sub in category["subcategories"]}
+    errors = [f"discovery: unknown subcategory {s!r}" for s in settings["phrases"] if s not in known]
+    errors += [f"discovery: unknown main topic {t!r}" for t in settings["main_topics"] if t not in {c["id"] for c in taxonomy}]
+    for short, venue in settings["venues"].items():
+        try:
+            re.compile(venue["match"])
+        except re.error as error:
+            errors.append(f"discovery: bad pattern for {short}: {error}")
+    return errors
+
+
 def check_config(config, taxonomy):
     pages = {c["id"] for c in taxonomy}
     subs = [s for c in taxonomy for s in c["subcategories"]]
@@ -122,4 +134,5 @@ def check_nothing_removed(old_yaml, papers):
 def check_all(db):
     return (check_config(db["config"], db["taxonomy"])
             + check_papers(db["papers"], db["taxonomy"])
-            + check_labs(db["labs"]))
+            + check_labs(db["labs"])
+            + check_discovery(db["discovery"], db["taxonomy"]))

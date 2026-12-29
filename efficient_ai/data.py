@@ -16,6 +16,7 @@ def load_all(root=ROOT):
         "taxonomy": load("data/taxonomy.yaml", root),
         "papers": load("data/papers.yaml", root),
         "labs": load("data/labs.yaml", root),
+        "discovery": load("config/discovery.yaml", root),
     }
 
 

@@ -1,0 +1,72 @@
+name: Weekly paper update
+on:
+  schedule:
+    - cron: "0 13 * * 1" # Mondays, 13:00 UTC
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Days to search. Leave empty to search since the last update.
+        type: number
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: weekly-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # A second pull request would list the same papers again. The search always starts
+      # from the last merged update, so nothing is missed by waiting.
+      - name: Stop if an earlier update is still open
+        id: earlier
+        run: |
+          url=$(gh pr list --state open --limit 100 --json url,headRefName --jq '[.[] | select(.headRefName | startswith("weekly-update/"))][0].url // ""')
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          if [ -n "$url" ]; then
+            echo "::warning::Merge or close $url first. The next run then picks up everything since."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.earlier.outputs.url == ''
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        if: steps.earlier.outputs.url == ''
+        with:
+          python-version: "3.12"
+      - name: Search, rebuild and test
+        if: steps.earlier.outputs.url == ''
+        env:
+          DAYS: ${{ inputs.days }}
+        run: |
+          pip install -r requirements.txt
+          python -m efficient_ai discover ${DAYS:+--days "$DAYS"} --report "$RUNNER_TEMP/report.md"
+          python -m efficient_ai build
+          python -m pytest -q
+          python -m efficient_ai check --base HEAD
+      - name: Open a pull request
+        if: steps.earlier.outputs.url == ''
+        env:
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No new papers or status changes."
+            exit 0
+          fi
+          date=$(date -u +%F)
+          branch="weekly-update/$date-$GITHUB_RUN_ID"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A
+          git commit -m "Weekly paper update, $date"
+          git push origin "$branch"
+          gh pr create --base "$BASE" --head "$branch" --title "Weekly paper update, $date" --body-file "$RUNNER_TEMP/report.md" || {
+            echo "::error::The branch $branch was pushed, but GitHub did not allow the pull request. Turn on 'Allow GitHub Actions to create and approve pull requests' under Settings > Actions > General."
+            exit 1
+          }
